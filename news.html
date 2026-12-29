@@ -185,13 +185,19 @@
           return;
         }
         grid.innerHTML = list.map(a => `
-          <article class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-6 flex flex-col justify-between">
-            <div>
-              <span class="inline-block text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EFEFEC] text-[#111214] mb-3">${esc(a.category || 'Club News')}</span>
-              <h3 class="text-[#111214] mb-2">${esc(a.title || 'Club Update')}</h3>
-              <p class="text-sm text-zinc-600 mb-4">${esc((a.summary || a.body || '').slice(0, 180))}</p>
+          <article class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm overflow-hidden flex flex-col justify-between">
+            ${a.image_url ? `<img src="${esc(a.image_url)}" alt="${esc(a.heading || 'Article')}" class="w-full h-44 object-cover" />` : ''}
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EFEFEC] text-[#111214] mb-3">${esc(a.category || 'Club News')}</span>
+                <h3 class="text-[#111214] mb-2">${esc(a.heading || a.title || 'Club Update')}</h3>
+                <p class="text-sm text-zinc-600 mb-4">${esc((a.subheading || a.content || a.summary || a.body || '').slice(0, 180))}</p>
+              </div>
+              <div class="text-xs text-zinc-500 flex items-center justify-between gap-2">
+                <span>${esc(a.author_name || '')}</span>
+                <span>${(a.article_date || a.created_at) ? esc(new Date(a.article_date || a.created_at).toLocaleDateString('en-GB')) : ''}</span>
+              </div>
             </div>
-            <div class="text-xs text-zinc-500">${a.created_at ? esc(new Date(a.created_at).toLocaleDateString('en-GB')) : ''}</div>
           </article>`).join('');
       }
 
@@ -210,12 +216,17 @@
 
       async function load() {
         try {
-          if (window.owccSupabase && window.owccSupabase.getNewsArticles) {
-            const res = await window.owccSupabase.getNewsArticles();
+          if (window.OWFC_AUTH && typeof window.OWFC_AUTH.getPublishedNewsArticles === 'function') {
+            const res = await window.OWFC_AUTH.getPublishedNewsArticles({ limit: 50 });
             if (Array.isArray(res)) allItems = res;
           }
-        } catch (e) {}
+        } catch (e) {
+          console.warn('News load error:', e);
+        }
         render();
+      }
+      if (window.OWFC_AUTH && typeof window.OWFC_AUTH.onAuthStateChange === 'function') {
+        window.OWFC_AUTH.onAuthStateChange(() => load());
       }
       load();
     })();
