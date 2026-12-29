@@ -939,7 +939,7 @@
     toast.className = 'is-visible';
     toast.setAttribute('role', 'status');
     toast.innerHTML = [
-      '<span>OWCC app updated</span>',
+      '<span>OWFC app updated</span>',
       '<button type="button" id="owcc-pwa-update-btn" class="owcc-pwa-push-btn" style="min-height:32px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;">Tap to refresh</button>'
     ].join('');
     document.body.appendChild(toast);
