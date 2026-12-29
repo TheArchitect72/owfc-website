@@ -217,10 +217,14 @@
           const rows = Array.from(parent.querySelectorAll('tr')).filter(r => !r.querySelector('th'));
           if (rows.length < 2) return;
 
+          // Separate FA Full-Time footer row ("League | Table" + England crest)
+          const footerRows = rows.filter(r => r.querySelector('img') || /League\s*\|\s*Table/i.test(r.textContent));
+          const matchRows = rows.filter(r => !footerRows.includes(r));
+
           // Group each date-header row with its following match row(s)
           const groups = [];
           let current = null;
-          rows.forEach(r => {
+          matchRows.forEach(r => {
             const ts = parseRowDate(r.textContent);
             if (ts !== null) {
               current = { ts, idx: groups.length, rows: [r] };
@@ -238,6 +242,7 @@
             groups.reverse();
           }
           groups.forEach(g => g.rows.forEach(r => parent.appendChild(r)));
+          footerRows.forEach(r => parent.appendChild(r));
         });
         container.dataset.sorted = '1';
       }
