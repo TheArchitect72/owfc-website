@@ -119,6 +119,37 @@ def parse_fixtures_and_results(html: str, team_id: str, team_name: str, division
     return matches
 
 
+def parse_cup_matches(html: str, cup_id: str, cup_name: str):
+    parser = TableParser()
+    parser.feed(html)
+    matches = []
+    for table in parser.tables:
+        for row in table:
+            cells = [c for c in row if c]
+            if len(cells) < 4:
+                continue
+            date_str = next((c for c in cells if re.search(r"\d{2}/\d{2}/\d{2,4}", c)), "")
+            if not date_str:
+                continue
+            score_or_vs = next((c for c in cells if re.search(r"^\d+\s*-\s*\d+$|^VS$", c, re.I)), "VS")
+            # Remaining team names around score_or_vs
+            idx = cells.index(score_or_vs) if score_or_vs in cells else -1
+            home_team = cells[idx - 1] if idx > 0 else ""
+            away_team = cells[idx + 1] if idx >= 0 and idx + 1 < len(cells) else ""
+            matches.append({
+                "teamId": cup_id,
+                "teamName": cup_name,
+                "competition": cells[0] if cells[0] != date_str else cup_name,
+                "date": date_str,
+                "homeTeam": home_team,
+                "awayTeam": away_team,
+                "score": "" if score_or_vs.upper() == "VS" else score_or_vs,
+                "status": "fixture" if score_or_vs.upper() == "VS" else "result",
+                "raw": cells,
+            })
+    return matches
+
+
 def write_matches_js(config: dict, matches: list, cup_matches: list, tables: dict, source_note: str):
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
@@ -179,7 +210,7 @@ def main():
             if candidate.exists():
                 cup_html = candidate.read_text(encoding="utf-8", errors="ignore")
                 cup_matches.extend(
-                    parse_fixtures_and_results(cup_html, cup["id"], cup["name"], cup["name"])
+                    parse_cup_matches(cup_html, cup["id"], cup["name"])
                 )
 
     note = (

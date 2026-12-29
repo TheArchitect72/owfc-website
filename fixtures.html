@@ -285,10 +285,13 @@
           widgetsGrid.style.display = 'grid';
           const cupMatches = (data.cupMatches || []).filter(m => m.teamId === item.id);
           if (cupMatches.length) {
-            fixBox.innerHTML = `<div class="divide-y divide-zinc-100">${cupMatches.map(m => `
-              <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+            const sorted = [...cupMatches].sort((a, b) => (parseRowDate(b.date || '') || 0) - (parseRowDate(a.date || '') || 0));
+            fixBox.innerHTML = `<div class="divide-y divide-zinc-100">${sorted.map(m => `
+              <div class="py-2.5 grid grid-cols-[74px_1fr_auto_1fr] items-center gap-2 text-sm">
                 <span class="text-xs font-semibold text-zinc-500">${m.date || ''}</span>
-                <span class="font-medium text-[#111214] flex-1">${(m.raw || []).join(' ')}</span>
+                <span class="text-right font-medium text-[#111214] truncate">${m.homeTeam || ''}</span>
+                <span class="px-2 py-0.5 rounded bg-[#EFEFEC] text-xs font-bold text-[#111214]">${m.score || 'vs'}</span>
+                <span class="font-medium text-[#111214] truncate">${m.awayTeam || ''}</span>
               </div>`).join('')}</div>`;
           } else {
             fixBox.innerHTML = `
