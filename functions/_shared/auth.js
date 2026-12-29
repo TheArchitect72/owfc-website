@@ -24,8 +24,8 @@ export function getCorsOrigin(request) {
 }
 
 export function getSupaConfig(env = {}) {
-  const url = env.SUPABASE_URL || 'https://wszkaxqvqmatekycznga.supabase.co';
-  const anonKey = env.SUPABASE_ANON_KEY || 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
+  const url = env.SUPABASE_URL || '';
+  const anonKey = env.SUPABASE_ANON_KEY || '';
   const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY || '';
   return {
     url,

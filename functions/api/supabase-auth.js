@@ -15,8 +15,8 @@ const ALLOWED_METHODS = new Set(['GET', 'POST']);
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const SUPABASE_URL = env.SUPABASE_URL || 'https://wszkaxqvqmatekycznga.supabase.co';
-  const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY || 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
+  const SUPABASE_URL = env.SUPABASE_URL || '';
+  const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY || '';
 
   const corsHeaders = {
     'Content-Type': 'application/json; charset=utf-8',
