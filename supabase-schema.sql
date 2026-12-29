@@ -263,10 +263,6 @@ create trigger on_auth_user_created
 grant usage on schema public to postgres, anon, authenticated, service_role;
 grant all on all tables in schema public to postgres, authenticated, service_role;
 revoke all on all tables in schema public from anon;
-grant select (id, heading, team, opposition, match_date, season, venue, result, scores_summary, commentary, author_name, status, approved_by, approved_at, created_at, updated_at)
-  on public.match_reports to anon;
-grant select (id, heading, subheading, category, article_date, author_name, image_url, image_caption, content, status, approved_by, approved_at, created_at, updated_at)
-  on public.news_articles to anon;
 grant select on public.fantasy_teams, public.fantasy_gameweeks to anon;
 alter default privileges in schema public revoke all on tables from anon;
 grant all on all sequences in schema public to postgres, authenticated, service_role;
@@ -478,4 +474,10 @@ create policy "Admins can delete news articles"
   on public.news_articles for delete
   to authenticated
   using (public.is_admin());
+
+grant all on public.match_reports, public.news_articles to postgres, authenticated, service_role;
+grant select (id, heading, team, opposition, match_date, season, venue, result, scores_summary, commentary, author_name, status, approved_by, approved_at, created_at, updated_at)
+  on public.match_reports to anon;
+grant select (id, heading, subheading, category, article_date, author_name, image_url, image_caption, content, status, approved_by, approved_at, created_at, updated_at)
+  on public.news_articles to anon;
 
