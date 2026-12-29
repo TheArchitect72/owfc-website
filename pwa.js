@@ -1,5 +1,5 @@
 /* ====================================================================
- * Old Wilsonians Cricket Club (OWCC) — Layer 2 PWA Shell
+ * Old Wilsonians Football Club (OWFC) — Layer 2 PWA Shell
  * Registers Service Worker, Mobile Bottom Tab Bar, Install Prompt,
  * Update Toast, Offline Indicator & Web Push Alerts.
  * ==================================================================== */
@@ -690,7 +690,7 @@
 
     var nav = document.createElement('nav');
     nav.id = 'owcc-pwa-tabbar';
-    nav.setAttribute('aria-label', 'OWCC Mobile Navigation');
+    nav.setAttribute('aria-label', 'OWFC Mobile Navigation');
 
     var isSignedIn = Boolean(window.OWCC_AUTH && window.OWCC_AUTH.currentUser);
     renderTabBarMarkup(nav, active, isFantasyActive, isSignedIn);
@@ -791,15 +791,15 @@
     banner.id = 'owcc-pwa-install-banner';
     banner.className = 'is-visible';
     banner.setAttribute('role', 'region');
-    banner.setAttribute('aria-label', 'Install OWCC App');
+    banner.setAttribute('aria-label', 'Install OWFC App');
 
     var actionLabel = mode === 'ios' ? 'Add to Home Screen' : 'Install';
 
     banner.innerHTML = [
       '<div style="display:flex;align-items:center;gap:10px;min-width:0;">',
-      '  <img src="/icons/icon-192.png" alt="OWCC Crest" width="36" height="36" style="border-radius:8px;flex-shrink:0;border:1px solid rgba(245,197,24,0.5);">',
+      '  <img src="/icons/icon-192.png" alt="OWFC Crest" width="36" height="36" style="border-radius:8px;flex-shrink:0;border:1px solid rgba(245,197,24,0.5);">',
       '  <div style="min-width:0;">',
-      '    <div style="font-size:13px;font-weight:700;color:#FFFFFF;line-height:1.2;">Install OWCC App</div>',
+      '    <div style="font-size:13px;font-weight:700;color:#FFFFFF;line-height:1.2;">Install OWFC App</div>',
       '    <div style="font-size:11px;color:#CBD5E1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Quick access to Team Sheets &amp; Availability</div>',
       '  </div>',
       '</div>',
@@ -845,14 +845,14 @@
       modal.id = 'owcc-pwa-ios-modal';
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
-      modal.setAttribute('aria-label', 'Add OWCC App to iPhone Home Screen');
+      modal.setAttribute('aria-label', 'Add OWFC App to iPhone Home Screen');
       modal.innerHTML = [
         '<div class="owcc-pwa-ios-card">',
         '  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">',
         '    <div style="display:flex;align-items:center;gap:10px;">',
-        '      <img src="/icons/icon-192.png" alt="OWCC Crest" width="40" height="40" style="border-radius:10px;border:1px solid rgba(245,197,24,0.5);">',
+        '      <img src="/icons/icon-192.png" alt="OWFC Crest" width="40" height="40" style="border-radius:10px;border:1px solid rgba(245,197,24,0.5);">',
         '      <div>',
-        '        <div style="font-size:16px;font-weight:700;color:#FFFFFF;">Add OWCC to Home Screen</div>',
+        '        <div style="font-size:16px;font-weight:700;color:#FFFFFF;">Add OWFC to Home Screen</div>',
         '        <div style="font-size:12px;color:#CBD5E1;">Full-screen club app on iPhone &amp; iPad</div>',
         '      </div>',
         '    </div>',
@@ -1089,7 +1089,7 @@
     var nudge = document.createElement('div');
     nudge.id = 'owcc-pwa-push-nudge';
     nudge.setAttribute('role', 'region');
-    nudge.setAttribute('aria-label', 'Enable OWCC Push Alerts');
+    nudge.setAttribute('aria-label', 'Enable OWFC Push Alerts');
     nudge.innerHTML = [
       '<div style="font-size:12px;font-weight:600;color:#F8FAFC;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔔 Enable Team Sheet &amp; matchday alerts</div>',
       '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">',
@@ -1839,7 +1839,7 @@
       '<div class="owcc-pwa-push-card">',
       '  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">',
       '    <div style="display:flex;align-items:center;gap:10px;">',
-      '      <img src="/icons/icon-192.png" alt="OWCC Crest" width="38" height="38" style="border-radius:10px;border:1px solid rgba(245,197,24,0.5);">',
+      '      <img src="/icons/icon-192.png" alt="OWFC Crest" width="38" height="38" style="border-radius:10px;border:1px solid rgba(245,197,24,0.5);">',
       '      <div>',
       '        <div style="font-size:16px;font-weight:800;color:#FFFFFF;">OWCC Club Alerts</div>',
       '        <div style="font-size:11px;color:#CBD5E1;">Team Sheets, Availability &amp; Fantasy</div>',
@@ -2097,7 +2097,7 @@
       '<div class="owcc-pwa-push-card">',
       '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">',
       '    <div style="display:flex;align-items:center;gap:10px;min-width:0;">',
-      '      <img src="/icons/icon-192.png" alt="OWCC Crest" width="38" height="38" style="border-radius:10px;border:1px solid rgba(245,197,24,0.5);flex-shrink:0;">',
+      '      <img src="/icons/icon-192.png" alt="OWFC Crest" width="38" height="38" style="border-radius:10px;border:1px solid rgba(245,197,24,0.5);flex-shrink:0;">',
       '      <div style="min-width:0;">',
       '        <div style="font-size:16px;font-weight:800;color:#FFFFFF;">Club Messages</div>',
       '        <div style="font-size:11px;color:#CBD5E1;">Full club alerts &amp; Team Sheet updates</div>',
