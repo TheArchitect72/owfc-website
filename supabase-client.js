@@ -1705,7 +1705,7 @@
 
     _getAvailabilityRestConfig() {
       return {
-        url: this.config.url || 'https://wszkaxqvqmatekycznga.supabase.co',
+        url: this.config.url || 'https://ssixfbneralxkkstdlni.supabase.co',
         key: this.config.anonKey || 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9',
         heading: '__owcc_squad_availability__'
       };
@@ -2074,7 +2074,7 @@
       // 2. Direct Supabase REST fallback if /api/fantasy-teams did not respond
       if (cloudTeams.length === 0) {
         try {
-          const supaUrl = this.config.url || 'https://wszkaxqvqmatekycznga.supabase.co';
+          const supaUrl = this.config.url || 'https://ssixfbneralxkkstdlni.supabase.co';
           const supaKey = this.config.anonKey || 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
           const supaResp = await fetch(`${supaUrl}/rest/v1/match_reports?heading=eq.__owcc_standard_fantasy_teams__&select=id,season,commentary`, {
             headers: {
@@ -2284,7 +2284,7 @@
     }
 
     async _broadcastStandardTeamToSupabaseConfig(teamObj) {
-      const supaUrl = this.config.url || 'https://wszkaxqvqmatekycznga.supabase.co';
+      const supaUrl = this.config.url || 'https://ssixfbneralxkkstdlni.supabase.co';
       const key = this.config.anonKey || 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
       try {
         const resp = await fetch(`${supaUrl}/rest/v1/match_reports?heading=eq.__owcc_standard_fantasy_teams__&select=id,commentary`, {
@@ -2326,7 +2326,7 @@
     }
 
     async _broadcastStandardPointsToSupabaseConfig(teamId, totalPts, gwPts) {
-      const supaUrl = this.config.url || 'https://wszkaxqvqmatekycznga.supabase.co';
+      const supaUrl = this.config.url || 'https://ssixfbneralxkkstdlni.supabase.co';
       const key = this.config.anonKey || 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
       try {
         const resp = await fetch(`${supaUrl}/rest/v1/match_reports?heading=eq.__owcc_standard_fantasy_teams__&select=id,commentary`, {
@@ -2362,7 +2362,7 @@
     }
 
     async _broadcastStandardTeamDeleteToSupabaseConfig(teamId) {
-      const supaUrl = this.config.url || 'https://wszkaxqvqmatekycznga.supabase.co';
+      const supaUrl = this.config.url || 'https://ssixfbneralxkkstdlni.supabase.co';
       const key = this.config.anonKey || 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
       try {
         const resp = await fetch(`${supaUrl}/rest/v1/match_reports?heading=eq.__owcc_standard_fantasy_teams__&select=id,commentary`, {

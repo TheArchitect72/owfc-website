@@ -5,7 +5,7 @@ import { verifyRoleRequest, getSupaConfig, getDbHeaders, getCorsOrigin } from '.
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const SUPABASE_URL = env.SUPABASE_URL || 'https://wszkaxqvqmatekycznga.supabase.co';
+  const SUPABASE_URL = env.SUPABASE_URL || '';
   const supa = getSupaConfig(env);
   const SUPABASE_ANON_KEY = supa.dbKey;
   const CONFIG_HEADING = '__owcc_squad_roster__';

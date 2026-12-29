@@ -77,6 +77,10 @@
       let allItems = [];
       let currentCat = 'all';
 
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
       function render() {
         const list = currentCat === 'all' ? allItems : allItems.filter(i => i.category === currentCat);
         if (!list.length) {
@@ -84,7 +88,7 @@
             <div class="col-span-full bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-8 text-center">
               <h3 class="text-[#111214] mb-2">No OWFC articles published yet</h3>
               <p class="text-sm text-zinc-600 max-w-md mx-auto mb-4">
-                Connect your new OWFC Supabase project in <code>supabase-client.js</code> or post your first club article or match report.
+                No club articles or match reports have been published yet.
               </p>
               <a href="/submit-news.html" class="inline-block px-4 py-2 rounded-xl bg-[#F5C518] text-[#111214] text-sm font-bold">Write First Article</a>
             </div>`;
@@ -93,11 +97,11 @@
         grid.innerHTML = list.map(a => `
           <article class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-6 flex flex-col justify-between">
             <div>
-              <span class="inline-block text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EFEFEC] text-[#111214] mb-3">${a.category || 'Club News'}</span>
-              <h3 class="text-[#111214] mb-2">${a.title || 'Club Update'}</h3>
-              <p class="text-sm text-zinc-600 mb-4">${(a.summary || a.body || '').slice(0, 180)}</p>
+              <span class="inline-block text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EFEFEC] text-[#111214] mb-3">${esc(a.category || 'Club News')}</span>
+              <h3 class="text-[#111214] mb-2">${esc(a.title || 'Club Update')}</h3>
+              <p class="text-sm text-zinc-600 mb-4">${esc((a.summary || a.body || '').slice(0, 180))}</p>
             </div>
-            <div class="text-xs text-zinc-500">${a.created_at ? new Date(a.created_at).toLocaleDateString('en-GB') : ''}</div>
+            <div class="text-xs text-zinc-500">${a.created_at ? esc(new Date(a.created_at).toLocaleDateString('en-GB')) : ''}</div>
           </article>`).join('');
       }
 

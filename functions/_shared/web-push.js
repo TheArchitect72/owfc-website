@@ -4,7 +4,7 @@
 
 import { verifyRoleRequest } from './auth.js';
 
-const DEFAULT_SUPABASE_URL = 'https://wszkaxqvqmatekycznga.supabase.co';
+const DEFAULT_SUPABASE_URL = '';
 const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
 const DEFAULT_VAPID_SUBJECT = 'mailto:the.architect@owcc.co.uk';
 
