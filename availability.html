@@ -1235,7 +1235,8 @@
         syncAvailabilityFromCloud({ silent: true });
         syncRosterFromCloud({ silent: true });
       } else {
-        if (window.OWFC_AUTH && OWFC_AUTH.sessionReady === false) {
+        const requestedTabNow = (urlParams.get('tab') || '').toLowerCase();
+        if (window.OWFC_AUTH && OWFC_AUTH.sessionReady === false && requestedTabNow !== 'signin' && requestedTabNow !== 'signup') {
           if (overlay) overlay.classList.add('hidden');
           return;
         }
@@ -4037,8 +4038,14 @@
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
       initData();
-      switchTeam('4th XI'); // Default to 4th XI as requested by user
+      switchTeam('1st XI');
       checkAuthentication();
+      setTimeout(() => {
+        if (window.OWFC_AUTH && OWFC_AUTH.sessionReady === false) {
+          OWFC_AUTH.sessionReady = true;
+          checkAuthentication();
+        }
+      }, 1200);
       syncAvailabilityFromCloud({ silent: true });
       syncRosterFromCloud({ silent: true });
 

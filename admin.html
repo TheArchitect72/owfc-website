@@ -371,7 +371,7 @@
 
     function updateHeaderBadge() {
       OWFC_AUTH.paintHeaderBadge();
-      document.getElementById('mobile-portal-logout-btn').classList.toggle('hidden', !OWFC_AUTH.currentUser);
+      document.getElementById('mobile-portal-logout-btn')?.classList.toggle('hidden', !OWFC_AUTH.currentUser);
     }
 
     function showWaiting(id, count, detail) {
