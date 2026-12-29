@@ -282,7 +282,27 @@
             { container: tableBox, lrcode: item.lrcodes.table, fallbackUrl: item.fulltimeUrl, label: 'league table' }
           ], 0);
         } else {
-          widgetsGrid.style.display = 'none';
+          widgetsGrid.style.display = 'grid';
+          const cupMatches = (data.cupMatches || []).filter(m => m.teamId === item.id);
+          if (cupMatches.length) {
+            fixBox.innerHTML = `<div class="divide-y divide-zinc-100">${cupMatches.map(m => `
+              <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+                <span class="text-xs font-semibold text-zinc-500">${m.date || ''}</span>
+                <span class="font-medium text-[#111214] flex-1">${(m.raw || []).join(' ')}</span>
+              </div>`).join('')}</div>`;
+          } else {
+            fixBox.innerHTML = `
+              <div class="space-y-3 text-sm text-zinc-600">
+                <p>OWFC's individual cup ties (such as <strong>OBSC</strong> and <strong>CC</strong>) also appear inside each Senior XI's <strong>Fixtures &amp; Results</strong> tab.</p>
+                <p>Because FA Full-Time blocks automated server-side scraping on competition pages, you can view the full <strong>${item.name}</strong> draw and results directly on FA Full-Time:</p>
+                <a href="${item.fulltimeUrl}" target="_blank" rel="noopener" class="inline-block px-4 py-2 rounded-xl bg-[#F5C518] text-[#111214] font-bold text-xs">Open ${item.name} on FA Full-Time ↗</a>
+              </div>`;
+          }
+          tableBox.innerHTML = `
+            <div class="space-y-2 text-sm text-zinc-600">
+              <p>Knockout cup competition — no league standings table.</p>
+              <p class="text-xs text-zinc-500">To cache full cup rounds locally, save the FA Full-Time competition page as <code>${item.selectedCompetition || item.id}.html</code> and run <code>python3 scripts/fetch_fulltime.py --from-dir &lt;folder&gt;</code>.</p>
+            </div>`;
         }
       }
 

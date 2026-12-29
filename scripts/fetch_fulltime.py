@@ -119,7 +119,7 @@ def parse_fixtures_and_results(html: str, team_id: str, team_name: str, division
     return matches
 
 
-def write_matches_js(config: dict, matches: list, tables: dict, source_note: str):
+def write_matches_js(config: dict, matches: list, cup_matches: list, tables: dict, source_note: str):
     payload = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
         "club": config["clubName"],
@@ -129,6 +129,7 @@ def write_matches_js(config: dict, matches: list, tables: dict, source_note: str
         "teams": config["teams"],
         "cups": config.get("cups", []),
         "matches": matches,
+        "cupMatches": cup_matches,
         "tables": tables,
     }
     js = (
@@ -146,6 +147,7 @@ def main():
 
     config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
     all_matches = []
+    cup_matches = []
     tables = {}
     blocked = False
 
@@ -170,12 +172,22 @@ def main():
                 parse_fixtures_and_results(html, team["id"], team["name"], team["division"])
             )
 
+    if args.from_dir:
+        for cup in config.get("cups", []):
+            comp_id = cup.get("selectedCompetition", cup["id"])
+            candidate = Path(args.from_dir) / f"{comp_id}.html"
+            if candidate.exists():
+                cup_html = candidate.read_text(encoding="utf-8", errors="ignore")
+                cup_matches.extend(
+                    parse_fixtures_and_results(cup_html, cup["id"], cup["name"], cup["name"])
+                )
+
     note = (
         "Live FA Full-Time scrape"
-        if not blocked and all_matches
+        if not blocked and (all_matches or cup_matches)
         else "Team & lrcode registry populated; run in browser or with --from-dir when FA Full-Time is accessible."
     )
-    write_matches_js(config, all_matches, tables, note)
+    write_matches_js(config, all_matches, cup_matches, tables, note)
 
 
 if __name__ == "__main__":
