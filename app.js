@@ -18,28 +18,28 @@ const SOCIAL_POSTS = [
   {
     id: 2,
     platform: 'twitter',
-    author: '@OldWilsoniansCC',
+    author: '@oldwilsonians',
     handle: 'Old Wilsonians CC',
     date: '2h ago',
     avatar: 'OW',
     image: null,
-    caption: 'RESULT: Kent Cricket League Div 1\nOWCC 1st XI: 248/6 dec (Golding 82, Forbes 64*)\nBromley Common CC: 210 all out (Soper 5-41, Mitchell 3-38)\nOWCC win by 38 runs. Full scorecard on Play-Cricket (Match #6670276)',
+    caption: 'RESULT: Southern Amateur League Div 1\nOWCC 1st XI: 248/6 dec (Golding 82, Forbes 64*)\nBromley Common CC: 210 all out (Soper 5-41, Mitchell 3-38)\nOWCC win by 38 runs. Full scorecard on FA Full-Time (Match #6670276)',
     likes: 48,
     retweets: 12,
-    url: 'https://twitter.com/OldWilsoniansCC'
+    url: 'https://twitter.com/oldwilsonians'
   },
   {
     id: 3,
     platform: 'facebook',
-    author: 'Old Wilsonians Cricket Club',
-    handle: 'Old Wilsonians Cricket Club',
+    author: 'Old Wilsonians Football Club',
+    handle: 'Old Wilsonians Football Club',
     date: '3 days ago',
     avatar: 'OW',
     image: 'images/venue/owcc-hall-dining-tables.jpg',
     caption: 'Annual Club Dinner & Awards Evening tickets now open. Join us in the Wilsonian Pavilion for a three-course dinner, guest speaker, player awards, and evening DJ. Book your table via the bar or email chairman@owcc.co.uk.',
     likes: 76,
     comments: 22,
-    url: 'https://www.facebook.com/OldWilsoniansCC'
+    url: 'https://www.facebook.com/oldwilsonians'
   },
   {
     id: 4,
@@ -49,15 +49,15 @@ const SOCIAL_POSTS = [
     date: '5 days ago',
     avatar: 'OW',
     image: null,
-    caption: 'Friday Colts Night at Hayes Hill. Over 90 boys and girls in ECB All Stars and Dynamos cricket programmes.',
+    caption: 'Friday Colts Night at Hayes Hill. Over 90 boys and girls in ECB All Stars and Dynamos football programmes.',
     likes: 189,
     comments: 18,
     url: 'https://www.instagram.com/oldwilsonianscc/'
   }
 ];
 
-// Cricket Coaching Videos collection (Official ECB Cricket Coaching & Player Drills)
-// Source: https://www.youtube.com/results?search_query=cricket+coaching+ecb
+// Football Coaching Videos collection (Official ECB Football Coaching & Player Drills)
+// Source: https://www.youtube.com/results?search_query=football+coaching+ecb
 const CRICKET_COACHING_SHORTS = [
   {
     id: 'XFU5UitrO48',
@@ -66,18 +66,18 @@ const CRICKET_COACHING_SHORTS = [
     tag: 'ECB Fielding',
     description: 'England star Joe Root leads high-intensity fielding stations, reaction catches, and ground fielding routines.',
     views: 'Official ECB Masterclass',
-    channel: 'England & Wales Cricket Board',
-    url: 'https://www.youtube.com/results?search_query=cricket+coaching+ecb'
+    channel: 'England & Wales Football Board',
+    url: 'https://www.youtube.com/results?search_query=football+coaching+ecb'
   },
   {
     id: 'JzV6ks7wbAA',
     title: "Stuart Broad on England's Pre-Game Bowling Drill",
-    coach: 'Stuart Broad (England Cricket)',
+    coach: 'Stuart Broad (England Football)',
     tag: 'Pace Bowling',
     description: 'Learn how England fast bowlers nail line and length using target discs, wrist locking, and rhythm run-ups.',
     views: 'Official ECB Masterclass',
-    channel: 'England & Wales Cricket Board',
-    url: 'https://www.youtube.com/results?search_query=cricket+coaching+ecb'
+    channel: 'England & Wales Football Board',
+    url: 'https://www.youtube.com/results?search_query=football+coaching+ecb'
   },
   {
     id: 'gZ6vWp2lBeo',
@@ -86,8 +86,8 @@ const CRICKET_COACHING_SHORTS = [
     tag: 'Batting Footwork',
     description: 'World Cup winning captain Eoin Morgan breaks down trigger movements, balance, and quick feet against pace and spin.',
     views: 'Official ECB Masterclass',
-    channel: 'England & Wales Cricket Board',
-    url: 'https://www.youtube.com/results?search_query=cricket+coaching+ecb'
+    channel: 'England & Wales Football Board',
+    url: 'https://www.youtube.com/results?search_query=football+coaching+ecb'
   },
   {
     id: 'hBZ86RrgaCY',
@@ -96,44 +96,44 @@ const CRICKET_COACHING_SHORTS = [
     tag: 'Slip Catching',
     description: 'Master the slip cordon: soft hands, wide vision, staying low in the crouch, and absorbing pace smoothly.',
     views: 'Official ECB Masterclass',
-    channel: 'England & Wales Cricket Board',
-    url: 'https://www.youtube.com/results?search_query=cricket+coaching+ecb'
+    channel: 'England & Wales Football Board',
+    url: 'https://www.youtube.com/results?search_query=football+coaching+ecb'
   },
   {
     id: 'UVi88-tQ-JI',
-    title: 'DIY Cricket Drills with England Stars | Vitality Fit 4 Cricket',
+    title: 'DIY Football Drills with England Stars | Vitality Fit 4 Football',
     coach: 'England International Stars',
     tag: 'ECB Skill Drills',
     description: 'Rapid-fire reaction time drills, bowling variations, and batting gap-placement drills tested by England players.',
     views: 'Official ECB Masterclass',
-    channel: 'England & Wales Cricket Board',
-    url: 'https://www.youtube.com/results?search_query=cricket+coaching+ecb'
+    channel: 'England & Wales Football Board',
+    url: 'https://www.youtube.com/results?search_query=football+coaching+ecb'
   },
   {
     id: 'fHw-gbMBaqU',
     title: 'Player Training Focus: James Taylor Half-Bat Net Drill',
-    coach: 'James Taylor (England Cricket)',
+    coach: 'James Taylor (England Football)',
     tag: 'Batting Timing',
     description: 'Specialized net drill using half-bats and drop-feeds to force batters to middle every stroke with laser focus.',
     views: 'Official ECB Masterclass',
-    channel: 'England & Wales Cricket Board',
-    url: 'https://www.youtube.com/results?search_query=cricket+coaching+ecb'
+    channel: 'England & Wales Football Board',
+    url: 'https://www.youtube.com/results?search_query=football+coaching+ecb'
   }
 ];
 
 // Latest Recorded Game Results Across All OWCC Senior Teams (2026 Season)
-// Verified directly from official ECB Play-Cricket Match Scorecards
+// Verified directly from official ECB FA Full-Time Match Scorecards
 const LATEST_RESULTS_DATA = [
   {
     teamKey: '1st',
     teamPill: '1st XI',
     teamName: 'Old Wilsonians 1st XI',
-    comp: 'Kent Cricket League Division 2',
+    comp: 'Southern Amateur League Division 2',
     date: 'Saturday 5 September 2026',
     dateShort: '05/09/2026',
     dateIso: '2026-09-05',
     isHome: true,
-    ground: 'Old Wilsonians Cricket Club (Main Square)',
+    ground: 'Old Wilsonians Football Club (Main Square)',
     venueLabel: 'Home',
     owccScore: '114 / 6',
     owccOvers: '(33.1 ov)',
@@ -150,12 +150,12 @@ const LATEST_RESULTS_DATA = [
     teamKey: '2nd',
     teamPill: '2nd XI',
     teamName: 'Old Wilsonians 2nd XI',
-    comp: 'Kent Cricket League Division 6 Spitfire',
+    comp: 'Southern Amateur League Division 6 Spitfire',
     date: 'Saturday 5 September 2026',
     dateShort: '05/09/2026',
     dateIso: '2026-09-05',
     isHome: false,
-    ground: 'The Higher Cricket Ground',
+    ground: 'The Higher Football Ground',
     venueLabel: 'Away',
     owccScore: '275 / 9',
     owccOvers: '(45.0 ov)',
@@ -172,7 +172,7 @@ const LATEST_RESULTS_DATA = [
     teamKey: '3rd',
     teamPill: '3rd XI',
     teamName: 'Old Wilsonians 3rd XI',
-    comp: 'Kent Cricket League Division 12 Underwood',
+    comp: 'Southern Amateur League Division 12 Underwood',
     date: 'Saturday 5 September 2026',
     dateShort: '05/09/2026',
     dateIso: '2026-09-05',
@@ -194,7 +194,7 @@ const LATEST_RESULTS_DATA = [
     teamKey: '4th',
     teamPill: '4th XI',
     teamName: 'Old Wilsonians 4th XI',
-    comp: 'Kent Cricket League Division 14 Underwood',
+    comp: 'Southern Amateur League Division 14 Underwood',
     date: 'Saturday 5 September 2026',
     dateShort: '05/09/2026',
     dateIso: '2026-09-05',
@@ -243,7 +243,7 @@ const LATEST_RESULTS_DATA = [
     dateShort: '23/08/2026',
     dateIso: '2026-08-23',
     isHome: true,
-    ground: 'Old Wilsonians Cricket Club',
+    ground: 'Old Wilsonians Football Club',
     venueLabel: 'Home',
     owccScore: '241 / 7',
     owccOvers: '(35.0 ov)',
@@ -265,7 +265,7 @@ const LATEST_RESULTS_DATA = [
     dateShort: '07/06/2026',
     dateIso: '2026-06-07',
     isHome: true,
-    ground: 'Old Wilsonians Cricket Club',
+    ground: 'Old Wilsonians Football Club',
     venueLabel: 'Home',
     owccScore: '73 / 9',
     owccOvers: '(18.0 ov)',
@@ -290,7 +290,7 @@ class OWCCApp {
     
     this.initSeasonToggle();
     this.initSeasonCountdown();
-    this.initLivePlayCricketSync();
+    this.initLiveFA Full-TimeSync();
     this.initRotatingLatestResults();
     this.initVideoPlayer();
     this.initSocialTabs();
@@ -300,8 +300,8 @@ class OWCCApp {
     this.fetchInstagramFeed();
   }
 
-  // Live Play-Cricket & Kent Cricket League Synchronization (Site ID: 4870)
-  initLivePlayCricketSync() {
+  // Live FA Full-Time & Southern Amateur League Synchronization (Site ID: 4870)
+  initLiveFA Full-TimeSync() {
     const PC_CONFIG = {
       siteId: '4870',
       matchId: '6182132'
@@ -316,8 +316,8 @@ class OWCCApp {
     };
 
     if (window.location.protocol.startsWith('http')) {
-      // First attempt serverless function, then direct Play-Cricket API via CORS
-      fetch(`/api/play-cricket?type=result&match_id=${PC_CONFIG.matchId}`)
+      // First attempt serverless function, then direct FA Full-Time API via CORS
+      fetch(`/api/play-football?type=result&match_id=${PC_CONFIG.matchId}`)
         .then(res => {
           if (!res.ok) throw new Error('Proxy not active');
           return res.json();
@@ -434,7 +434,7 @@ class OWCCApp {
           resultStatusEl.className = `px-3.5 py-1.5 rounded-lg border text-xs font-bold ${match.resultBadgeClass}`;
         }
         if (scorecardLinkEl) {
-          scorecardLinkEl.href = `https://oldwilsonians.play-cricket.com/website/results/${match.matchId}`;
+          scorecardLinkEl.href = `https://www.southernamateurleague.co.uk/old-wilsonians.html/website/results/${match.matchId}`;
           scorecardLinkEl.innerHTML = `Scorecard (#${match.matchId}) ↗`;
         }
 
@@ -514,7 +514,7 @@ class OWCCApp {
     renderResult(0, false);
   }
 
-  // Live Countdown to Start of Next Season (Kent Cricket League 2027)
+  // Live Countdown to Start of Next Season (Southern Amateur League 2027)
   initSeasonCountdown() {
     // Opening Matchday for next season: Saturday April 17, 2027 at 12:00:00
     const seasonStartDate = new Date('2027-04-17T12:00:00').getTime();
@@ -554,7 +554,7 @@ class OWCCApp {
     setInterval(updateCountdown, 1000);
   }
 
-  // Season Switcher (Dynamic transformation between Summer Cricket & Winter Off-Season)
+  // Season Switcher (Dynamic transformation between Summer Football & Winter Off-Season)
   initSeasonToggle() {
     const adminBar = document.getElementById('admin-status-bar');
     const params = new URLSearchParams(window.location.search);
@@ -588,8 +588,8 @@ class OWCCApp {
       if (badge) {
         badge.className = 'hidden';
       }
-      if (heroTitle) heroTitle.innerHTML = 'Welcome to Old Wilsonians Cricket Club';
-      if (heroSubtitle) heroSubtitle.textContent = 'Kent Cricket League Division 2 • Hayes Hill & Hawesdown • 5 Senior Saturday Sides, Sunday Friendly & Colts Academy.';
+      if (heroTitle) heroTitle.innerHTML = 'Welcome to Old Wilsonians Football Club';
+      if (heroSubtitle) heroSubtitle.textContent = 'Southern Amateur League Division 2 • Hayes Hill & Hawesdown • 5 Senior Saturday Sides, Sunday Friendly & Colts Academy.';
       if (heroActionBtn) {
         heroActionBtn.textContent = 'Read Latest Club News';
         heroActionBtn.href = '#latest-news';
@@ -881,9 +881,9 @@ class OWCCApp {
     if (window.lucide) { lucide.createIcons(); }
   }
 
-  // Cricket Coaching YouTube Shorts & ECB Masterclass Spotlight
-  // Randomly selects an ECB cricket coaching drill on each page load
-  // Source: https://www.youtube.com/results?search_query=cricket+coaching+ecb
+  // Football Coaching YouTube Shorts & ECB Masterclass Spotlight
+  // Randomly selects an ECB football coaching drill on each page load
+  // Source: https://www.youtube.com/results?search_query=football+coaching+ecb
   initCoachingShorts() {
     const frame = document.getElementById('coaching-short-frame');
     if (!frame) return;
@@ -1033,7 +1033,7 @@ class OWCCApp {
         ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
         : a.name.slice(0, 2).toUpperCase();
 
-      let role = 'Club Cricketer';
+      let role = 'Club Footballer';
       if (a.stp >= 3) role = `Wicketkeeper (${rangeStr})`;
       else if (a.runs >= 1000 && a.wk >= 50) role = `All-Rounder (${rangeStr})`;
       else if (a.wk > a.runs / 18) role = `Bowler (${rangeStr})`;
@@ -1165,7 +1165,7 @@ class OWCCApp {
       {
         player: "Dave Soper",
         role: "Spin Bowler",
-        desc: "Took 5-41 bowling vs Bromley Common in Kent Cricket League Division 1.",
+        desc: "Took 5-41 bowling vs Bromley Common in Southern Amateur League Division 1.",
         val: "5-41",
         sub: "KCL Match Figures",
         initials: "DS"
@@ -1173,7 +1173,7 @@ class OWCCApp {
       {
         player: "Elliot Bettridge",
         role: "Opening Bowler",
-        desc: "Returned 10-0-44-2 against OD CUACO in Kent Cricket League Division 1.",
+        desc: "Returned 10-0-44-2 against OD CUACO in Southern Amateur League Division 1.",
         val: "2-44 (10 ov)",
         sub: "KCL Div 1 Match Figures",
         initials: "EB"
@@ -1181,7 +1181,7 @@ class OWCCApp {
       {
         player: "Velsen Devarajulu",
         role: "Opening Batter",
-        desc: "Scored 57 off 68 balls chasing 255 against OD CUACO in Kent Cricket League Division 1.",
+        desc: "Scored 57 off 68 balls chasing 255 against OD CUACO in Southern Amateur League Division 1.",
         val: "57 (68b)",
         sub: "KCL Div 1 Innings",
         initials: "VD"

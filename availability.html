@@ -361,7 +361,7 @@
               <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1">
                 <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Calendar and team results</a>
                 <a href="matches.html#team-sheets" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Team sheets</a>
-                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Kent League Standings</a>
+                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Southern Amateur League Standings</a>
                 <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Player Stats</a>
                 <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Live match streaming</a>
                 <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">KCL Club Grounds Map</a>
@@ -725,7 +725,7 @@
             <button onclick="openAddPlayerModal()" class="px-4 py-2 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition cursor-pointer">
               ➕ Add player
             </button>
-            <button onclick="confirmResetRoster()" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-white hover:bg-rose-50 text-rose-700 font-semibold text-xs transition border border-rose-200 cursor-pointer" title="Puts the list back to the original Play-Cricket players">
+            <button onclick="confirmResetRoster()" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-white hover:bg-rose-50 text-rose-700 font-semibold text-xs transition border border-rose-200 cursor-pointer" title="Puts the list back to the original FA Full-Time players">
               Undo all changes to the list
             </button>
           </div>
@@ -800,7 +800,7 @@
       </div>
 
       <div class="my-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
-        <p class="font-semibold text-slate-800">Free Tier Cricket Club Database:</p>
+        <p class="font-semibold text-slate-800">Free Tier Football Club Database:</p>
         <p>Enter your Supabase Project URL and public anon key. The site works seamlessly offline with simulated mock accounts or connects directly to live PostgreSQL tables.</p>
         <p class="text-[11px] text-amber-800 font-medium">See <code class="bg-amber-100 px-1 py-0.5 rounded font-mono">supabase-setup-guide.md</code> in the repository for schema setup.</p>
       </div>
@@ -1062,10 +1062,10 @@
             id="new-player-team" 
             class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none bg-white font-medium"
           >
-            <option value="4th XI" selected>4th XI (Kent League Div 14)</option>
-            <option value="1st XI">1st XI (Kent League Div 2)</option>
-            <option value="2nd XI">2nd XI (Kent League Div 6)</option>
-            <option value="3rd XI">3rd XI (Kent League Div 10)</option>
+            <option value="4th XI" selected>4th XI (Southern Amateur League Div 14)</option>
+            <option value="1st XI">1st XI (Southern Amateur League Div 2)</option>
+            <option value="2nd XI">2nd XI (Southern Amateur League Div 6)</option>
+            <option value="3rd XI">3rd XI (Southern Amateur League Div 10)</option>
             <option value="5th XI">5th XI</option>
             <option value="Sunday Friendly XI">Sunday Friendly XI</option>
             <option value="Sunday League XI">Sunday League XI</option>
@@ -1122,7 +1122,7 @@
         <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
         <div>
           <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
-          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1886</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1888</div>
           <div class="text-[11px] text-zinc-400 mt-1">Secondary ground: Hawesdown, West Wickham, BR2 7HN • Serving Bromley, Hayes, Beckenham & Orpington</div>
         </div>
       </div>
@@ -1141,7 +1141,7 @@
         <a href="/privacy" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
         <a href="legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
         <a href="legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
-        <a href="https://oldwilsonians.play-cricket.com" target="_blank" class="text-[#F5C518] hover:underline transition">Play-Cricket ↗</a>
+        <a href="https://www.southernamateurleague.co.uk/old-wilsonians.html" target="_blank" class="text-[#F5C518] hover:underline transition">FA Full-Time ↗</a>
       </div>
 
       <div class="text-zinc-400">
@@ -1813,7 +1813,7 @@
         localStorage.removeItem('owcc_player_availability');
       } catch (e) {}
 
-      // Load cached central roster snapshot or default Play-Cricket extraction while cloud sync runs
+      // Load cached central roster snapshot or default FA Full-Time extraction while cloud sync runs
       const savedRoster = localStorage.getItem(STORAGE_KEY_ROSTER);
       if (savedRoster) {
         try {
@@ -2319,7 +2319,7 @@
                 <div class="text-xs text-slate-500 flex items-center gap-3">
                   <span>📍 ${m.ground}</span>
                   <span>•</span>
-                  <span>🏆 ${m.league || m.comp || 'Kent Cricket League'}</span>
+                  <span>🏆 ${m.league || m.comp || 'Southern Amateur League'}</span>
                 </div>
               </div>
 
@@ -3428,7 +3428,7 @@
     async function confirmResetRoster() {
       if (!requireRosterAdminAccess()) return;
 
-      if (confirm('Reset squad roster back to the official 90 Play-Cricket extracted players? Custom added names will be cleared.')) {
+      if (confirm('Reset squad roster back to the official 90 FA Full-Time extracted players? Custom added names will be cleared.')) {
         currentRoster = (window.OWFC_DEFAULT_PLAYERS || []).filter(p => p && p.name && p.name.trim().toLowerCase() !== 'unsure');
         localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(currentRoster));
         renderRosterList();
@@ -3437,7 +3437,7 @@
         try {
           const delta = await OWFC_AUTH.resetCentralRoster();
           applyRosterDelta(delta);
-          showToast('Roster restored centrally to ECB Play-Cricket defaults');
+          showToast('Roster restored centrally to ECB FA Full-Time defaults');
         } catch (err) {
           console.warn('Roster reset sync error:', err);
           showToast('⚠️ Reset locally only — cloud sync failed', '⚠️');
@@ -3705,7 +3705,7 @@
         matchKey: `member_${uid}_date_${m.iso}`,
         matchDate: m.iso,
         dateLabel: formatEasyMatchDateLabel(m.iso),
-        subtitle: 'Saturday League Cricket • Team confirmed on selection',
+        subtitle: 'Saturday League Football • Team confirmed on selection',
         isLinked: false
       }));
     }
