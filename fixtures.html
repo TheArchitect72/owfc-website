@@ -134,8 +134,19 @@
         });
       }
 
-      new MutationObserver(() => sortFixturesLatestFirst(fixBox))
-        .observe(fixBox, { childList: true, subtree: true });
+      let isSorting = false;
+      const fixObserver = new MutationObserver(() => {
+        if (isSorting) return;
+        isSorting = true;
+        fixObserver.disconnect();
+        try {
+          sortFixturesLatestFirst(fixBox);
+        } finally {
+          isSorting = false;
+          fixObserver.observe(fixBox, { childList: true, subtree: true });
+        }
+      });
+      fixObserver.observe(fixBox, { childList: true, subtree: true });
 
       // Load FA Full-Time widgets sequentially so window.lrcode is never overwritten mid-load
       function loadWidgetSequential(steps, idx) {
