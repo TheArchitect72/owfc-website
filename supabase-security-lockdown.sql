@@ -289,7 +289,7 @@ language plpgsql
 security definer
 as $$
 declare
-  protected_emails text[] := array['the.architect@owcc.co.uk', 'the.architect@owfc.co.uk'];
+  protected_emails text[] := array['nickherbert72@gmail.com', 'the.architect@owcc.co.uk', 'the.architect@owfc.co.uk'];
 begin
   if lower(coalesce(old.email, '')) = any(protected_emails) then
     if tg_op = 'DELETE' then

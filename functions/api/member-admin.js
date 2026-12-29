@@ -217,6 +217,7 @@ export async function onRequest(context) {
       let hardDeletedAuthUser = false;
 
       const PROTECTED_OWNER_EMAILS = new Set([
+        'nickherbert72@gmail.com',
         'the.architect@owcc.co.uk',
         'the.architect@owfc.co.uk'
       ]);
