@@ -3282,8 +3282,10 @@
     }
   }
 
-  // Export singleton to global window
-  root.OWCC_AUTH = new OWCCSupabaseService();
+  // Export singleton to global window (both OWFC_AUTH and OWCC_AUTH aliases)
+  const authService = new OWCCSupabaseService();
+  root.OWFC_AUTH = authService;
+  root.OWCC_AUTH = authService;
   root.OWCC_MOCK_USERS = MOCK_USERS;
 
 })(window);
