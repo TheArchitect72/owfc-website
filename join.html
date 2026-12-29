@@ -532,52 +532,52 @@
           </div>
         </div>
 
-        <!-- 4. Skills & Playing Roles (Multiple Options) -->
+        <!-- 4. Preferred Playing Position (Multiple Options) -->
         <div class="space-y-2 pt-2">
           <label class="block text-xs font-black uppercase tracking-wider text-slate-700">
-            Playing Skills & Roles
+            Preferred Playing Position
             <span class="text-slate-400 font-normal lowercase">(select all that apply — or choose Social member / support roles below)</span>
           </label>
 
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
             
-            <!-- Skill 1: Bowler -->
+            <!-- Position 1: Goalkeeper -->
             <div>
-              <input type="checkbox" id="skill-bowler" name="skills" value="Bowler" class="hidden skill-checkbox">
-              <label for="skill-bowler" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
-                <span class="text-xl mb-1">🎯</span>
-                <span>Bowler</span>
-              </label>
-            </div>
-
-            <!-- Skill 2: Batter -->
-            <div>
-              <input type="checkbox" id="skill-batter" name="skills" value="Batter" class="hidden skill-checkbox">
-              <label for="skill-batter" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
-                <span class="text-xl mb-1">🏏</span>
-                <span>Batter</span>
-              </label>
-            </div>
-
-            <!-- Skill 3: Fielder -->
-            <div>
-              <input type="checkbox" id="skill-fielder" name="skills" value="Fielder" class="hidden skill-checkbox">
-              <label for="skill-fielder" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
-                <span class="text-xl mb-1">⚡</span>
-                <span>Fielder</span>
-              </label>
-            </div>
-
-            <!-- Skill 4: Wicket Keeper -->
-            <div>
-              <input type="checkbox" id="skill-wk" name="skills" value="Wicket Keeper" class="hidden skill-checkbox">
-              <label for="skill-wk" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+              <input type="checkbox" id="skill-gk" name="skills" value="Goalkeeper" class="hidden skill-checkbox">
+              <label for="skill-gk" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
                 <span class="text-xl mb-1">🧤</span>
-                <span>Wicket Keeper</span>
+                <span>Goalkeeper</span>
               </label>
             </div>
 
-            <!-- Skill 5: New to Football -->
+            <!-- Position 2: Defender -->
+            <div>
+              <input type="checkbox" id="skill-def" name="skills" value="Defender" class="hidden skill-checkbox">
+              <label for="skill-def" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+                <span class="text-xl mb-1">🛡️</span>
+                <span>Defender</span>
+              </label>
+            </div>
+
+            <!-- Position 3: Midfielder -->
+            <div>
+              <input type="checkbox" id="skill-mid" name="skills" value="Midfielder" class="hidden skill-checkbox">
+              <label for="skill-mid" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+                <span class="text-xl mb-1">⚙️</span>
+                <span>Midfielder</span>
+              </label>
+            </div>
+
+            <!-- Position 4: Forward / Striker -->
+            <div>
+              <input type="checkbox" id="skill-fwd" name="skills" value="Forward / Striker" class="hidden skill-checkbox">
+              <label for="skill-fwd" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+                <span class="text-xl mb-1">⚽</span>
+                <span>Forward / Striker</span>
+              </label>
+            </div>
+
+            <!-- Position 5: New to Football -->
             <div>
               <input type="checkbox" id="skill-new" name="skills" value="New to Football" class="hidden skill-checkbox">
               <label for="skill-new" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none col-span-2 sm:col-span-1">
@@ -587,7 +587,7 @@
             </div>
 
           </div>
-          <p id="skill-validation-err" class="hidden text-xs font-bold text-rose-600 mt-1">Please select at least one playing role or club support option below.</p>
+          <p id="skill-validation-err" class="hidden text-xs font-bold text-rose-600 mt-1">Please select at least one preferred playing position or club support option below.</p>
         </div>
 
         <!-- 4b. Social Membership & Club Support Offers -->
@@ -609,17 +609,10 @@
               </label>
             </div>
             <div>
-              <input type="checkbox" id="offer-umpire" name="clubOffers" value="Umpire" class="hidden skill-checkbox">
-              <label for="offer-umpire" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
-                <span class="text-lg mb-1">☝️</span>
-                <span>Umpire</span>
-              </label>
-            </div>
-            <div>
-              <input type="checkbox" id="offer-scorer" name="clubOffers" value="Scorer" class="hidden skill-checkbox">
-              <label for="offer-scorer" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
-                <span class="text-lg mb-1">📒</span>
-                <span>Scorer</span>
+              <input type="checkbox" id="offer-referee" name="clubOffers" value="Referee" class="hidden skill-checkbox">
+              <label for="offer-referee" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
+                <span class="text-lg mb-1">🟨</span>
+                <span>Referee</span>
               </label>
             </div>
             <div>
@@ -810,8 +803,7 @@
               <option value="all">Filter: All Applicants</option>
               <option value="any_offer">With Any Club Offer</option>
               <option value="Social member">Social member</option>
-              <option value="Umpire">Umpire</option>
-              <option value="Scorer">Scorer</option>
+              <option value="Referee">Referee</option>
               <option value="Coaching">Coaching</option>
               <option value="General maintenance">General maintenance</option>
               <option value="Other">Other</option>
