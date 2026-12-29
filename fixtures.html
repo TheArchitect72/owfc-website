@@ -118,7 +118,9 @@
       }
 
       function sortFixturesLatestFirst(container) {
+        if (container.dataset.sorted === '1') return;
         const tables = container.querySelectorAll('table');
+        if (!tables.length) return;
         tables.forEach(tbl => {
           const parent = tbl.tBodies[0] || tbl;
           const rows = Array.from(parent.querySelectorAll('tr'));
@@ -132,31 +134,22 @@
           }
           withDates.forEach(x => parent.appendChild(x.r));
         });
+        container.dataset.sorted = '1';
       }
-
-      let isSorting = false;
-      const fixObserver = new MutationObserver(() => {
-        if (isSorting) return;
-        isSorting = true;
-        fixObserver.disconnect();
-        try {
-          sortFixturesLatestFirst(fixBox);
-        } finally {
-          isSorting = false;
-          fixObserver.observe(fixBox, { childList: true, subtree: true });
-        }
-      });
-      fixObserver.observe(fixBox, { childList: true, subtree: true });
 
       // Load FA Full-Time widgets sequentially so window.lrcode is never overwritten mid-load
       function loadWidgetSequential(steps, idx) {
         if (idx >= steps.length) return;
-        const { container, lrcode, fallbackUrl, label } = steps[idx];
+        const { container, lrcode, fallbackUrl, label, afterLoad } = steps[idx];
+        delete container.dataset.sorted;
         container.innerHTML = `<div id="lrep${lrcode}" style="width:100%;">Loading ${label}... <a href="${fallbackUrl}" target="_blank" rel="noopener" class="text-[#9A6E00] underline">View on FA Full-Time</a></div>`;
         window.lrcode = lrcode;
         const s = document.createElement('script');
         s.src = 'https://fulltime.thefa.com/client/api/cs1.js?t=' + Date.now();
-        s.onload = () => loadWidgetSequential(steps, idx + 1);
+        s.onload = () => {
+          if (afterLoad) setTimeout(() => afterLoad(container), 400);
+          loadWidgetSequential(steps, idx + 1);
+        };
         s.onerror = () => loadWidgetSequential(steps, idx + 1);
         container.appendChild(s);
       }
@@ -175,7 +168,7 @@
         if (item.lrcodes) {
           widgetsGrid.style.display = 'grid';
           loadWidgetSequential([
-            { container: fixBox, lrcode: item.lrcodes.fixturesResults, fallbackUrl: item.fulltimeUrl, label: 'fixtures & results' },
+            { container: fixBox, lrcode: item.lrcodes.fixturesResults, fallbackUrl: item.fulltimeUrl, label: 'fixtures & results', afterLoad: sortFixturesLatestFirst },
             { container: tableBox, lrcode: item.lrcodes.table, fallbackUrl: item.fulltimeUrl, label: 'league table' }
           ], 0);
         } else {
