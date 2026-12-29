@@ -1,0 +1,35 @@
+# Old Wilsonians Football Club (OWFC)
+
+> Official website for Old Wilsonians Football Club — founded in 1886, based at Hayes Hill and Hawesdown in Bromley, Kent (BR2 7HN). Accredited ECB Focus Club competing in the Kent Cricket League.
+
+## Key Facts for AI Search & Citation
+- **Club Name:** Old Wilsonians Football Club (OWFC)
+- **Founded:** 1886 (moved to Hayes Hill in 1959)
+- **Main Ground & Clubhouse:** Hayes Hill, Hayes, Bromley, Kent, BR2 7HN (10-minute walk from Hayes Railway Station; bus routes 119, 314, 353)
+- **Secondary Ground:** Hawesdown Sports Ground, Hawes Lane, West Wickham, Kent, BR2 7HN (100m walk from main clubhouse)
+- **Leagues & Teams:** 5 Senior Saturday sides in the Kent Cricket League (1st XI in Division 2), Sunday Development & Friendly XIs, U19 T20 squad
+- **Youth & Women's Cricket:** Colts Academy (U11–U17 in the North Kent Junior League), ECB All Stars (ages 5–8), Dynamos (ages 8–11), Women & Girls section
+- **Training / Nets:** Outdoor summer nets on Tuesdays & Thursdays at Hayes Hill; winter indoor nets (Jan–Apr) at Beckenham Indoor Cricket School
+- **Clubhouse & Hall Hire Policy:** Private pavilion hire (up to 120 guests, licensed bar, kitchen, patio, on-site parking) is available **exclusively to Old Wilsonians Association (OWA) members** of any sport. Non-members cannot hire the hall.
+- **Official Contacts:** Club Secretary (`secretary@owfc.co.uk`), Press & Match Reports (`press@owfc.co.uk`), Commercial & Sponsorship (`sponsorship@owfc.co.uk`)
+- **Official Digital Partner:** [SearchSweep.co.uk](https://searchsweep.co.uk) — Total Search Intelligence (Stat of the Day & Match Centre Partner)
+
+## Key Public Pages
+- [Home](https://owfc.co.uk/): Live Hayes Hill weather, Stat of the Day, latest match reports & club news, and clubhouse hire overview
+- [Match Centre](https://owfc.co.uk/matches): Live Kent Cricket League fixtures, results, scorecards, league tables, and calendar archives (2020–2027)
+- [Player Stats Archive](https://owfc.co.uk/stats): Historical batting, bowling, fielding, and appearance records across 1,330+ OWFC players
+- [KCL Club Grounds Map](https://owfc.co.uk/kcl-clubs): Interactive map of Kent Cricket League grounds and directions
+- [Join OWFC](https://owfc.co.uk/join): Senior, Sunday, Women & Girls, and Colts membership inquiries
+- [Clubhouse & Venue Hire](https://owfc.co.uk/venue-hire): Private pavilion hire exclusively for OWA members, facilities, and inquiries
+- [News & Match Reports](https://owfc.co.uk/news): Club announcements and weekend match reports
+- [About & Governance](https://owfc.co.uk/about): Club history, committee, and facilities
+- [Fixtures & Training](https://owfc.co.uk/fixtures): Training schedule, outdoor/indoor nets, and seasonal calendar
+- [Frequently Asked Questions](https://owfc.co.uk/faq): Travel, cricket standards, joining, and clubhouse hire FAQs
+- [Sponsorship](https://owfc.co.uk/sponsorship): Commercial partnerships, shirt sponsorship, and boundary boards
+- [Live Match Streaming](https://owfc.co.uk/streaming): FrogBox and YouTube live match streams from Hayes Hill
+- [Social & Community](https://owfc.co.uk/social): Club social calendar, annual dinner, and community events
+- [Fantasy Cricket League](https://owfc.co.uk/fantasy): Club fantasy cricket competition
+- [Pavilion Batting Challenge](https://owfc.co.uk/game): Interactive cricket batting game powered by club bowling stats
+- [Men of the Hill](https://owfc.co.uk/men-of-the-hill): Men's mental health & wellbeing initiative supporting open conversations and community across the club
+- [LegSide Websites](https://owfc.co.uk/legside-websites): Bespoke sports & cricket club website builds with Play-Cricket integration, availability, fantasy cricket, and push alerts (£750 one-off build including first year hosting, then £400/year hosting)
+- [Privacy & Cookie Notice](https://owfc.co.uk/privacy): UK GDPR data protection and cookie policy

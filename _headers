@@ -1,0 +1,81 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy-Report-Only: default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self'
+
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
+/availability
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/availability.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/team-sheets
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/team-sheets.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/submit-match-report
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/submit-match-report.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/submit-news
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/submit-news.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/supabase-email-reset-password
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/supabase-email-reset-password.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/resend-broadcast-sponsorship-email
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/resend-broadcast-sponsorship-email.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/offline
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/offline.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/owa
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/owa/
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/owa/index.html
+  X-Robots-Tag: noindex, nofollow, noarchive

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historic Stats &amp; Records | Old Wilsonians FC</title>
+  <meta name="description" content="All-time Old Wilsonians FC player appearances and goalscoring records (1950–2019/20)." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .owfc-shell { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+    .owfc-nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
+    .owfc-nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+    .owfc-nav-links a { color: inherit; text-decoration: none; opacity: 0.85; }
+    .owfc-nav-links a:hover, .owfc-nav-links a.active { opacity: 1; text-decoration: underline; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+    .controls input, .controls select { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: inherit; font-size: 14px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px; }
+    .stat-val { font-size: 24px; font-weight: 700; color: #eab308; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    th { opacity: 0.75; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header class="owfc-nav">
+    <a href="/index.html" style="font-weight:700;font-size:18px;color:inherit;text-decoration:none;">Old Wilsonians FC</a>
+    <nav class="owfc-nav-links">
+      <a href="/index.html">Home</a>
+      <a href="/fixtures.html">Fixtures &amp; Tables</a>
+      <a href="/team-sheets.html">Team Sheets</a>
+      <a href="/availability.html">Availability</a>
+      <a href="/stats.html" class="active">Historic Stats</a>
+      <a href="/news.html">News</a>
+      <a href="/join.html">Join</a>
+    </nav>
+  </header>
+
+  <main class="owfc-shell">
+    <h1>All-Time Player Statistics</h1>
+    <p id="stats-subtitle" style="opacity:0.75;">Loading historic records...</p>
+
+    <div class="summary-grid" id="summary-grid"></div>
+
+    <div class="controls">
+      <input id="search-input" type="search" placeholder="Search player name..." style="flex:1;min-width:220px;" />
+      <select id="team-filter">
+        <option value="ALL">All Teams (Total)</option>
+        <option value="1st">1st XI</option>
+        <option value="2nd">2nd XI</option>
+        <option value="3rd">3rd XI</option>
+        <option value="4th">4th XI</option>
+        <option value="5th">5th XI</option>
+        <option value="6th">6th XI</option>
+        <option value="7th">7th XI</option>
+        <option value="8th">8th XI</option>
+        <option value="9th">9th XI</option>
+        <option value="10th">10th XI</option>
+        <option value="Vets">Veterans</option>
+        <option value="Pre69">Pre-1969</option>
+      </select>
+      <select id="sort-by">
+        <option value="apps">Sort by Appearances</option>
+        <option value="goals">Sort by Goals</option>
+      </select>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th class="num">Appearances</th>
+            <th class="num">Goals</th>
+            <th class="num">Goals / Game</th>
+          </tr>
+        </thead>
+        <tbody id="stats-tbody"></tbody>
+      </table>
+    </div>
+    <p id="count-note" style="opacity:0.7;font-size:13px;margin-top:12px;"></p>
+  </main>
+
+  <script src="/player-stats-data.js"></script>
+  <script src="/pwa.js" defer></script>
+  <script>
+    (function () {
+      const store = window.OWFC_PLAYER_STATS || { players: [] };
+      const players = store.players || [];
+      document.getElementById('stats-subtitle').textContent =
+        `${store.seasonRange || '1950–2019/20'} • ${players.length.toLocaleString()} players (${store.source || 'OWFC Archive'})`;
+
+      const topApps = [...players].sort((a, b) => b.apps - a.apps)[0];
+      const topGoals = [...players].sort((a, b) => b.goals - a.goals)[0];
+      document.getElementById('summary-grid').innerHTML = `
+        <div class="stat-card"><div style="opacity:.75;font-size:13px;">Players Indexed</div><div class="stat-val">${players.length.toLocaleString()}</div></div>
+        <div class="stat-card"><div style="opacity:.75;font-size:13px;">Record Appearances</div><div class="stat-val">${topApps ? topApps.apps.toLocaleString() : '-'}</div><div style="font-size:13px;">${topApps ? topApps.name : ''}</div></div>
+        <div class="stat-card"><div style="opacity:.75;font-size:13px;">Record Goalscorer</div><div class="stat-val">${topGoals ? topGoals.goals.toLocaleString() : '-'}</div><div style="font-size:13px;">${topGoals ? topGoals.name : ''}</div></div>
+      `;
+
+      const searchEl = document.getElementById('search-input');
+      const teamEl = document.getElementById('team-filter');
+      const sortEl = document.getElementById('sort-by');
+      const tbody = document.getElementById('stats-tbody');
+      const note = document.getElementById('count-note');
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const team = teamEl.value;
+        const sort = sortEl.value;
+
+        const rows = players
+          .map(p => {
+            const apps = team === 'ALL' ? p.apps : (p.teams[team]?.[0] || 0);
+            const goals = team === 'ALL' ? p.goals : (p.teams[team]?.[1] || 0);
+            return { name: p.name, apps, goals };
+          })
+          .filter(r => (r.apps > 0 || r.goals > 0) && (!q || r.name.toLowerCase().includes(q)))
+          .sort((a, b) => sort === 'goals' ? (b.goals - a.goals || b.apps - a.apps) : (b.apps - a.apps || b.goals - a.goals));
+
+        const shown = rows.slice(0, 100);
+        tbody.innerHTML = shown.map((r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${r.name}</td>
+            <td class="num">${r.apps.toLocaleString()}</td>
+            <td class="num">${r.goals.toLocaleString()}</td>
+            <td class="num">${r.apps ? (r.goals / r.apps).toFixed(2) : '0.00'}</td>
+          </tr>
+        `).join('');
+        note.textContent = `Showing top ${shown.length} of ${rows.length.toLocaleString()} matching players.`;
+      }
+
+      searchEl.addEventListener('input', render);
+      teamEl.addEventListener('change', render);
+      sortEl.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>

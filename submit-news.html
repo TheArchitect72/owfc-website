@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Submit News Article | Old Wilsonians Football Club</title>
+  <meta name="description" content="Submit official news articles, Colts academy reports, social announcements, and club updates for review and publication on the Old Wilsonians FC website.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="preload" href="/vendor/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#site-header" blocking="render">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#3A3D44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="OWFC">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Tailwind CSS & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            owcc: {
+              navy: '#3A3D44',
+              navydark: '#32353C',
+              gold: '#F5C518',
+              cream: '#EFEFEC',
+              border: '#D6D6D0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261227">
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/vendor/supabase.min.js"></script>
+  <script src="supabase-client.js?v=20261227"></script>
+  <script src="architect-dialog.js"></script>
+  <script src="pwa.js?v=20261227" defer></script>
+
+  <style>
+    body { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .toolbar-btn {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid #D6D6D0;
+      background-color: #FFFFFF;
+      color: #111214;
+      transition: all 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .toolbar-btn:hover {
+      background-color: #EFEFEC;
+      border-color: #111214;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F7F4] text-slate-800 min-h-screen flex flex-col font-sans">
+
+  <!-- MAIN HEADER & NAVIGATION -->
+  <!-- SHARP TWO-TONE CLUB TRIM (Black Keyline Accent + OWFC Yellow Ribbon) -->
+  <div class="w-full">
+    <div class="h-1 w-full bg-[#111214]"></div>
+    <div class="h-1 w-full bg-[#F5C518]"></div>
+  </div>
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-1.5 lg:py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Crest -->
+      <a href="/" class="flex items-center gap-2.5 lg:gap-3.5 group">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
+        <div>
+          <div class="font-heritage font-bold text-base lg:text-xl text-owcc-navy tracking-tight leading-tight whitespace-nowrap flex items-center gap-2">
+            <span>Old Wilsonians FC</span>
+          </div>
+          <div class="hidden lg:block text-xs text-slate-500">Hayes Hill, Bromley</div>
+        </div>
+      </a>
+
+      <!-- LOGGED IN PORTAL NAVIGATION (Responsive Desktop Nav + Mobile Burger Menu) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-owcc-navy">
+          <a href="availability.html" class="px-3 py-2 rounded-xl bg-slate-100 text-owcc-navy font-bold transition" title="Member Availability">
+            Availability
+          </a>
+
+          <a href="team-sheets.html" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition" title="Matchday Team Sheets">
+            Team Sheets
+          </a>
+
+          <!-- Match Centre Dropdown -->
+          <div class="relative group">
+            <button type="button" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
+              <span>Match Centre</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu absolute top-full right-0 w-64 pt-2 z-50">
+              <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1">
+                <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Calendar and team results</a>
+                <a href="matches.html#team-sheets" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Team sheets</a>
+                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Kent League Standings</a>
+                <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Player Stats</a>
+                <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Live match streaming</a>
+                <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">KCL Club Grounds Map</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- User Profile Chip & DB Tool (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">
+          <div id="user-session-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold">
+            <span id="badge-avatar-icon">👤</span>
+            <span id="badge-user-name" class="font-bold text-slate-900 max-w-[120px] truncate">Guest</span>
+            <span id="badge-user-role" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-200 text-amber-950 font-black">Player</span>
+          </div>
+
+          <button 
+            onclick="openSupabaseConfigModal()" 
+            class="hidden items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs transition border border-slate-200"
+            title="Supabase Database Settings"
+          >
+            <span>⚙️</span>
+          </button>
+        </div>
+
+        <!-- Mobile Burger Button -->
+        <button
+          type="button"
+          id="mobile-menu-toggle-btn"
+          onclick="toggleMobileMenu()"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden p-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] transition cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Accordion -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-3 max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain shadow-2xl">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">Members Area</div>
+      <div class="grid grid-cols-1 gap-1.5 text-sm font-semibold text-[#111214]">
+        <a href="availability.html" class="py-2.5 px-3 rounded-xl bg-[#EFEFEC] border-l-4 border-[#F5C518] font-bold text-[#111214]">Availability</a>
+        <a href="team-sheets.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Team Sheets</a>
+        <a href="matches.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Match Centre</a>
+        <a href="kcl-clubs.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">KCL Club Grounds Map</a>
+        <a href="/?stay=home" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-zinc-600 transition border-t border-[#EFEFEC] mt-1 pt-2.5">← Club Homepage</a>
+      </div>
+      <button
+        type="button"
+        onclick="toggleMobileMenu(); handlePortalLogout();"
+        class="w-full py-2.5 px-4 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+      >
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <!-- NEWSROOM BAR (below the header, so the header sits where it does on every other page) -->
+  <div class="bg-owcc-navydark text-white text-[11px] py-1.5 px-4 sm:px-8 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="tracking-wide">OWFC Newsroom Portal • Official Club Editorial Desk</span>
+      </div>
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="submit-match-report.html" class="hover:text-amber-400 transition font-medium">Submit Match Report →</a>
+        <a href="news.html" class="hover:text-amber-400 transition">View Public Newsroom →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-5xl mx-auto w-full px-4 sm:px-8 py-8 sm:py-12">
+
+    <!-- ==================================================== -->
+    <!-- MEMBERS AREA LOGIN GATE (Club Members Only)          -->
+    <!-- ==================================================== -->
+    <div id="auth-gate" class="bg-white border border-owcc-border p-6 sm:p-10 shadow-sm max-w-lg mx-auto text-center space-y-4">
+      <div class="w-12 h-12 bg-owcc-navy text-amber-400 flex items-center justify-center mx-auto text-xl font-bold">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+        <span>Members Area • Playing &amp; Non-Playing Members</span>
+      </div>
+
+      <h2 class="text-2xl font-bold text-owcc-navy">Club Member Login Required</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Submitting club news articles is open to registered Old Wilsonians FC club members (playing &amp; non-playing members welcome). Please log into your Members Area account to continue.
+      </p>
+
+      <!-- Session Expired Notification -->
+      <div id="gate-session-expired" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-300 p-3 mb-2 rounded text-left flex items-start gap-2.5">
+        <span class="text-base leading-none">⏱️</span>
+        <div>
+          <div class="font-bold">Session Timed Out</div>
+          <div class="text-[11px] text-amber-800 mt-0.5">Your news editing session has expired. Please log into the Members Area again to continue.</div>
+        </div>
+      </div>
+
+      <!-- PRIMARY ACTION: Direct Link to Members Area Login / Sign Up -->
+      <div class="space-y-3 pt-2">
+        <a 
+          href="availability.html?tab=signin&returnTo=submit-news.html" 
+          class="w-full py-3.5 px-4 bg-owcc-navy hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+        >
+          <span>Log In to Members Area →</span>
+        </a>
+        <a 
+          href="availability.html?tab=signup&returnTo=submit-news.html" 
+          class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-owcc-navy border border-slate-300 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>New Member? Sign Up →</span>
+        </a>
+        <p class="text-[11px] text-slate-500">
+          Takes you to the club login screen and redirects back here once authenticated.
+        </p>
+
+        <!-- Divider -->
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+          <div class="relative flex justify-center text-[10px] uppercase font-bold text-slate-400 bg-white px-3">
+            Or Sign In Directly Below
+          </div>
+        </div>
+
+        <!-- Quick Member Sign-In Form -->
+        <form id="direct-signin-form" onsubmit="handleDirectSignIn(event)" class="space-y-3 text-left">
+          <div>
+            <label for="direct-email" class="block text-xs font-bold uppercase text-slate-700 mb-1">Registered Club Email</label>
+            <input 
+              type="email" 
+              id="direct-email" 
+              placeholder="player@owfc.co.uk" 
+              required 
+              class="w-full px-3.5 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+          </div>
+          <div>
+            <label for="direct-password" class="block text-xs font-bold uppercase text-slate-700 mb-1">Password</label>
+            <input 
+              type="password" 
+              id="direct-password" 
+              placeholder="Enter your account password" 
+              required 
+              class="w-full px-3.5 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+          </div>
+          <div id="direct-signin-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 p-2.5"></div>
+          <button 
+            type="submit" 
+            class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+          >
+            Sign In as Member
+          </button>
+        </form>
+
+        <!-- Editor Passcode Option -->
+        <div class="pt-3 border-t border-slate-100 text-left">
+          <button type="button" onclick="toggleEditorPasscodeBox()" class="text-xs text-slate-500 hover:text-owcc-navy underline font-medium cursor-pointer">
+            🔑 Club Editor? Enter Approvals Passcode
+          </button>
+          <div id="editor-passcode-box" class="hidden mt-3 p-3 bg-slate-50 border border-slate-200 space-y-2">
+            <label for="gate-passcode" class="block text-[11px] font-bold uppercase text-slate-700">Editor Passcode</label>
+            <div class="flex gap-2">
+              <input 
+                type="password" 
+                id="gate-passcode" 
+                placeholder="Enter editor passcode" 
+                class="flex-1 px-3 py-1.5 border border-owcc-border text-xs text-owcc-navy focus:outline-none"
+              >
+              <button type="button" onclick="handleUnlockPasscode()" class="px-3 py-1.5 bg-owcc-navy hover:bg-slate-800 text-white font-bold text-xs cursor-pointer">
+                Unlock
+              </button>
+            </div>
+            <div id="gate-error" class="hidden text-xs text-rose-600">Incorrect editor passcode.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- UNLOCKED PORTAL (Tabs: Submit Article & Approvals Queue) -->
+    <!-- ==================================================== -->
+    <div id="portal-content" class="hidden space-y-8">
+
+      <!-- Portal Header & Role Status -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-owcc-border">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span id="portal-role-badge" class="text-xs font-bold text-owcc-navy">
+              🟢 News Reporter Mode Active
+            </span>
+            <span class="text-slate-400">•</span>
+            <span id="portal-user-badge" class="text-xs text-slate-700 font-semibold">
+              Logged in via Members Area
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-owcc-navy mt-1">
+            Submit News Article
+          </h1>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Draft your article below with headings, formatting, and uploaded photos. Once submitted, it will be queued for editorial review.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="availability.html" class="px-3 py-1.5 border border-slate-300 text-slate-700 hover:text-owcc-navy text-xs font-semibold hover:bg-slate-100 transition rounded-none">
+            Members Area
+          </a>
+          <button 
+            type="button" 
+            onclick="lockPortal()" 
+            class="px-3 py-1.5 border border-rose-300 text-rose-700 hover:text-rose-900 text-xs font-semibold hover:bg-rose-50 transition cursor-pointer"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB NAVIGATION -->
+      <div class="flex items-center border-b border-owcc-border text-xs sm:text-sm font-bold">
+        <button 
+          id="tab-btn-submit" 
+          type="button" 
+          onclick="switchTab('submit')" 
+          class="px-6 py-3 font-bold text-sm text-owcc-navy border-b-2 border-owcc-navy -mb-[1px] transition"
+        >
+          ✍️ New News Article
+        </button>
+        <button 
+          id="tab-btn-approvals" 
+          type="button" 
+          onclick="switchTab('approvals')" 
+          class="hidden px-6 py-3 font-bold text-sm text-slate-500 hover:text-owcc-navy border-b-2 border-transparent -mb-[1px] transition flex items-center gap-2"
+        >
+          <span>📋 Editorial Approvals</span>
+          <span id="pending-count-pill" class="px-2 py-0.5 text-[10px] bg-amber-500 text-slate-950 rounded-full font-black">
+            0
+          </span>
+        </button>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- TAB A: SUBMISSION FORM                                -->
+      <!-- ==================================================== -->
+      <div id="tab-submit" class="space-y-6">
+
+        <!-- Submission Success Alert (Hidden by default) -->
+        <div id="submit-success-alert" class="hidden p-6 bg-emerald-50 border-2 border-emerald-600 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-900 font-bold text-base">
+            <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span>Article Submitted for Editorial Approval!</span>
+          </div>
+          <p class="text-xs text-emerald-800 leading-relaxed">
+            Your news article has been securely recorded and queued for the club press editor. Automated email notifications have been dispatched to the editorial committee.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button 
+              type="button" 
+              onclick="resetFormForNewArticle()" 
+              class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition"
+            >
+              + Submit Another Article
+            </button>
+            <button 
+              type="button" 
+              onclick="switchTab('approvals')" 
+              class="px-4 py-2 bg-white border border-emerald-600 text-emerald-900 font-bold text-xs uppercase tracking-wider hover:bg-emerald-100 transition"
+            >
+              View Approvals Queue →
+            </button>
+            <a 
+              id="success-mailto-btn" 
+              href="#" 
+              class="px-4 py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition"
+            >
+              <span>✉️ Send Manual Email Backup</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <form id="news-article-form" onsubmit="handleArticleSubmit(event)" class="bg-white border border-owcc-border p-6 sm:p-8 space-y-6 shadow-sm">
+
+          <!-- Headline -->
+          <div>
+            <label for="news-heading" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              Article Headline <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="news-heading" 
+              placeholder="e.g. Over 90 Juniors Attend Friday Colts Night & ECB All Stars Programme" 
+              required 
+              oninput="updatePreview()"
+              class="w-full px-4 py-2.5 border border-owcc-border text-sm font-semibold text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+            <p class="text-[11px] text-slate-500 mt-1">Make your headline clear and engaging for club members and visitors.</p>
+          </div>
+
+          <!-- Secondary Headline / Strapline -->
+          <div>
+            <label for="news-subheading" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              Secondary Headline / Strapline (Optional)
+            </label>
+            <input 
+              type="text" 
+              id="news-subheading" 
+              placeholder="e.g. Record attendance at Hayes Hill as young cricketers participate in structured coaching drills" 
+              oninput="updatePreview()"
+              class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+            <p class="text-[11px] text-slate-500 mt-1">A one-sentence summary displayed beneath the main headline.</p>
+          </div>
+
+          <!-- Date & Category Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="news-date" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Publication Date <span class="text-rose-600">*</span>
+              </label>
+              <input 
+                type="date" 
+                id="news-date" 
+                required 
+                onchange="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+
+            <div>
+              <label for="news-category" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Section / Category
+              </label>
+              <select 
+                id="news-category" 
+                onchange="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy bg-white"
+              >
+                <option value="general">Club News & Announcements</option>
+                <option value="colts">Junior Colts & Academy</option>
+                <option value="social">Clubhouse Social & Events</option>
+                <option value="grounds">Ground Maintenance & Square</option>
+                <option value="committee">Committee & AGMs</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Author Information -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="news-author" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Author / Reporter Name <span class="text-rose-600">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="news-author" 
+                placeholder="e.g. Phil Forbes (Junior Development Manager)" 
+                required 
+                oninput="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+
+            <div>
+              <label for="news-email" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Author Email (Optional, for editorial queries)
+              </label>
+              <input 
+                type="email" 
+                id="news-email" 
+                placeholder="e.g. yourname@owfc.co.uk" 
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- PHOTO UPLOAD & PREVIEW                     -->
+          <!-- ========================================== -->
+          <div class="p-5 bg-[#EFEFEC] border border-owcc-border space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-800">
+                  Article Lead Photo / Image
+                </label>
+                <p class="text-[11px] text-slate-600">Upload a photograph from the match, coaching session, or social event (JPG, PNG, WebP up to 5MB).</p>
+              </div>
+              <span class="text-[10px] font-mono uppercase px-2 py-0.5 bg-white border border-slate-300 text-slate-700">Photo Upload</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-8">
+                <input 
+                  type="file" 
+                  id="news-photo-input" 
+                  accept="image/png, image/jpeg, image/webp" 
+                  onchange="handlePhotoUpload(event)"
+                  class="block w-full text-xs text-slate-600 file:mr-4 file:py-2.5 file:px-4 file:border-0 file:text-xs file:font-bold file:bg-[#3A3D44] file:text-white hover:file:bg-[#4A4E57] file:cursor-pointer cursor-pointer border border-slate-300 bg-white"
+                >
+                <div class="mt-2">
+                  <input 
+                    type="text" 
+                    id="news-photo-caption" 
+                    placeholder="Optional photo caption or credit (e.g. Action shot from Hayes Hill outfield)" 
+                    oninput="updatePreview()"
+                    class="w-full px-3 py-1.5 border border-slate-300 text-xs text-slate-800 bg-white focus:outline-none focus:border-owcc-navy"
+                  >
+                </div>
+              </div>
+
+              <!-- Uploaded Image Thumbnail Preview -->
+              <div class="sm:col-span-4 flex items-center justify-center">
+                <div id="photo-preview-box" class="w-full aspect-[16/10] bg-white border border-slate-300 overflow-hidden relative flex items-center justify-center text-slate-400 text-xs text-center p-2">
+                  <span id="photo-placeholder-text">No photo selected</span>
+                  <img id="photo-preview-img" src="" alt="Photo preview" class="hidden w-full h-full object-cover">
+                  <button 
+                    type="button" 
+                    id="remove-photo-btn" 
+                    onclick="removeUploadedPhoto()" 
+                    class="hidden absolute top-1 right-1 px-1.5 py-0.5 bg-rose-600 text-white text-[10px] font-bold rounded shadow hover:bg-rose-700"
+                    title="Remove photo"
+                  >
+                    ✕ Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================== -->
+          <!-- FORMATTING TOOLBAR & CONTENT TEXTBOX       -->
+          <!-- ========================================== -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="news-content" class="block text-xs font-bold uppercase text-slate-700">
+                Article Story & Content <span class="text-rose-600">*</span>
+              </label>
+              <span id="word-count" class="text-[11px] text-slate-500 font-mono">0 words</span>
+            </div>
+
+            <!-- Formatting Toolbar -->
+            <div class="flex flex-wrap items-center gap-1.5 p-2 bg-[#EFEFEC] border border-owcc-border border-b-0">
+              <span class="text-[10px] font-bold uppercase text-slate-500 mr-1">Format:</span>
+              <button type="button" onclick="formatText('bold')" class="toolbar-btn" title="Bold text">
+                <strong>B</strong>
+              </button>
+              <button type="button" onclick="formatText('italic')" class="toolbar-btn" title="Italic text">
+                <em>I</em>
+              </button>
+              <button type="button" onclick="formatText('underline')" class="toolbar-btn" title="Underline text">
+                <u>U</u>
+              </button>
+              <span class="text-slate-300">|</span>
+              <button type="button" onclick="formatText('h2')" class="toolbar-btn" title="Heading 2">
+                H2
+              </button>
+              <button type="button" onclick="formatText('h3')" class="toolbar-btn" title="Heading 3">
+                H3
+              </button>
+              <span class="text-slate-300">|</span>
+              <button type="button" onclick="formatText('quote')" class="toolbar-btn" title="Blockquote">
+                “ Quote
+              </button>
+              <button type="button" onclick="formatText('bullet')" class="toolbar-btn" title="Bullet List">
+                • List
+              </button>
+              <button type="button" onclick="formatText('number')" class="toolbar-btn" title="Numbered List">
+                1. List
+              </button>
+              <span class="text-slate-300">|</span>
+              <button type="button" onclick="formatText('link')" class="toolbar-btn" title="Insert Link">
+                🔗 Link
+              </button>
+              <button type="button" onclick="formatText('paragraph')" class="toolbar-btn" title="Paragraph Break">
+                ¶ Break
+              </button>
+            </div>
+
+            <textarea 
+              id="news-content" 
+              rows="12" 
+              required 
+              oninput="handleContentInput()" 
+              placeholder="Write or paste your article text here. You can use the formatting toolbar buttons above to add bold, italics, section headers, bullet lists, blockquotes, and links..."
+              class="w-full px-4 py-3 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy font-mono leading-relaxed"
+            ></textarea>
+            <p class="text-[11px] text-slate-500 mt-1">Tip: Select any text and click a formatting button above, or click a button to insert formatting at the cursor.</p>
+          </div>
+
+          <!-- PRIMARY SUBMIT BUTTON -->
+          <div class="mt-8 p-6 bg-[#EFEFEC] border-2 border-[#111214] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div class="font-bold text-base text-[#111214]">Finished your article?</div>
+              <p class="text-xs text-slate-600 mt-0.5">Click submit to send your article to the club editor for review and publishing.</p>
+            </div>
+            <button 
+              type="submit" 
+              id="submit-btn" 
+              style="background-color: #111214 !important; color: #FFFFFF !important;"
+              class="w-full sm:w-auto px-8 py-4 bg-[#3A3D44] hover:bg-[#4A4E57] text-white font-bold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>Submit News Article for Approval</span>
+            </button>
+          </div>
+
+          <!-- LIVE PREVIEW TOGGLE -->
+          <div class="pt-6 border-t border-owcc-border">
+            <button 
+              type="button" 
+              onclick="togglePreviewBox()" 
+              class="text-xs font-bold text-[#111214] hover:text-amber-600 flex items-center gap-2 py-2 px-3 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition"
+            >
+              <span id="preview-toggle-icon">👁</span>
+              <span id="preview-toggle-text">Preview Formatted Article (Click to view preview)</span>
+            </button>
+
+            <div id="preview-wrapper" class="hidden mt-4 border border-owcc-border bg-slate-50 p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-owcc-border pb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Live Article Preview (How it will appear on the site once published)
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300">
+                  Draft Preview
+                </span>
+              </div>
+
+              <!-- Formatted Article Container -->
+              <div class="bg-white p-6 sm:p-8 border border-owcc-border space-y-5">
+                
+                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <span id="preview-category-badge" class="px-2.5 py-1 bg-owcc-navy text-white font-bold text-xs uppercase">Club News</span>
+                  <span>•</span>
+                  <span id="preview-date">Today</span>
+                  <span>•</span>
+                  <span>By <span id="preview-author" class="font-semibold text-slate-700">Author Name</span></span>
+                </div>
+
+                <div>
+                  <h2 id="preview-heading" class="text-2xl sm:text-3xl font-extrabold text-owcc-navy leading-snug">
+                    Article Headline will appear here
+                  </h2>
+                  <p id="preview-subheading" class="text-sm font-medium text-slate-600 mt-2 italic leading-relaxed hidden">
+                    Secondary strapline will appear here
+                  </p>
+                </div>
+
+                <!-- Preview Photo Container -->
+                <div id="preview-photo-container" class="hidden space-y-1.5">
+                  <div class="w-full aspect-[16/9] max-h-96 overflow-hidden bg-slate-100 border border-slate-200">
+                    <img id="preview-photo-img" src="" alt="Article photo" class="w-full h-full object-cover">
+                  </div>
+                  <div id="preview-photo-caption" class="text-[11px] text-slate-500 italic text-right"></div>
+                </div>
+
+                <!-- Formatted Narrative -->
+                <div id="preview-content" class="text-sm text-slate-700 space-y-3 leading-relaxed">
+                  <p class="text-slate-400 italic">Story text will preview here formatted as you type...</p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+                  <div>Official Club News • Old Wilsonians FC</div>
+                  <div class="text-[11px] text-amber-700 font-semibold">Status: Pending Approval</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- TAB B: PENDING APPROVALS QUEUE (EDITOR / ADMIN)       -->
+      <!-- ==================================================== -->
+      <div id="tab-approvals" class="hidden space-y-6">
+
+        <div class="bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-950">
+          <div>
+            <div class="font-bold text-sm">Newsroom Editorial Review & Approval Queue</div>
+            <div class="text-amber-800 mt-0.5">
+              Review submitted news articles below. Clicking <strong>Approve & Publish</strong> will instantly publish the article to the club newsroom and the homepage.
+            </div>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button 
+              type="button" 
+              onclick="loadPendingArticles()" 
+              class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold transition flex items-center gap-1 cursor-pointer"
+            >
+              <span>↻ Refresh Queue</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pending Items Container -->
+        <div id="pending-items-list" class="space-y-6">
+          <div class="text-center py-12 text-slate-500 text-sm border border-owcc-border">
+            Loading pending news articles...
+          </div>
+        </div>
+        <div id="clear-all-pending-wrap" class="hidden text-right pt-1">
+          <button type="button" onclick="handleClearAllPendingArticles()" class="text-[11px] text-rose-700 hover:underline font-semibold cursor-pointer">
+            Clear all <span id="clear-pending-count">0</span> pending articles
+          </button>
+        </div>
+
+        <!-- Published News Articles (Admin Edit / Manage) -->
+        <div class="pt-8 border-t border-owcc-border space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-heritage font-bold text-xl text-owcc-navy flex items-center gap-2">
+                <span>Published News Articles</span>
+                <span id="published-count-pill" class="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold rounded-full">0</span>
+              </h3>
+              <p class="text-xs text-slate-500">Edit headline, category, date, or story content on published club articles.</p>
+            </div>
+            <button type="button" onclick="loadPublishedArticlesAdmin()" class="px-3 py-1.5 bg-[#111214] hover:bg-[#3A3D44] text-white border border-[#F5C518] text-xs font-bold transition cursor-pointer">
+              ↻ Refresh Published
+            </button>
+          </div>
+          <div id="published-items-list" class="space-y-4">
+            <div class="text-center py-8 text-slate-500 text-xs border border-owcc-border">Loading published news articles...</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ADMIN EDIT NEWS ARTICLE MODAL -->
+    <div id="edit-article-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white border border-owcc-border shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-5 my-auto max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-owcc-border pb-3">
+          <h3 class="font-heritage font-bold text-xl text-owcc-navy">Edit News Article</h3>
+          <button type="button" onclick="closeEditArticleModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">✕</button>
+        </div>
+        <form onsubmit="handleSaveEditedArticle(event)" class="space-y-4 text-xs">
+          <input type="hidden" id="edit-art-id">
+          <div>
+            <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Headline</label>
+            <input type="text" id="edit-art-heading" required class="w-full px-3 py-2 border border-slate-300 text-sm font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Subheading</label>
+            <input type="text" id="edit-art-subheading" class="w-full px-3 py-2 border border-slate-300">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Category</label>
+              <select id="edit-art-category" class="w-full px-3 py-2 border border-slate-300 font-semibold">
+                <option value="general">Club News &amp; Announcements</option>
+                <option value="colts">Junior Colts &amp; Academy</option>
+                <option value="social">Clubhouse Social &amp; Events</option>
+                <option value="grounds">Ground Maintenance &amp; Square</option>
+                <option value="committee">Committee &amp; AGMs</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Article Date</label>
+              <input type="date" id="edit-art-date" required class="w-full px-3 py-2 border border-slate-300">
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Image URL</label>
+              <input type="text" id="edit-art-image-url" class="w-full px-3 py-2 border border-slate-300">
+            </div>
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Image Caption</label>
+              <input type="text" id="edit-art-image-caption" class="w-full px-3 py-2 border border-slate-300">
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Story Content</label>
+            <textarea id="edit-art-content" rows="7" required class="w-full px-3 py-2 border border-slate-300 text-sm leading-relaxed"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-3 pt-2 border-t border-owcc-border">
+            <button type="button" onclick="closeEditArticleModal()" class="px-4 py-2 border border-slate-300 text-slate-700 font-bold cursor-pointer">Cancel</button>
+            <button type="submit" id="edit-art-save-btn" class="px-5 py-2 bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold cursor-pointer">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- STICKY ACTION BAR AT BOTTOM OF SCREEN -->
+    <div id="sticky-submit-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-[#3A3D44] text-white py-3.5 px-4 sm:px-8 border-t-2 border-[#F5C518] shadow-2xl flex items-center justify-between">
+      <div class="hidden sm:block">
+        <div class="font-bold text-xs text-amber-300">Ready to submit your article?</div>
+        <div class="text-[11px] text-slate-300">Ensure headline, date, author, and story text are filled above.</div>
+      </div>
+      <button 
+        type="button" 
+        onclick="triggerFormSubmit()" 
+        style="background-color: #F5C518 !important; color: #111214 !important;"
+        class="w-full sm:w-auto px-8 py-3 bg-[#F5C518] hover:bg-amber-400 text-[#111214] font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Submit News Article for Approval</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#373A40] text-zinc-200 border-t-[3px] border-[#F5C518] py-12 px-4 sm:px-8 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
+        <div>
+          <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1886</div>
+          <div class="text-[11px] text-zinc-400 mt-1">Secondary ground: Hawesdown, West Wickham, BR2 7HN • Serving Bromley, Hayes, Beckenham & Orpington</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="/" class="text-white hover:text-[#F5C518] hover:underline transition">Home</a>
+        <a href="news.html" class="text-white hover:text-[#F5C518] hover:underline transition">Newsroom</a>
+        <a href="matches.html#matchday-finder" class="text-white hover:text-[#F5C518] hover:underline transition">Fixtures</a>
+        <a href="matches.html" class="text-white hover:text-[#F5C518] hover:underline transition">Match Centre</a>
+        <a href="venue-hire.html" class="text-white hover:text-[#F5C518] hover:underline transition">Clubhouse Hire</a>
+        <a href="faq.html" class="text-white hover:text-[#F5C518] hover:underline transition">FAQ</a>
+        <a href="social.html" class="text-white hover:text-[#F5C518] hover:underline transition">Social</a>
+        <a href="availability.html" class="text-white hover:text-[#F5C518] hover:underline transition">Availability</a>
+        <a href="men-of-the-hill.html" class="text-white hover:text-[#F5C518] hover:underline transition">Men of the Hill</a>
+        <a href="about.html" class="text-white hover:text-[#F5C518] hover:underline transition">About OWFC</a>
+        <a href="/privacy" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
+        <a href="legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
+        <a href="legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
+        <a href="https://oldwilsonians.play-cricket.com" target="_blank" class="text-[#F5C518] hover:underline transition">Play-Cricket ↗</a>
+      </div>
+
+      <div class="text-zinc-400">
+        &copy; 2026 Old Wilsonians Football Club.
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONTROLLER SCRIPT -->
+  <script>
+    const SESSION_KEY = 'owcc_reporter_auth_role';
+    const SESSION_TIME_KEY = 'owcc_reporter_auth_time';
+    const SESSION_TIMEOUT_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+    let currentRole = null;
+    let uploadedPhotoBase64 = '';
+    let sessionTimer = null;
+    let lastActivityTouch = 0;
+
+    function getStoredSession() {
+      const role = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+      const timeStr = sessionStorage.getItem(SESSION_TIME_KEY) || localStorage.getItem(SESSION_TIME_KEY);
+      if (!role || !timeStr) return null;
+      const time = parseInt(timeStr, 10);
+      const elapsed = Date.now() - time;
+      if (isNaN(time) || elapsed >= SESSION_TIMEOUT_MS) {
+        clearAuthSession();
+        return null;
+      }
+      return { role, remaining: SESSION_TIMEOUT_MS - elapsed };
+    }
+
+    function saveAuthSession(role) {
+      const now = Date.now().toString();
+      sessionStorage.setItem(SESSION_KEY, role);
+      sessionStorage.setItem(SESSION_TIME_KEY, now);
+      localStorage.setItem(SESSION_KEY, role);
+      localStorage.setItem(SESSION_TIME_KEY, now);
+    }
+
+    function clearAuthSession() {
+      sessionStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_TIME_KEY);
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(SESSION_TIME_KEY);
+    }
+
+    function startSessionTimer(remainingMs) {
+      if (sessionTimer) clearTimeout(sessionTimer);
+      const safeMs = Math.max(1000, Math.min(remainingMs, SESSION_TIMEOUT_MS));
+      sessionTimer = setTimeout(() => {
+        lockPortal(true);
+      }, safeMs);
+    }
+
+    function touchSession() {
+      if (!currentRole) return;
+      const now = Date.now();
+      if (now - lastActivityTouch > 60000) { // throttle to once per minute
+        lastActivityTouch = now;
+        saveAuthSession(currentRole);
+        startSessionTimer(SESSION_TIMEOUT_MS);
+      }
+    }
+    ['mousedown', 'keydown', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, touchSession, { passive: true });
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('news-date');
+      if (dateInput) dateInput.value = today;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const wantsApprovals = urlParams.get('tab') === 'approvals' || window.location.hash.includes('approvals');
+
+      // 1. First priority: Check if user is logged into the Members Area (OWFC_AUTH)
+      if (window.OWFC_AUTH && window.OWFC_AUTH.currentUser) {
+        const role = window.OWFC_AUTH.isAdmin() ? 'admin' : 'contributor';
+        unlockUI(role);
+        if (wantsApprovals && role === 'admin') {
+          switchTab('approvals');
+        }
+      } else {
+        // 2. Check existing local session timer
+        const activeSession = getStoredSession();
+        if (activeSession && activeSession.role === 'admin') {
+          unlockUI('admin');
+          startSessionTimer(activeSession.remaining);
+          if (wantsApprovals) {
+            switchTab('approvals');
+          }
+        } else if (sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY)) {
+          lockPortal(true);
+        } else {
+          lockPortal(false);
+        }
+      }
+
+      // 3. Listen for Supabase / Members Area auth changes
+      if (window.OWFC_AUTH) {
+        const updateApprovalsTabVisibility = () => {
+          const btn = document.getElementById('tab-btn-approvals');
+          if (btn) btn.classList.toggle('hidden', !window.OWFC_AUTH.isCaptainOrAdmin?.());
+        };
+        updateApprovalsTabVisibility();
+        window.OWFC_AUTH.onAuthStateChange((user, profile) => {
+          updateApprovalsTabVisibility();
+          if (user) {
+            const role = window.OWFC_AUTH.isAdmin() ? 'admin' : 'contributor';
+            unlockUI(role);
+            if (wantsApprovals && window.OWFC_AUTH.isCaptainOrAdmin?.()) {
+              switchTab('approvals');
+            }
+          }
+        });
+      }
+
+      updatePreview();
+    });
+
+    // Direct Sign-In as Registered Club Member
+    async function handleDirectSignIn(e) {
+      e.preventDefault();
+      const email = (document.getElementById('direct-email').value || '').trim();
+      const password = (document.getElementById('direct-password').value || '').trim();
+      const errBox = document.getElementById('direct-signin-error');
+      if (errBox) errBox.classList.add('hidden');
+
+      try {
+        if (!window.OWFC_AUTH) throw new Error('Authentication service unavailable.');
+        await window.OWFC_AUTH.signIn(email, password);
+        const role = window.OWFC_AUTH.isAdmin() ? 'admin' : 'contributor';
+        unlockUI(role);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = '⚠️ ' + (err.message || 'Invalid email or password.');
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    function toggleEditorPasscodeBox() {
+      const box = document.getElementById('editor-passcode-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function handleUnlockPasscode() {
+      const errorEl = document.getElementById('gate-error');
+      if (window.OWFC_AUTH?.isCurrentUserAdmin && window.OWFC_AUTH.isCurrentUserAdmin()) {
+        unlockUI('admin');
+        return;
+      }
+      if (errorEl) {
+        errorEl.textContent = 'Please sign in via the Members Area with an Admin or Captain account to moderate articles.';
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function unlockUI(role) {
+      currentRole = role;
+      saveAuthSession(role);
+      startSessionTimer(SESSION_TIMEOUT_MS);
+
+      const expiredEl = document.getElementById('gate-session-expired');
+      if (expiredEl) expiredEl.classList.add('hidden');
+
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('portal-content').classList.remove('hidden');
+
+      const stickyBar = document.getElementById('sticky-submit-bar');
+      if (stickyBar) stickyBar.classList.remove('hidden');
+
+      const roleBadge = document.getElementById('portal-role-badge');
+      const userBadge = document.getElementById('portal-user-badge');
+
+      if (window.OWFC_AUTH && window.OWFC_AUTH.currentUser) {
+        const userName = window.OWFC_AUTH.getUserName();
+        const userEmail = window.OWFC_AUTH.currentUser.email || '';
+        if (userBadge) {
+          userBadge.textContent = `${userName} (${userEmail || 'Club Member'})`;
+        }
+        const authorInput = document.getElementById('news-author');
+        const emailInput = document.getElementById('news-email');
+        if (authorInput && !authorInput.value) {
+          authorInput.value = userName;
+        }
+        if (emailInput && !emailInput.value && userEmail) {
+          emailInput.value = userEmail;
+        }
+      }
+
+      if (role === 'admin') {
+        roleBadge.textContent = '⭐ Editor & Approvals Mode Active';
+        roleBadge.className = 'text-xs font-bold text-amber-600';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'approvals' || window.location.hash.includes('approvals')) {
+          switchTab('approvals');
+        }
+      } else {
+        roleBadge.textContent = '🟢 News Reporter Mode Active';
+        roleBadge.className = 'text-xs font-bold text-owcc-navy';
+      }
+
+      loadPendingArticles();
+      updatePreview();
+    }
+
+    function lockPortal(isExpired = false) {
+      if (sessionTimer) {
+        clearTimeout(sessionTimer);
+        sessionTimer = null;
+      }
+      clearAuthSession();
+      currentRole = null;
+      if (window.OWFC_AUTH && window.OWFC_AUTH.currentUser && !isExpired) {
+        window.OWFC_AUTH.signOut();
+      }
+      document.getElementById('portal-content').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      const passIn = document.getElementById('gate-passcode');
+      if (passIn) passIn.value = '';
+      const gateErr = document.getElementById('gate-error');
+      if (gateErr) gateErr.classList.add('hidden');
+
+      const expiredEl = document.getElementById('gate-session-expired');
+      if (expiredEl) {
+        if (isExpired) {
+          expiredEl.classList.remove('hidden');
+        } else {
+          expiredEl.classList.add('hidden');
+        }
+      }
+
+      const stickyBar = document.getElementById('sticky-submit-bar');
+      if (stickyBar) stickyBar.classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      const tabSubmit = document.getElementById('tab-submit');
+      const tabApprovals = document.getElementById('tab-approvals');
+      const btnSubmit = document.getElementById('tab-btn-submit');
+      const btnApprovals = document.getElementById('tab-btn-approvals');
+      const stickyBar = document.getElementById('sticky-submit-bar');
+
+      if (tab === 'submit') {
+        tabSubmit.classList.remove('hidden');
+        tabApprovals.classList.add('hidden');
+        btnSubmit.className = 'px-6 py-3 font-bold text-sm text-owcc-navy border-b-2 border-owcc-navy -mb-[1px] transition';
+        btnApprovals.className = 'px-6 py-3 font-bold text-sm text-slate-500 hover:text-owcc-navy border-b-2 border-transparent -mb-[1px] transition flex items-center gap-2';
+        if (stickyBar) stickyBar.classList.remove('hidden');
+      } else {
+        tabSubmit.classList.add('hidden');
+        tabApprovals.classList.remove('hidden');
+        btnApprovals.className = 'px-6 py-3 font-bold text-sm text-owcc-navy border-b-2 border-owcc-navy -mb-[1px] transition flex items-center gap-2';
+        btnSubmit.className = 'px-6 py-3 font-bold text-sm text-slate-500 hover:text-owcc-navy border-b-2 border-transparent -mb-[1px] transition';
+        if (stickyBar) stickyBar.classList.add('hidden');
+        loadPendingArticles();
+      }
+    }
+
+    // Photo Upload Handling with Client-Side Canvas Optimization
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (!file.type.match('image.*')) {
+        alert('Please select an image file (PNG, JPG, WebP).');
+        return;
+      }
+
+      if (file.size > 8 * 1024 * 1024) {
+        alert('File size exceeds 8MB. Please select a smaller photo.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          // Scale down if image is larger than 1200px max dimension
+          const maxDim = 1200;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          // Get optimized JPEG / WebP data URL
+          uploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.82);
+
+          // Update preview thumbnail
+          const previewImg = document.getElementById('photo-preview-img');
+          const placeholder = document.getElementById('photo-placeholder-text');
+          const removeBtn = document.getElementById('remove-photo-btn');
+
+          if (previewImg) {
+            previewImg.src = uploadedPhotoBase64;
+            previewImg.classList.remove('hidden');
+          }
+          if (placeholder) placeholder.classList.add('hidden');
+          if (removeBtn) removeBtn.classList.remove('hidden');
+
+          updatePreview();
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeUploadedPhoto() {
+      uploadedPhotoBase64 = '';
+      const input = document.getElementById('news-photo-input');
+      if (input) input.value = '';
+
+      const previewImg = document.getElementById('photo-preview-img');
+      const placeholder = document.getElementById('photo-placeholder-text');
+      const removeBtn = document.getElementById('remove-photo-btn');
+
+      if (previewImg) {
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+      }
+      if (placeholder) placeholder.classList.remove('hidden');
+      if (removeBtn) removeBtn.classList.add('hidden');
+
+      updatePreview();
+    }
+
+    // Formatting Toolbar Implementation
+    function formatText(command) {
+      const textarea = document.getElementById('news-content');
+      if (!textarea) return;
+
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      const selected = text.substring(start, end);
+
+      let replacement = '';
+      let cursorOffset = 0;
+
+      switch (command) {
+        case 'bold':
+          replacement = selected ? `**${selected}**` : `**Bold text**`;
+          cursorOffset = selected ? replacement.length : 2;
+          break;
+        case 'italic':
+          replacement = selected ? `*${selected}*` : `*Italic text*`;
+          cursorOffset = selected ? replacement.length : 1;
+          break;
+        case 'underline':
+          replacement = selected ? `<u>${selected}</u>` : `<u>Underlined text</u>`;
+          cursorOffset = selected ? replacement.length : 3;
+          break;
+        case 'h2':
+          replacement = selected ? `\n\n## ${selected}\n` : `\n\n## Section Heading\n`;
+          cursorOffset = replacement.length;
+          break;
+        case 'h3':
+          replacement = selected ? `\n\n### ${selected}\n` : `\n\n### Sub-Section Heading\n`;
+          cursorOffset = replacement.length;
+          break;
+        case 'quote':
+          replacement = selected ? `\n> ${selected}\n` : `\n> Quote text here...\n`;
+          cursorOffset = replacement.length;
+          break;
+        case 'bullet':
+          if (selected) {
+            replacement = selected.split('\n').map(line => `• ${line.trim()}`).join('\n');
+          } else {
+            replacement = `\n• Bullet item 1\n• Bullet item 2\n`;
+          }
+          cursorOffset = replacement.length;
+          break;
+        case 'number':
+          if (selected) {
+            replacement = selected.split('\n').map((line, idx) => `${idx + 1}. ${line.trim()}`).join('\n');
+          } else {
+            replacement = `\n1. First point\n2. Second point\n`;
+          }
+          cursorOffset = replacement.length;
+          break;
+        case 'link':
+          const url = prompt('Enter link URL (e.g. https://... or page.html):', 'https://');
+          if (!url) return;
+          const linkTitle = selected || prompt('Enter link text:', 'Click here');
+          replacement = `[${linkTitle || 'Link'}](${url})`;
+          cursorOffset = replacement.length;
+          break;
+        case 'paragraph':
+          replacement = `\n\n`;
+          cursorOffset = 2;
+          break;
+      }
+
+      textarea.value = text.substring(0, start) + replacement + text.substring(end);
+      textarea.focus();
+      textarea.setSelectionRange(start + cursorOffset, start + cursorOffset);
+
+      handleContentInput();
+    }
+
+    function handleContentInput() {
+      const val = document.getElementById('news-content').value || '';
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      document.getElementById('word-count').textContent = words + ' words';
+      updatePreview();
+    }
+
+    // Markdown / Rich Format to Safe HTML Converter
+    function renderFormattedContent(raw) {
+      if (!raw || !raw.trim()) {
+        return '<p class="text-slate-400 italic">Story text will preview here formatted as you type...</p>';
+      }
+
+      // First escape basic HTML
+      const lines = raw.split(/\n\n+/);
+      return lines.map(block => {
+        let trimmed = block.trim();
+        if (!trimmed) return '';
+
+        // H2
+        if (trimmed.startsWith('## ')) {
+          return `<h3 class="text-xl font-bold text-owcc-navy mt-4 mb-2">${escapeHtml(trimmed.substring(3))}</h3>`;
+        }
+        // H3
+        if (trimmed.startsWith('### ')) {
+          return `<h4 class="text-lg font-bold text-owcc-navy mt-3 mb-1.5">${escapeHtml(trimmed.substring(4))}</h4>`;
+        }
+        // Blockquote
+        if (trimmed.startsWith('> ')) {
+          return `<blockquote class="pl-4 border-l-4 border-amber-400 italic text-slate-700 bg-amber-50/50 py-2 my-3 rounded-r">${escapeHtml(trimmed.substring(2))}</blockquote>`;
+        }
+        // Bullet list
+        if (trimmed.startsWith('• ') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+          const items = trimmed.split('\n')
+            .filter(l => l.trim())
+            .map(l => l.replace(/^[•\-\*]\s*/, '').trim())
+            .map(l => `<li>${formatInline(l)}</li>`)
+            .join('');
+          return `<ul class="list-disc pl-5 space-y-1 my-2">${items}</ul>`;
+        }
+        // Numbered list
+        if (/^\d+\.\s/.test(trimmed)) {
+          const items = trimmed.split('\n')
+            .filter(l => l.trim())
+            .map(l => l.replace(/^\d+\.\s*/, '').trim())
+            .map(l => `<li>${formatInline(l)}</li>`)
+            .join('');
+          return `<ol class="list-decimal pl-5 space-y-1 my-2">${items}</ol>`;
+        }
+
+        // Standard Paragraph
+        return `<p>${formatInline(trimmed)}</p>`;
+      }).join('');
+    }
+
+    function formatInline(str) {
+      let out = escapeHtml(str);
+      // Bold: **text**
+      out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      // Italic: *text*
+      out = out.replace(/\*(.+?)\*/g, '<em>$1</em>');
+      // Underline: &lt;u&gt;text&lt;/u&gt;
+      out = out.replace(/&lt;u&gt;(.+?)&lt;\/u&gt;/gi, '<u>$1</u>');
+      // Link: [text](url) — allow only safe http(s) URLs
+      out = out.replace(/\[(.+?)\]\((.+?)\)/g, (_, label, rawUrl) => {
+        const cleanUrl = String(rawUrl || '').trim();
+        if (!/^https?:\/\/[^"'<>`\s]+$/i.test(cleanUrl)) {
+          return label;
+        }
+        return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="text-owcc-navy font-bold underline hover:text-amber-600">${label} ↗</a>`;
+      });
+      return out;
+    }
+
+    function updatePreview() {
+      const heading = document.getElementById('news-heading').value || 'Article Headline will appear here';
+      const subheading = document.getElementById('news-subheading').value;
+      const dateVal = document.getElementById('news-date').value || 'Today';
+      const category = document.getElementById('news-category').value;
+      const author = document.getElementById('news-author').value || 'Author Name';
+      const caption = document.getElementById('news-photo-caption').value;
+      const content = document.getElementById('news-content').value;
+
+      document.getElementById('preview-heading').textContent = heading;
+      document.getElementById('preview-author').textContent = author;
+      document.getElementById('preview-date').textContent = dateVal;
+
+      const subheadEl = document.getElementById('preview-subheading');
+      if (subheading && subheading.trim()) {
+        subheadEl.textContent = subheading.trim();
+        subheadEl.classList.remove('hidden');
+      } else {
+        subheadEl.classList.add('hidden');
+      }
+
+      // Category badge
+      const catBadge = document.getElementById('preview-category-badge');
+      const catMap = {
+        'general': 'Club News',
+        'colts': 'Junior Colts',
+        'social': 'Social & Events',
+        'grounds': 'Grounds',
+        'committee': 'Committee'
+      };
+      if (catBadge) catBadge.textContent = catMap[category] || 'Club News';
+
+      // Photo preview in live article
+      const photoBox = document.getElementById('preview-photo-container');
+      const photoImg = document.getElementById('preview-photo-img');
+      const photoCap = document.getElementById('preview-photo-caption');
+
+      if (uploadedPhotoBase64) {
+        photoImg.src = uploadedPhotoBase64;
+        photoBox.classList.remove('hidden');
+        if (caption && caption.trim()) {
+          photoCap.textContent = caption.trim();
+          photoCap.classList.remove('hidden');
+        } else {
+          photoCap.classList.add('hidden');
+        }
+      } else {
+        photoBox.classList.add('hidden');
+      }
+
+      // Render content
+      document.getElementById('preview-content').innerHTML = renderFormattedContent(content);
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function togglePreviewBox() {
+      const wrapper = document.getElementById('preview-wrapper');
+      const text = document.getElementById('preview-toggle-text');
+      const icon = document.getElementById('preview-toggle-icon');
+      if (wrapper.classList.contains('hidden')) {
+        wrapper.classList.remove('hidden');
+        text.textContent = 'Hide Formatted Preview';
+        icon.textContent = '▲';
+      } else {
+        wrapper.classList.add('hidden');
+        text.textContent = 'Preview Formatted Article (Click to view preview)';
+        icon.textContent = '👁';
+      }
+    }
+
+    function triggerFormSubmit() {
+      const form = document.getElementById('news-article-form');
+      if (!form) return;
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    }
+
+    // Submit Article Handler
+    async function handleArticleSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submit-btn');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Submitting article...</span>';
+
+      const articleData = {
+        heading: document.getElementById('news-heading').value,
+        subheading: document.getElementById('news-subheading').value,
+        category: document.getElementById('news-category').value,
+        article_date: document.getElementById('news-date').value,
+        author_name: document.getElementById('news-author').value,
+        author_email: document.getElementById('news-email').value,
+        content: document.getElementById('news-content').value,
+        image_url: uploadedPhotoBase64,
+        image_caption: document.getElementById('news-photo-caption').value
+      };
+
+      try {
+        if (!window.OWFC_AUTH) {
+          throw new Error('Supabase client service unavailable.');
+        }
+
+        const res = await window.OWFC_AUTH.submitNewsArticle(articleData);
+
+        // Serverless notification endpoint
+        try {
+          const notifyToken = await window.OWFC_AUTH?.getAccessToken?.().catch(() => null);
+          const notifyHeaders = { 'Content-Type': 'application/json' };
+          if (notifyToken) notifyHeaders['Authorization'] = `Bearer ${notifyToken}`;
+          const notifyRes = await fetch('/api/notify-news-article', {
+            method: 'POST',
+            headers: notifyHeaders,
+            body: JSON.stringify({
+              article_id: res.id || ''
+            })
+          });
+          if (!notifyRes.ok) {
+            const errBody = await notifyRes.json().catch(() => ({}));
+            console.warn('Notify dispatch failed:', notifyRes.status, errBody.error || '');
+          }
+        } catch (e) {}
+
+        // Mailto manual fallback
+        const mailtoBtn = document.getElementById('success-mailto-btn');
+        if (mailtoBtn) {
+          const recs = 'the.wizard@owfc.co.uk,the.apprentice@owfc.co.uk,the.architect@owfc.co.uk';
+          const sub = encodeURIComponent(`[OWFC News Article] New Submission: ${articleData.heading}`);
+          const adminUrl = `${window.location.origin}/submit-news.html?tab=approvals`;
+          const body = encodeURIComponent(
+            `A new news article has been submitted to the OWFC website:\n\n` +
+            `Headline: ${articleData.heading}\n` +
+            `Subheading: ${articleData.subheading || 'N/A'}\n` +
+            `Date: ${articleData.article_date} • Category: ${articleData.category}\n` +
+            `Author: ${articleData.author_name} ${articleData.author_email ? '(' + articleData.author_email + ')' : ''}\n` +
+            `Has Photo: ${uploadedPhotoBase64 ? 'Yes' : 'No'}\n\n` +
+            `Content Preview:\n${articleData.content.substring(0, 500)}...\n\n` +
+            `---\n` +
+            `Review and approve this article in the admin portal:\n${adminUrl}`
+          );
+          mailtoBtn.href = `mailto:${recs}?subject=${sub}&body=${body}`;
+        }
+
+        document.getElementById('submit-success-alert').classList.remove('hidden');
+        document.getElementById('news-article-form').classList.add('hidden');
+
+        const stickyBar = document.getElementById('sticky-submit-bar');
+        if (stickyBar) stickyBar.classList.add('hidden');
+
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+
+        loadPendingArticles();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        showSubmitNewsError(err?.message || 'Could not submit article. Your text is still here.');
+      }
+    }
+
+    function showSubmitNewsError(message) {
+      const form = document.getElementById('news-article-form');
+      if (!form) { alert(message); return; }
+      let box = document.getElementById('submit-error-alert');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'submit-error-alert';
+        box.className = 'mb-4 p-4 bg-rose-50 border border-rose-300 text-rose-900 rounded-xl space-y-3 text-xs';
+        form.parentNode.insertBefore(box, form);
+      }
+      box.innerHTML = `
+        <div class="font-bold text-sm">⚠️ Not submitted — your article is still on screen</div>
+        <p class="text-rose-800">${escapeHtml(message)}</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="document.getElementById('news-article-form').requestSubmit()" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold cursor-pointer">Try again</button>
+          <button type="button" onclick="copyNewsTextFallback(this)" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-900 font-bold hover:bg-rose-100 cursor-pointer">Copy text</button>
+        </div>
+      `;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function copyNewsTextFallback(btn) {
+      const h = document.getElementById('news-heading')?.value || '';
+      const s = document.getElementById('news-subheading')?.value || '';
+      const c = document.getElementById('news-content')?.value || '';
+      const txt = [h, s, c].filter(Boolean).join('\n\n');
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (btn) btn.textContent = '✓ Copied';
+        }).catch(() => {});
+      }
+    }
+
+    function resetFormForNewArticle() {
+      document.getElementById('news-article-form').reset();
+      removeUploadedPhoto();
+      document.getElementById('submit-success-alert').classList.add('hidden');
+      document.getElementById('news-article-form').classList.remove('hidden');
+
+      const stickyBar = document.getElementById('sticky-submit-bar');
+      if (stickyBar) stickyBar.classList.remove('hidden');
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('news-date').value = today;
+      updatePreview();
+    }
+
+    // Load Pending Articles for Approvals Queue
+    async function loadPendingArticles() {
+      const container = document.getElementById('pending-items-list');
+      const countPill = document.getElementById('pending-count-pill');
+
+      try {
+        if (!window.OWFC_AUTH) return;
+        const pending = await window.OWFC_AUTH.getPendingNewsArticles();
+        countPill.textContent = pending.length;
+        const clearWrap = document.getElementById('clear-all-pending-wrap');
+        const clearCnt = document.getElementById('clear-pending-count');
+        if (clearCnt) clearCnt.textContent = pending.length;
+        if (clearWrap) clearWrap.classList.toggle('hidden', !(pending.length > 0 && window.OWFC_AUTH.isAdmin?.()));
+
+        if (pending.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 text-slate-500 border border-owcc-border bg-slate-50 p-8">
+              <svg class="w-10 h-10 mx-auto text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <div class="font-bold text-owcc-navy">No pending news articles!</div>
+              <p class="text-xs text-slate-500 mt-1">All submissions have been reviewed and published.</p>
+            </div>
+          `;
+          await loadPublishedArticlesAdmin();
+          return;
+        }
+
+        function safeImageUrl(url) {
+          if (!url) return '';
+          const s = String(url).trim();
+          if (/^https?:\/\//i.test(s) || /^(\/|\.\/)?images\//i.test(s)) {
+            return /^[^"'<>`\s]+$/.test(s) ? s : '';
+          }
+          if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(s)) {
+            return s;
+          }
+          return '';
+        }
+
+        container.innerHTML = pending.map(art => {
+          const safeImg = safeImageUrl(art.image_url);
+          return `
+            <div class="border border-owcc-border bg-white p-6 space-y-4" id="pending-card-${escapeHtml(String(art.id || ''))}">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-owcc-border pb-3">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 bg-owcc-navy text-white font-bold text-[11px] uppercase">${escapeHtml(art.category || 'News')}</span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-slate-600 font-semibold">${escapeHtml(art.article_date)}</span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-slate-500">By ${escapeHtml(art.author_name)}</span>
+                </div>
+                <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                  Pending Approval
+                </span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-5 items-start">
+                ${safeImg ? `
+                  <div class="w-full sm:w-44 shrink-0 aspect-[16/10] overflow-hidden bg-slate-100 border border-slate-300 relative">
+                    <img src="${safeImg}" alt="Article photo" class="w-full h-full object-cover">
+                  </div>
+                ` : `
+                  <div class="w-full sm:w-44 shrink-0 aspect-[16/10] bg-[#EFEFEC] border border-[#D6D6D0] flex flex-col items-center justify-center text-center p-3 text-slate-400 text-xs">
+                    <span class="text-2xl mb-1">📰</span>
+                    <span class="text-[10px] font-semibold text-slate-500">Club Article</span>
+                  </div>
+                `}
+
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-xl font-bold text-owcc-navy leading-snug">
+                    ${escapeHtml(art.heading)}
+                  </h3>
+                  ${art.subheading ? `
+                    <p class="text-xs text-slate-600 mt-1 italic">${escapeHtml(art.subheading)}</p>
+                  ` : ''}
+                </div>
+              </div>
+
+              <div class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed bg-slate-50 p-4 border border-slate-200">
+                <div class="text-[10px] uppercase font-bold text-slate-400 mb-1">Story Narrative:</div>
+                ${renderFormattedContent(art.content)}
+              </div>
+
+              <div class="pt-3 border-t border-owcc-border flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="text-slate-500">
+                  Submitted by: <strong class="text-slate-800">${escapeHtml(art.author_name)}</strong>
+                  ${art.author_email ? ` (${escapeHtml(art.author_email)})` : ''}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button 
+                    type="button" 
+                    onclick="openEditArticleModal('${art.id}')" 
+                    class="px-3 py-2 bg-[#111214] hover:bg-[#3A3D44] text-white border border-[#F5C518] font-bold text-xs transition cursor-pointer"
+                  >
+                    ✏️ Edit
+                  </button>
+                  <button 
+                    type="button" 
+                    onclick="handleApproveArticle('${art.id}')" 
+                    class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center gap-1"
+                  >
+                    <span>✓ Approve & Publish</span>
+                  </button>
+                  <button 
+                    type="button" 
+                    onclick="handleRejectArticle('${art.id}')" 
+                    class="px-3 py-2 border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition"
+                  >
+                    ✕ Reject
+                  </button>
+                  <button 
+                    type="button" 
+                    onclick="handleDeleteArticle('${art.id}')" 
+                    class="px-3 py-2 text-rose-600 hover:text-rose-800 font-bold text-xs transition"
+                    title="Permanently Delete"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        container.innerHTML = `<div class="text-rose-600 text-xs p-4">Error loading articles: ${err.message}</div>`;
+      }
+      await loadPublishedArticlesAdmin();
+    }
+
+    let adminArticlesCache = {};
+
+    async function loadPublishedArticlesAdmin() {
+      const container = document.getElementById('published-items-list');
+      const countPill = document.getElementById('published-count-pill');
+      if (!container || !window.OWFC_AUTH) return;
+      try {
+        const [pending, published] = await Promise.all([
+          window.OWFC_AUTH.getPendingNewsArticles().catch(() => []),
+          window.OWFC_AUTH.getPublishedNewsArticles().catch(() => [])
+        ]);
+        adminArticlesCache = {};
+        [...pending, ...published].forEach(a => { if (a && a.id) adminArticlesCache[String(a.id)] = a; });
+
+        if (countPill) countPill.textContent = published.length;
+        if (published.length === 0) {
+          container.innerHTML = `<div class="text-center py-8 text-slate-500 text-xs border border-owcc-border bg-slate-50">No published news articles yet.</div>`;
+          return;
+        }
+        container.innerHTML = published.map(art => `
+          <div class="border border-owcc-border bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" id="published-card-${art.id}">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 bg-owcc-navy text-white font-bold text-[11px] uppercase">${escapeHtml(art.category || 'News')}</span>
+                <span class="text-slate-500">${escapeHtml(art.article_date)}</span>
+              </div>
+              <div class="font-bold text-sm text-owcc-navy truncate">${escapeHtml(art.heading)}</div>
+              ${art.subheading ? `<div class="text-xs text-slate-600 truncate">${escapeHtml(art.subheading)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openEditArticleModal('${art.id}')" class="px-3 py-1.5 bg-[#111214] hover:bg-[#3A3D44] text-white border border-[#F5C518] text-xs font-bold cursor-pointer">✏️ Edit</button>
+              <button type="button" onclick="handleDeletePublishedArticle('${art.id}')" class="px-3 py-1.5 text-rose-600 hover:text-rose-800 text-xs font-bold cursor-pointer">Delete</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        container.innerHTML = `<div class="text-rose-600 text-xs p-4">Error loading published articles: ${err.message}</div>`;
+      }
+    }
+
+    function openEditArticleModal(articleId) {
+      const art = adminArticlesCache[String(articleId)];
+      if (!art) return;
+      document.getElementById('edit-art-id').value = art.id;
+      document.getElementById('edit-art-heading').value = art.heading || '';
+      document.getElementById('edit-art-subheading').value = art.subheading || '';
+      document.getElementById('edit-art-category').value = art.category || 'general';
+      document.getElementById('edit-art-date').value = art.article_date || '';
+      document.getElementById('edit-art-image-url').value = art.image_url || '';
+      document.getElementById('edit-art-image-caption').value = art.image_caption || '';
+      document.getElementById('edit-art-content').value = art.content || '';
+      document.getElementById('edit-article-modal').classList.remove('hidden');
+    }
+
+    function closeEditArticleModal() {
+      document.getElementById('edit-article-modal').classList.add('hidden');
+    }
+
+    async function handleSaveEditedArticle(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-art-id').value;
+      const btn = document.getElementById('edit-art-save-btn');
+      const orig = btn.textContent;
+      btn.textContent = 'Saving...';
+      btn.disabled = true;
+      try {
+        await window.OWFC_AUTH.updateNewsArticle(id, {
+          heading: document.getElementById('edit-art-heading').value,
+          subheading: document.getElementById('edit-art-subheading').value,
+          category: document.getElementById('edit-art-category').value,
+          article_date: document.getElementById('edit-art-date').value,
+          image_url: document.getElementById('edit-art-image-url').value,
+          image_caption: document.getElementById('edit-art-image-caption').value,
+          content: document.getElementById('edit-art-content').value
+        });
+        closeEditArticleModal();
+        await loadPendingArticles();
+      } catch (err) {
+        alert('Error updating article: ' + err.message);
+      } finally {
+        btn.textContent = orig;
+        btn.disabled = false;
+      }
+    }
+
+    async function handleDeletePublishedArticle(articleId) {
+      if (!confirm('Permanently delete this published article?')) return;
+      try {
+        await window.OWFC_AUTH.deleteNewsArticle(articleId);
+        await loadPublishedArticlesAdmin();
+      } catch (err) {
+        alert('Error deleting article: ' + err.message);
+      }
+    }
+
+    async function handleApproveArticle(articleId) {
+      if (!confirm('Approve and publish this news article to the public website?')) return;
+      try {
+        const cardEl = document.getElementById('pending-card-' + articleId);
+        if (cardEl) cardEl.remove();
+        await window.OWFC_AUTH.approveNewsArticle(articleId);
+        alert('News article approved and published successfully!');
+        await loadPendingArticles();
+      } catch (err) {
+        alert('Error approving article: ' + err.message);
+        loadPendingArticles();
+      }
+    }
+
+    async function handleRejectArticle(articleId) {
+      if (!confirm('Mark this article as rejected?')) return;
+      try {
+        const cardEl = document.getElementById('pending-card-' + articleId);
+        if (cardEl) cardEl.remove();
+        await window.OWFC_AUTH.rejectNewsArticle(articleId);
+        loadPendingArticles();
+      } catch (err) {
+        alert('Error rejecting article: ' + err.message);
+        loadPendingArticles();
+      }
+    }
+
+    async function handleDeleteArticle(articleId) {
+      if (!confirm('Permanently delete this article from the database? This cannot be undone.')) return;
+      try {
+        const cardEl = document.getElementById('pending-card-' + articleId);
+        if (cardEl) cardEl.remove();
+        await window.OWFC_AUTH.deleteNewsArticle(articleId);
+        loadPendingArticles();
+      } catch (err) {
+        alert('Error deleting article: ' + err.message);
+        loadPendingArticles();
+      }
+    }
+
+    async function handleClearAllPendingArticles() {
+      const cnt = document.getElementById('clear-pending-count')?.textContent || 'all';
+      if (!confirm(`Are you sure you want to permanently delete all ${cnt} pending news article(s)?`)) return;
+      try {
+        await window.OWFC_AUTH.clearAllPendingNewsArticles();
+        alert('All pending news articles have been cleared.');
+        await loadPendingArticles();
+      } catch (err) {
+        alert('Error clearing pending articles: ' + err.message);
+      }
+    }
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-toggle-btn');
+      if (!menu) return;
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+  </script>
+</body>
+</html>

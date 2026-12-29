@@ -1,0 +1,90 @@
+{
+  "id": "/",
+  "name": "Old Wilsonians Football Club",
+  "short_name": "OWFC",
+  "description": "Old Wilsonians FC — Club Homepage, Matchday Team Sheets, Player Availability & Historic Stats",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#3A3D44",
+  "theme_color": "#3A3D44",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Team Sheets",
+      "short_name": "Teams",
+      "description": "View published weekend team sheets",
+      "url": "/team-sheets.html",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Availability",
+      "short_name": "Avail",
+      "description": "Update your matchday availability",
+      "url": "/availability.html",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Fixtures & Tables",
+      "short_name": "Fixtures",
+      "description": "View SAL fixtures, results and league tables",
+      "url": "/fixtures.html",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Club Stats",
+      "short_name": "Stats",
+      "description": "All-time OWFC appearances and goalscorers",
+      "url": "/stats.html",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

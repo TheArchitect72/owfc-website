@@ -1,0 +1,4070 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google Analytics gated by Cookie Consent -->
+  <script src="/cookie-consent.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Player Availability & Selection Portal | Old Wilsonians Football Club</title>
+  <meta name="description" content="Official Old Wilsonians FC Player Availability & Squad Selection Portal. Secure area for players and captains to manage matchday availability.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="preload" href="/vendor/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#site-header" blocking="render">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#3A3D44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="OWFC">
+  <meta name="mobile-web-app-capable" content="yes">
+  
+  <!-- Supabase JS CDN & OWFC Auth Client -->
+  <script src="/vendor/supabase.min.js"></script>
+  <script src="supabase-client.js?v=20261227"></script>
+  <script src="architect-dialog.js"></script>
+  <script src="pwa.js?v=20261227" defer></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            owcc: {
+              navy: '#3A3D44',
+              navylight: '#4A4E57',
+              navydark: '#32353C',
+              gold: '#F5C518',
+              goldlight: '#FDE047',
+              golddark: '#9A6E00'
+            }
+          },
+          fontFamily: {
+            heritage: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261227">
+
+  <style>
+    body { font-family: 'Outfit', system-ui, sans-serif; }
+    .font-heritage { font-family: 'Playfair Display', Georgia, serif; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-anim { animation: shake 0.4s ease-in-out; }
+    .custom-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Dropdown menus - strictly hidden by default, visible only on hover */
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      pointer-events: none;
+    }
+    .group:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .group:not(:hover) .dropdown-menu {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateY(6px) !important;
+    }
+    /* Three answers side by side, down to the smallest phones */
+    @media (max-width: 639px) {
+      .avail-choices button { flex: 1 1 auto; justify-content: center; padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+    }
+    @media (max-width: 359px) {
+      .avail-choices button { font-size: 11px; padding-left: 3px; padding-right: 3px; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================== -->
+  <!-- 1. AUTHENTICATION GATE / LOCK SCREEN OVERLAY             -->
+  <!-- ======================================================== -->
+  <div id="auth-lock-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div id="login-card" class="bg-white rounded-3xl shadow-2xl border border-slate-200/80 max-w-lg w-full p-6 sm:p-8 text-center relative my-auto max-h-[92vh] overflow-x-hidden overflow-y-auto transition-all duration-300">
+      
+      <!-- Top Decorative Accent -->
+      <div class="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-owcc-navy via-amber-500 to-owcc-navy"></div>
+      
+      <!-- Club Crest & Lock Icon -->
+      <div class="relative mx-auto w-20 h-24 mb-3 mt-1 flex items-center justify-center">
+        <img src="logo.png" alt="Old Wilsonians FC Crest" class="h-20 w-auto object-contain drop-shadow-md">
+        <div class="absolute bottom-0 right-2 w-7 h-7 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-bold shadow-md border-2 border-white">
+          🔒
+        </div>
+      </div>
+
+      <h2 class="font-heritage text-2xl font-black text-owcc-navy tracking-tight">
+        OWFC Members Area
+      </h2>
+      <p class="text-xs text-slate-500 mt-1">
+        Old Wilsonians' CC • Playing &amp; Non-Playing Members
+      </p>
+
+      <!-- Supabase Connection Pill Indicator (Hidden unless ?config=1) -->
+      <div id="auth-tech-status-row" class="hidden mt-3 flex items-center justify-center gap-2">
+        <span id="supabase-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>Supabase Ready (Live DB & Demo)</span>
+        </span>
+        <button onclick="openSupabaseConfigModal()" class="text-[11px] text-slate-500 hover:text-owcc-navy underline font-semibold">
+          ⚙️ Settings
+        </button>
+      </div>
+
+      <!-- Session Expired Notification -->
+      <div id="auth-session-expired-alert" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-medium text-left flex items-start gap-2.5">
+        <span class="text-base leading-none">⏱️</span>
+        <div>
+          <div class="font-bold">Session Timed Out</div>
+          <div class="text-[11px] text-amber-800 mt-0.5">Your session was automatically logged out. Please sign in again.</div>
+        </div>
+      </div>
+
+      <!-- ReturnTo Redirect Notice (When arriving from match report or news submission) -->
+      <div id="auth-return-banner" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-medium text-left flex items-start gap-2.5">
+        <span class="text-base leading-none">✍️</span>
+        <div>
+          <div class="font-bold">Club Member Sign-In Required</div>
+          <div class="text-[11px] text-amber-800 mt-0.5">Please log into your Members Area account to access <strong id="auth-return-target-name">editorial submissions</strong>. All playing &amp; non-playing members are welcome to sign up.</div>
+        </div>
+      </div>
+
+      <!-- Auth Navigation Tabs -->
+      <div class="mt-5 flex items-center justify-center p-1 bg-slate-100 rounded-xl gap-1 text-xs font-semibold">
+        <button id="auth-tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-2 rounded-lg bg-white text-owcc-navy font-bold shadow-sm transition">
+          Log In
+        </button>
+        <button id="auth-tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- TAB 1: LOG IN -->
+      <form id="auth-form-signin" class="mt-5 space-y-3.5 text-left" onsubmit="handleAuthSignIn(event)">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
+          <input type="email" id="auth-signin-email" placeholder="member@example.com" required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-medium transition shadow-sm">
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600">Password</label>
+            <button type="button" onclick="switchAuthTab('forgot')" class="text-xs text-amber-700 hover:text-amber-800 font-semibold hover:underline">Forgot password?</button>
+          </div>
+          <div class="relative">
+            <input type="password" id="auth-signin-password" placeholder="••••••••••••" required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-medium transition pr-10 shadow-sm">
+            <button type="button" onclick="togglePasswordVisibility('auth-signin-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1">👁️</button>
+          </div>
+        </div>
+        <div id="auth-signin-error" class="hidden text-xs text-rose-600 font-semibold p-2 bg-rose-50 rounded-lg border border-rose-200"></div>
+        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-owcc-navy hover:bg-owcc-navylight active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-lg shadow-owcc-navy/20 transition flex items-center justify-center gap-2">
+          <span>Log In to Members Area</span>
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+
+      <!-- TAB 2: SIGN UP -->
+      <form id="auth-form-signup" class="mt-5 space-y-3.5 text-left hidden" onsubmit="handleAuthSignUp(event)">
+        <p class="text-[11px] text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-2.5 leading-relaxed">
+          All Old Wilsonians FC members — playing, non-playing &amp; social members, vice presidents, and junior parents — are encouraged to sign up.
+        </p>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
+          <input type="text" id="auth-signup-name" placeholder="e.g. Elliot Bettridge" required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-medium transition shadow-sm">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
+          <input type="email" id="auth-signup-email" placeholder="your.name@example.com" required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-medium transition shadow-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Password</label>
+            <input type="password" id="auth-signup-password" placeholder="Min 6 chars" required minlength="6"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 text-sm font-medium transition shadow-sm">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Membership / Squad</label>
+            <select id="auth-signup-team" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 text-sm font-medium bg-white shadow-sm">
+              <option value="" selected disabled>Please choose your squad...</option>
+              <option value="1st XI">1st XI</option>
+              <option value="2nd XI">2nd XI</option>
+              <option value="3rd XI">3rd XI</option>
+              <option value="4th XI">4th XI</option>
+              <option value="5th XI">5th XI</option>
+              <option value="Sunday Friendly XI">Sunday Friendly XI</option>
+              <option value="Sunday League XI">Sunday League XI</option>
+              <option value="Women & Girls XI">Women & Girls XI</option>
+              <option value="Junior / Colts Parent">Junior / Colts Parent</option>
+              <option value="Social Member">Social Member</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">
+              Membership &amp; Club Support
+            </label>
+            <span class="text-[10px] text-slate-500 font-medium">Optional — select all that apply</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-snug">
+            Let us know if you are joining as a Social member or can help the club off the pitch:
+          </p>
+          <div class="grid grid-cols-2 gap-1.5 text-xs">
+            <label for="auth-offer-social" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 cursor-pointer transition select-none">
+              <input type="checkbox" id="auth-offer-social" name="authClubOffers" value="Social member" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+              <span class="font-medium text-slate-800">Social member</span>
+            </label>
+            <label for="auth-offer-umpire" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 cursor-pointer transition select-none">
+              <input type="checkbox" id="auth-offer-umpire" name="authClubOffers" value="Umpire" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+              <span class="font-medium text-slate-800">Umpire</span>
+            </label>
+            <label for="auth-offer-scorer" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 cursor-pointer transition select-none">
+              <input type="checkbox" id="auth-offer-scorer" name="authClubOffers" value="Scorer" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+              <span class="font-medium text-slate-800">Scorer</span>
+            </label>
+            <label for="auth-offer-coaching" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 cursor-pointer transition select-none">
+              <input type="checkbox" id="auth-offer-coaching" name="authClubOffers" value="Coaching" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+              <span class="font-medium text-slate-800">Coaching</span>
+            </label>
+            <label for="auth-offer-maintenance" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 cursor-pointer transition select-none">
+              <input type="checkbox" id="auth-offer-maintenance" name="authClubOffers" value="General maintenance" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+              <span class="font-medium text-slate-800">General maintenance</span>
+            </label>
+            <label for="auth-offer-other" class="flex items-center gap-2 p-2 rounded-xl bg-white border border-slate-200 hover:border-amber-400 cursor-pointer transition select-none">
+              <input type="checkbox" id="auth-offer-other" name="authClubOffers" value="Other" onchange="toggleAuthSignupOtherOffer()" class="rounded border-slate-300 text-amber-600 focus:ring-amber-500">
+              <span class="font-medium text-slate-800">Other</span>
+            </label>
+          </div>
+          <div id="auth-signup-offer-other-wrap" class="hidden pt-1">
+            <label for="auth-signup-offer-other-text" class="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+              Please tell us what else you can offer <span class="text-rose-600">*</span>
+            </label>
+            <input type="text" id="auth-signup-offer-other-text" placeholder="e.g. Bar help, groundsmanship, fundraising, photography, committee..."
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 text-xs font-medium bg-white shadow-sm">
+          </div>
+        </div>
+        <div id="auth-signup-error" class="hidden text-xs text-rose-600 font-semibold p-2 bg-rose-50 rounded-lg border border-rose-200"></div>
+        <div id="auth-signup-success" class="hidden text-xs text-emerald-700 font-semibold p-2 bg-emerald-50 rounded-lg border border-emerald-200"></div>
+        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-owcc-navy hover:bg-owcc-navylight active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-lg shadow-owcc-navy/20 transition flex items-center justify-center gap-2">
+          <span>Create Member Account</span>
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+
+      <!-- TAB 5: FORGOT PASSWORD -->
+      <form id="auth-form-forgot" class="mt-5 space-y-3.5 text-left hidden" onsubmit="handleAuthForgotPassword(event)">
+        <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-950 space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <span>🔑</span> <span>Reset Forgotten Password</span>
+          </p>
+          <p class="text-slate-600">Enter your registered club email address. Supabase will send you a secure link to create a new password.</p>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Registered Club Email</label>
+          <input type="email" id="auth-forgot-email" placeholder="player@owfc.co.uk" required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-medium transition shadow-sm">
+        </div>
+        <div id="auth-forgot-status" class="hidden text-xs p-3 rounded-xl font-medium"></div>
+        <button type="submit" id="auth-forgot-btn" class="w-full py-3 px-4 rounded-xl bg-owcc-navy hover:bg-owcc-navylight active:scale-[0.99] text-white font-bold text-sm tracking-wide shadow-lg shadow-owcc-navy/20 transition flex items-center justify-center gap-2">
+          <span>Send Password Reset Link</span>
+          <span>📧</span>
+        </button>
+        <div class="text-center pt-1">
+          <button type="button" onclick="switchAuthTab('signin')" class="text-xs text-slate-500 hover:text-owcc-navy font-semibold underline">
+            ← Return to Sign In
+          </button>
+        </div>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <a href="matches.html" class="hover:text-owcc-navy transition flex items-center gap-1">
+          <span>←</span> Back to Match Centre
+        </a>
+        <a href="/" class="hover:text-owcc-navy transition">
+          Club Homepage
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 2. PORTAL HEADER & GLOBAL NAVIGATION                    -->
+  <!-- ======================================================== -->
+  <!-- SHARP TWO-TONE CLUB TRIM (Black Keyline Accent + OWFC Yellow Ribbon) -->
+  <div class="w-full">
+    <div class="h-1 w-full bg-[#111214]"></div>
+    <div class="h-1 w-full bg-[#F5C518]"></div>
+  </div>
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-1.5 lg:py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Crest -->
+      <a href="/" class="flex items-center gap-2.5 lg:gap-3.5 group">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
+        <div>
+          <div class="font-heritage font-bold text-base lg:text-xl text-owcc-navy tracking-tight leading-tight whitespace-nowrap flex items-center gap-2">
+            <span>Old Wilsonians FC</span>
+          </div>
+          <div class="hidden lg:block text-xs text-slate-500">Hayes Hill, Bromley</div>
+        </div>
+      </a>
+
+      <!-- LOGGED IN PORTAL NAVIGATION (Responsive Desktop Nav + Mobile Burger Menu) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-owcc-navy">
+          <a href="availability.html" class="px-3 py-2 rounded-xl bg-slate-100 text-owcc-navy font-bold transition" title="Member Availability">
+            Availability
+          </a>
+
+          <a href="team-sheets.html" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition" title="Matchday Team Sheets">
+            Team Sheets
+          </a>
+
+          <!-- Match Centre Dropdown -->
+          <div class="relative group">
+            <button type="button" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
+              <span>Match Centre</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu absolute top-full right-0 w-64 pt-2 z-50">
+              <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1">
+                <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Calendar and team results</a>
+                <a href="matches.html#team-sheets" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Team sheets</a>
+                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Kent League Standings</a>
+                <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Player Stats</a>
+                <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Live match streaming</a>
+                <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">KCL Club Grounds Map</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- User Profile Chip & DB Tool (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">
+          <div id="user-session-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold">
+            <span id="badge-avatar-icon">👤</span>
+            <span id="badge-user-name" class="font-bold text-slate-900 max-w-[120px] truncate">Guest</span>
+            <span id="badge-user-role" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-200 text-amber-950 font-black">Player</span>
+          </div>
+
+          <button 
+            onclick="openSupabaseConfigModal()" 
+            class="hidden items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs transition border border-slate-200"
+            title="Supabase Database Settings"
+          >
+            <span>⚙️</span>
+          </button>
+        </div>
+
+        <!-- Mobile Burger Button -->
+        <button
+          type="button"
+          id="mobile-menu-toggle-btn"
+          onclick="toggleMobileMenu()"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden p-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] transition cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Accordion -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-3 max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain shadow-2xl">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">Members Area</div>
+      <div class="grid grid-cols-1 gap-1.5 text-sm font-semibold text-[#111214]">
+        <a href="availability.html" class="py-2.5 px-3 rounded-xl bg-[#EFEFEC] border-l-4 border-[#F5C518] font-bold text-[#111214]">Availability</a>
+        <a href="team-sheets.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Team Sheets</a>
+        <a href="matches.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Match Centre</a>
+        <a href="kcl-clubs.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">KCL Club Grounds Map</a>
+        <a href="/?stay=home" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-zinc-600 transition border-t border-[#EFEFEC] mt-1 pt-2.5">← Club Homepage</a>
+      </div>
+      <button
+        type="button"
+        onclick="toggleMobileMenu(); handlePortalLogout();"
+        class="w-full py-2.5 px-4 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+      >
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 3. PAGE TITLE BAR                                        -->
+  <!-- ======================================================== -->
+  <section class="page-bar border-b border-owcc-navydark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 lg:py-3.5 flex items-center justify-between gap-3">
+      <h1>Availability</h1>
+      <button type="button" onclick="syncAvailabilityFromCloud({ silent: false })" class="px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer" aria-label="Refresh" title="Get the latest answers">
+        <span>🔄</span> <span class="hidden sm:inline">Refresh</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 4. MAIN PORTAL BODY                                      -->
+  <!-- ======================================================== -->
+  <main id="availability-main" class="py-4 lg:py-6 px-4 sm:px-8 max-w-7xl mx-auto w-full flex-1">
+
+    <!-- ======================================================== -->
+    <!-- SIMPLE VIEW (DESIGNED FOR MOBILE & BEGINNERS)            -->
+    <!-- ======================================================== -->
+    <section id="view-simple-mode" class="hidden max-w-xl mx-auto space-y-4 pb-6">
+      <!-- High-Contrast Greeting & Accessibility Bar -->
+      <div class="rounded-3xl bg-[#3A3D44] text-white p-5 shadow-md space-y-4 border-2 border-amber-400/40">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-2xl font-black shrink-0 shadow">
+              🏏
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Old Wilsonians FC</div>
+              <h2 id="easy-user-greeting" class="easy-title text-xl font-extrabold leading-tight truncate">Hello!</h2>
+              <p id="easy-user-subtitle" class="text-xs text-slate-300 mt-0.5 truncate">My Availability</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="easy-switch-full-btn"
+              onclick="setEasyViewMode(false)"
+              class="px-3 py-2 rounded-xl bg-[#111214] text-white hover:bg-[#3A3D44] border-2 border-[#F5C518] font-bold text-xs transition cursor-pointer"
+            >
+              📋 Full View
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Strip (Action Needed / All Up To Date) -->
+      <div id="easy-status-banner" class="hidden rounded-2xl px-4 py-3 text-sm font-bold border-2 flex items-center gap-2">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Main Simple Cards Area (Social / Linked / Unlinked) -->
+      <div id="easy-content-area" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Bottom Quick Links & App Start Preference -->
+      <div id="easy-bottom-actions" class="space-y-3 pt-1">
+        <div id="easy-start-avail-card" class="hidden bg-white rounded-2xl border-2 border-slate-200 p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="easy-sub text-sm font-extrabold text-[#111214]">Open app straight here</div>
+            <div class="text-xs text-slate-500">Jump straight to your dates when opening the OWFC phone app</div>
+          </div>
+          <button
+            type="button"
+            id="easy-start-avail-toggle"
+            onclick="toggleEasyStartOnAvailability()"
+            aria-pressed="false"
+            class="px-4 py-2.5 rounded-xl border-2 font-extrabold text-xs shrink-0 transition cursor-pointer"
+          >
+            Off
+          </button>
+        </div>
+
+        <a
+          href="team-sheets.html"
+          class="easy-btn w-full min-h-[54px] px-4 py-3.5 rounded-2xl bg-[#111214] hover:bg-[#3A3D44] border-2 border-[#F5C518] text-white font-bold text-sm shadow-xs flex items-center justify-center gap-2 transition"
+        >
+          <span>📋</span>
+          <span>View This Week’s Team Sheets</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- FULL PORTAL WRAPPER (Shown when not in Simple View)      -->
+    <!-- ======================================================== -->
+    <div id="full-portal-wrapper" class="space-y-4">
+
+    <!-- WHAT ARE YOU HERE FOR? -->
+    <div class="flex sm:w-fit gap-1.5 p-1.5 bg-[#EFEFEC] border border-[#D6D6D0] rounded-2xl text-xs sm:text-sm">
+      <button type="button" id="mode-btn-personal" onclick="setPortalMode('personal')" class="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-[#111214] text-white border-2 border-[#F5C518] transition flex items-center justify-center gap-2 font-bold cursor-pointer">My availability</button>
+      <button type="button" id="mode-btn-matrix" onclick="setPortalMode('matrix')" class="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-white text-[#3A3D44] border border-[#D6D6D0] hover:bg-[#FEF9C3] hover:text-[#111214] transition flex items-center justify-center gap-2 font-bold cursor-pointer">Whole squad</button>
+      <button type="button" id="mode-btn-roster" onclick="setPortalMode('roster')" class="hidden flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-white text-[#3A3D44] border border-[#D6D6D0] hover:bg-[#FEF9C3] hover:text-[#111214] transition items-center justify-center gap-2 font-bold cursor-pointer">Members</button>
+    </div>
+
+    <!-- TEAM AND SEASON (captains and admins, when looking beyond their own answers) -->
+    <div id="team-selector-strip" class="hidden flex-col lg:flex-row lg:items-center justify-between gap-2">
+      <div class="pill-row" role="group" aria-label="Choose a team">
+        <button type="button" id="tab-1st" onclick="switchTeam('1st XI')" class="px-3 py-2 rounded-xl">1st XI</button>
+        <button type="button" id="tab-2nd" onclick="switchTeam('2nd XI')" class="px-3 py-2 rounded-xl">2nd XI</button>
+        <button type="button" id="tab-3rd" onclick="switchTeam('3rd XI')" class="px-3 py-2 rounded-xl">3rd XI</button>
+        <button type="button" id="tab-4th" onclick="switchTeam('4th XI')" class="px-3 py-2 rounded-xl">4th XI</button>
+        <button type="button" id="tab-5th" onclick="switchTeam('5th XI & Friendly')" class="px-3 py-2 rounded-xl">5th & Sunday XI</button>
+        <button type="button" id="tab-all" onclick="switchTeam('All Teams')" class="px-3 py-2 rounded-xl">Everyone</button>
+        <select id="availability-season-select" onchange="switchAvailabilitySeason(this.value)" aria-label="Season" class="text-xs font-bold bg-white text-owcc-navy border border-slate-300 rounded-xl px-3 min-h-[40px] cursor-pointer">
+          <option value="2027" selected>Summer 2027</option>
+          <option value="2026">Summer 2026 (past)</option>
+        </select>
+      </div>
+      <div class="hidden lg:flex items-center gap-2">
+        <button type="button" id="btn-add-squad-player-top" onclick="openAddPlayerModal()" class="hidden min-h-[40px] px-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-owcc-navy text-xs font-bold transition items-center">
+          ＋ Add player
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- VIEW A: PERSONAL PLAYER AVAILABILITY MODE                -->
+    <!-- ======================================================== -->
+    <section id="view-personal-mode" class="space-y-4">
+      
+      <!-- Whose answers: captains and admins can look at someone else's -->
+      <div id="player-picker" class="hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-2">
+        <label for="player-dropdown" class="block text-sm font-bold text-owcc-navy">Whose answers?</label>
+        <select
+          id="player-dropdown"
+          onchange="onPlayerSelected(this.value)"
+          class="w-full max-w-md min-h-[44px] bg-white px-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 text-sm font-semibold"
+        >
+          <!-- Populated dynamically via JS -->
+        </select>
+      </div>
+
+      <!-- Matches, next one first -->
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <h2 class="compact-title text-owcc-navy" id="fixture-list-heading">When can you play?</h2>
+            <p class="text-xs text-slate-600 mt-0.5" id="fixture-list-subheading"></p>
+          </div>
+          <button type="button" id="player-picker-btn" onclick="togglePlayerPicker()" aria-controls="player-picker" class="hidden shrink-0 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-owcc-navy text-xs font-bold transition cursor-pointer">
+            Someone else
+          </button>
+        </div>
+
+        <div id="availability-loading" role="status" class="hidden mb-4 p-3.5 bg-amber-50 border border-amber-300 rounded-2xl text-sm font-semibold text-amber-950"></div>
+
+        <div id="personal-fixtures-container" class="space-y-3">
+          <!-- Dynamically populated fixture cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- VIEW B: CAPTAIN'S SQUAD MATRIX GRID                      -->
+    <!-- ======================================================== -->
+    <section id="view-matrix-mode" class="hidden space-y-4">
+      <!-- The next match at a glance -->
+      <div id="next-match-answers" class="hidden bg-white rounded-2xl border border-slate-200 p-4"></div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+          <div>
+            <h2 class="compact-title text-owcc-navy" id="matrix-heading"></h2>
+            <p id="matrix-subheading" class="text-xs text-slate-600"></p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input 
+              type="search" 
+              id="matrix-search-input" 
+              placeholder="Find a player" 
+              aria-label="Find a player"
+              oninput="filterMatrixTable(this.value)"
+              class="flex-1 min-w-0 md:w-48 min-h-[40px] px-3.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
+            >
+            <button 
+              id="btn-export-matrix-csv"
+              onclick="exportMatrixCSV()" 
+              class="hidden min-h-[40px] px-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-owcc-navy font-bold text-xs transition items-center"
+              title="Download as a spreadsheet"
+            >
+              Export
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3"><button type="button" id="matrix-edit-toggle" onclick="toggleMatrixEditing()" aria-pressed="false" class="hidden">✏️ Change answers</button></div>
+        <div id="matrix-edit-note" role="status" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-amber-100 border border-amber-400 text-xs font-semibold text-amber-950">
+          You are changing other people's answers. Each tap saves straight away: Yes, No, Maybe, then blank.
+        </div>
+
+        <!-- Scrollable Matrix Table Container -->
+        <div class="overflow-x-auto custom-scroll border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs border-collapse" id="squad-matrix-table">
+            <!-- Headers and rows rendered dynamically -->
+          </table>
+        </div>
+
+        <div id="matrix-past-toggle" class="mt-3"></div>
+        <div id="matrix-unlinked-members" class="hidden mt-4"></div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
+          <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1">🟢 <strong>Available</strong></span>
+            <span class="flex items-center gap-1">🔴 <strong>Unavailable</strong></span>
+            <span class="flex items-center gap-1">🟡 <strong>Maybe / Query</strong></span>
+            <span class="flex items-center gap-1">⚪ <strong>Not Set</strong></span>
+          </div>
+          <div id="availability-sync-status">☁️ All updates sync centrally to the OWFC cloud database for Captains & Admins.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- VIEW C: ADMIN PLAYER ROSTER & MEMBER MANAGEMENT           -->
+    <!-- ======================================================== -->
+    <section id="view-roster-mode" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-heritage font-bold text-2xl text-owcc-navy">
+              Members and squad list
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Only admins can see this. <strong>Members</strong> are people with a website login. The <strong>squad list</strong> is the players captains pick from.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Roster Sub-Tabs: Registered Accounts vs ECB Roster -->
+        <div class="flex items-center gap-2 mb-6 p-1 bg-slate-100 rounded-2xl max-w-md">
+          <button id="admin-subtab-members" onclick="switchAdminRosterSubTab('members')" class="flex-1 py-2.5 px-3 rounded-xl bg-white text-owcc-navy font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+            <span>👥</span> <span>Members</span>
+          </button>
+          <button id="admin-subtab-ecb" onclick="switchAdminRosterSubTab('ecb')" class="flex-1 py-2.5 px-3 rounded-xl text-slate-600 hover:text-slate-900 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+            <span>📋</span> <span>Squad list</span>
+          </button>
+        </div>
+
+        <!-- SUBVIEW 1: REGISTERED MEMBER ACCOUNTS (SUPABASE PROFILES) -->
+        <div id="subview-registered-members" class="space-y-4">
+          <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-950 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">⭐</span>
+              <div>
+                <strong id="members-waiting-label">New members waiting are listed first.</strong> You can also change anyone's role or squad here.
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="search" id="admin-members-search" oninput="filterRegisteredMembersTable()" placeholder="Search name or email..." class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 font-semibold text-[11px] focus:ring-2 focus:ring-amber-500 outline-none">
+              <select id="admin-offers-filter" onchange="filterRegisteredMembersTable()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-slate-800 font-semibold text-[11px] focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="all">Filter: All Members</option>
+                <option value="any_offer">With Any Skill / Offer</option>
+                <option value="Social member">Social member</option>
+                <option value="Umpire">Umpire</option>
+                <option value="Scorer">Scorer</option>
+                <option value="Coaching">Coaching</option>
+                <option value="General maintenance">General maintenance</option>
+                <option value="Other">Other</option>
+              </select>
+              <button onclick="exportRegisteredMemberOffersCsv()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] whitespace-nowrap transition shadow-xs">
+                📥 Export Skills CSV
+              </button>
+              <button onclick="renderRegisteredMembersTable()" class="px-3 py-1.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-slate-950 font-bold text-[11px] whitespace-nowrap transition">
+                🔄 Refresh Accounts
+              </button>
+            </div>
+          </div>
+
+          <div id="registered-members-cards" class="xl:hidden space-y-3"></div>
+
+          <div class="hidden xl:block overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600 uppercase tracking-wider font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Member Name</th>
+                  <th class="py-3 px-4">Email Address</th>
+                  <th class="py-3 px-4">Role & Access Level</th>
+                  <th class="py-3 px-4">Primary Squad</th>
+                  <th class="py-3 px-4">ECB Squad</th>
+                  <th class="py-3 px-4">Club Offers &amp; Skills</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="registered-members-table-body" class="divide-y divide-slate-100">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUBVIEW 2: ECB PLAY-CRICKET DATABASE -->
+        <div id="subview-ecb-roster" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="openAddPlayerModal()" class="px-4 py-2 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition cursor-pointer">
+              ➕ Add player
+            </button>
+            <button onclick="confirmResetRoster()" class="px-3.5 py-2 min-h-[40px] rounded-xl bg-white hover:bg-rose-50 text-rose-700 font-semibold text-xs transition border border-rose-200 cursor-pointer" title="Puts the list back to the original Play-Cricket players">
+              Undo all changes to the list
+            </button>
+          </div>
+          <!-- Filter & Search Roster -->
+          <div class="flex flex-wrap items-center gap-3">
+            <input 
+              type="text" 
+              id="roster-search-input" 
+              placeholder="Search players by name..." 
+              oninput="renderRosterList()"
+              class="px-4 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-amber-500 outline-none w-64"
+            >
+            <select 
+              id="roster-filter-team" 
+              onchange="renderRosterList()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-white"
+            >
+              <option value="all">All Teams (90)</option>
+              <option value="1st XI">1st XI Squad</option>
+              <option value="2nd XI">2nd XI Squad</option>
+              <option value="3rd XI">3rd XI Squad</option>
+              <option value="4th XI">4th XI Squad</option>
+              <option value="5th XI">5th XI Squad</option>
+              <option value="Sunday Friendly XI">Sunday Friendly Squad</option>
+              <option value="Sunday League XI">Sunday League Squad</option>
+            </select>
+          </div>
+
+          <!-- Roster Table -->
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-bold border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-4">Player Name</th>
+                  <th class="py-3 px-4">Assigned Team</th>
+                  <th class="py-3 px-4">Roles & Badges</th>
+                  <th class="py-3 px-4">2026 Appearances</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="roster-table-body" class="divide-y divide-slate-100">
+                <!-- Dynamically populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    </div> <!-- End #full-portal-wrapper -->
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- SUPABASE CONFIGURATION MODAL                             -->
+  <!-- ======================================================== -->
+  <div id="supabase-config-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 sm:p-8 relative">
+      <button onclick="closeSupabaseConfigModal()" class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+          ⚡
+        </div>
+        <div>
+          <h3 class="font-heritage font-bold text-xl text-owcc-navy">Supabase Live Connection</h3>
+          <p class="text-xs text-slate-500">Configure PostgreSQL database & Row-Level Security</p>
+        </div>
+      </div>
+
+      <div class="my-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1.5">
+        <p class="font-semibold text-slate-800">Free Tier Cricket Club Database:</p>
+        <p>Enter your Supabase Project URL and public anon key. The site works seamlessly offline with simulated mock accounts or connects directly to live PostgreSQL tables.</p>
+        <p class="text-[11px] text-amber-800 font-medium">See <code class="bg-amber-100 px-1 py-0.5 rounded font-mono">supabase-setup-guide.md</code> in the repository for schema setup.</p>
+      </div>
+
+      <form onsubmit="handleSaveSupabaseConfig(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Supabase Project URL
+          </label>
+          <input type="url" id="supabase-input-url" placeholder="https://xyzprojectid.supabase.co"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Supabase Publishable Key (or Anon Public Key)
+          </label>
+          <textarea id="supabase-input-anon" rows="3" placeholder="sb_publishable_... or eyJhbGci..."
+            class="w-full px-4 py-2 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+          <p class="text-[10px] text-slate-500 mt-1">Copy the <strong>publishable</strong> key (safe for browser). Never paste the secret key.</p>
+        </div>
+
+        <div id="supabase-config-feedback" class="hidden text-xs p-2.5 rounded-xl font-semibold"></div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button type="button" onclick="clearSupabaseConfig()" class="text-xs text-rose-600 hover:underline font-semibold">
+            Clear / Revert to Demo
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-owcc-navy hover:bg-owcc-navylight text-white font-bold text-xs tracking-wide shadow-md transition">
+            Save & Connect
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- SET NEW PASSWORD MODAL (FROM RECOVERY EMAIL LINK)        -->
+  <!-- ======================================================== -->
+  <div id="set-new-password-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 sm:p-8 relative">
+      <button 
+        onclick="closeSetNewPasswordModal()" 
+        class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl">
+          🔑
+        </div>
+        <div>
+          <h3 class="font-heritage font-bold text-xl text-owcc-navy">Choose New Password</h3>
+          <p class="text-xs text-slate-500">Create a new secure password for your account</p>
+        </div>
+      </div>
+
+      <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 mb-4">
+        You've verified your email via the secure reset link. Enter your new password below.
+      </div>
+
+      <form onsubmit="handleSaveNewPasswordFromRecovery(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">New Password</label>
+          <div class="relative">
+            <input 
+              type="password" 
+              id="recovery-new-password" 
+              placeholder="Minimum 6 characters" 
+              minlength="6" 
+              required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none pr-10"
+            >
+            <button type="button" onclick="togglePasswordVisibility('recovery-new-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1">👁️</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Confirm New Password</label>
+          <div class="relative">
+            <input 
+              type="password" 
+              id="recovery-confirm-password" 
+              placeholder="Re-enter new password" 
+              minlength="6" 
+              required
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none pr-10"
+            >
+            <button type="button" onclick="togglePasswordVisibility('recovery-confirm-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1">👁️</button>
+          </div>
+        </div>
+
+        <div id="recovery-feedback" class="hidden text-xs p-3 rounded-xl font-semibold"></div>
+
+        <button 
+          type="submit" 
+          id="recovery-submit-btn" 
+          class="w-full py-3 px-4 rounded-xl bg-owcc-navy hover:bg-owcc-navylight active:scale-[0.99] text-white font-bold text-xs tracking-wide shadow-md transition flex items-center justify-center gap-2"
+        >
+          <span>Save Password & Sign In</span>
+          <span>✓</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 5. PASSWORD SETTINGS MODAL (STRICT VALIDATION)           -->
+  <!-- ======================================================== -->
+  <div id="password-settings-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-lg w-full p-6 sm:p-8 relative">
+      <button 
+        onclick="closePasswordSettingsModal()" 
+        class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center text-xl">
+          ⚙️
+        </div>
+        <div>
+          <h3 class="font-heritage font-bold text-xl text-owcc-navy">Portal Password Settings</h3>
+          <p class="text-xs text-slate-500">Configure access passphrase and security criteria</p>
+        </div>
+      </div>
+
+      <div class="my-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600">
+        <span class="font-bold text-slate-800">Passphrase Security:</span>
+        <span class="font-mono bg-white px-2 py-0.5 rounded border border-slate-300 font-bold text-owcc-navy ml-1" id="current-active-password-display">••••••••</span>
+      </div>
+
+      <form onsubmit="handleUpdatePassword(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            New Passphrase
+          </label>
+          <div class="relative">
+            <input 
+              type="password" 
+              id="new-password-input" 
+              placeholder="e.g. Wilsonians@2026!"
+              oninput="validateNewPassword(this.value)"
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none pr-10"
+              required
+            >
+            <button 
+              type="button" 
+              onclick="togglePasswordVisibility('new-password-input', this)"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1"
+            >
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <!-- Strict Criteria Checklist -->
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-xs">
+          <div class="font-bold text-slate-700 text-[11px] uppercase tracking-wider mb-1">Security Requirements:</div>
+          <div id="rule-length" class="flex items-center gap-2 text-slate-500">
+            <span class="w-4 text-center font-bold">❌</span> <span>Minimum 10 characters</span>
+          </div>
+          <div id="rule-upper" class="flex items-center gap-2 text-slate-500">
+            <span class="w-4 text-center font-bold">❌</span> <span>At least one uppercase letter (A–Z)</span>
+          </div>
+          <div id="rule-lower" class="flex items-center gap-2 text-slate-500">
+            <span class="w-4 text-center font-bold">❌</span> <span>At least one lowercase letter (a–z)</span>
+          </div>
+          <div id="rule-number" class="flex items-center gap-2 text-slate-500">
+            <span class="w-4 text-center font-bold">❌</span> <span>At least one number (0–9)</span>
+          </div>
+          <div id="rule-special" class="flex items-center gap-2 text-slate-500">
+            <span class="w-4 text-center font-bold">❌</span> <span>At least one special character (!@#$%^&*...)</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Confirm Passphrase
+          </label>
+          <input 
+            type="password" 
+            id="confirm-password-input" 
+            placeholder="Re-enter new passphrase"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
+            required
+          >
+        </div>
+
+        <p id="password-match-error" class="text-xs text-rose-600 font-semibold hidden">
+          ⚠️ Passphrases do not match.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button 
+            type="button" 
+            onclick="resetPasswordToTestingDefault()" 
+            class="text-xs text-slate-500 hover:text-amber-700 underline font-medium"
+          >
+            Reset to Default Passphrase
+          </button>
+
+          <button 
+            type="submit" 
+            id="save-password-btn" 
+            disabled 
+            class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-300 text-slate-500 font-bold text-xs tracking-wide shadow-md transition cursor-not-allowed"
+          >
+            Save New Passphrase
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 6. ADD / EDIT PLAYER MODAL (ADMIN)                      -->
+  <!-- ======================================================== -->
+  <div id="add-player-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 sm:p-8 relative">
+      <button 
+        onclick="closeAddPlayerModal()" 
+        class="absolute right-5 top-5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+          ➕
+        </div>
+        <div>
+          <h3 class="font-heritage font-bold text-xl text-owcc-navy">Add Player to Squad</h3>
+          <p class="text-xs text-slate-500">Create new roster member with primary team</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleSaveNewPlayer(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Full Name
+          </label>
+          <input 
+            type="text" 
+            id="new-player-name" 
+            placeholder="e.g. John Smith"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"
+            required
+          >
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Primary Team Assignment
+          </label>
+          <select 
+            id="new-player-team" 
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none bg-white font-medium"
+          >
+            <option value="4th XI" selected>4th XI (Kent League Div 14)</option>
+            <option value="1st XI">1st XI (Kent League Div 2)</option>
+            <option value="2nd XI">2nd XI (Kent League Div 6)</option>
+            <option value="3rd XI">3rd XI (Kent League Div 10)</option>
+            <option value="5th XI">5th XI</option>
+            <option value="Sunday Friendly XI">Sunday Friendly XI</option>
+            <option value="Sunday League XI">Sunday League XI</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+            Specialist Roles (Optional)
+          </label>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" id="role-wk" class="rounded text-amber-600 focus:ring-amber-500">
+              <span>🧤 Wicket Keeper</span>
+            </label>
+            <label class="flex items-center gap-2 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" id="role-captain" class="rounded text-amber-600 focus:ring-amber-500">
+              <span>©️ Captain / Vice</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3">
+          <button 
+            type="button" 
+            onclick="closeAddPlayerModal()" 
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition"
+          >
+            Cancel
+          </button>
+          <button 
+            type="submit" 
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
+          >
+            Save Player
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs flex items-center gap-2.5 font-medium">
+      <span id="toast-icon">✅</span>
+      <span id="toast-text">Availability updated!</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#373A40] text-zinc-200 border-t-[3px] border-[#F5C518] py-12 px-4 sm:px-8 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
+        <div>
+          <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1886</div>
+          <div class="text-[11px] text-zinc-400 mt-1">Secondary ground: Hawesdown, West Wickham, BR2 7HN • Serving Bromley, Hayes, Beckenham & Orpington</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="/" class="text-white hover:text-[#F5C518] hover:underline transition">Home</a>
+        <a href="news.html" class="text-white hover:text-[#F5C518] hover:underline transition">Newsroom</a>
+        <a href="matches.html#matchday-finder" class="text-white hover:text-[#F5C518] hover:underline transition">Fixtures</a>
+        <a href="matches.html" class="text-white hover:text-[#F5C518] hover:underline transition">Match Centre</a>
+        <a href="venue-hire.html" class="text-white hover:text-[#F5C518] hover:underline transition">Clubhouse Hire</a>
+        <a href="faq.html" class="text-white hover:text-[#F5C518] hover:underline transition">FAQ</a>
+        <a href="social.html" class="text-white hover:text-[#F5C518] hover:underline transition">Social</a>
+        <a href="availability.html" class="text-white hover:text-[#F5C518] hover:underline transition">Availability</a>
+        <a href="men-of-the-hill.html" class="text-white hover:text-[#F5C518] hover:underline transition">Men of the Hill</a>
+        <a href="about.html" class="text-white hover:text-[#F5C518] hover:underline transition">About OWFC</a>
+        <a href="/privacy" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
+        <a href="legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
+        <a href="legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
+        <a href="https://oldwilsonians.play-cricket.com" target="_blank" class="text-[#F5C518] hover:underline transition">Play-Cricket ↗</a>
+      </div>
+
+      <div class="text-zinc-400">
+        &copy; 2026 Old Wilsonians Football Club.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- 7. APPLICATION LOGIC & PLAY-CRICKET DATA INTEGRATION     -->
+  <!-- ======================================================== -->
+  <script src="availability-data.js"></script>
+  <script>
+    // Configuration & State Keys
+    const STORAGE_KEY_AUTH = 'owcc_portal_session_auth';
+    const STORAGE_KEY_PASSWORD = 'owcc_portal_password';
+    const STORAGE_KEY_ROSTER = 'owcc_player_roster_v2';
+    const STORAGE_KEY_AVAIL = 'owcc_player_availability_v2';
+
+    // State
+    let activeTeam = '4th XI'; // Default team requested by user example
+    let activeMode = 'personal'; // 'personal' | 'matrix' | 'roster'
+    let activePlayerId = null;
+    let currentRoster = [];
+    let currentAvailability = {}; // { `${playerId}_${matchId}`: { status: 'available'|'unavailable'|'maybe', note: '' } }
+    let lastCloudSyncAt = null;
+    let isCloudSynced = false;
+    let cloudSyncFailed = false;
+    let cloudSyncPromise = null;
+    let rosterSyncPromise = null;
+
+    let playerPickerOpen = false;
+    let showPastMatches = false;
+
+    // ==========================================
+    // SUPABASE AUTHENTICATION & ACCESS CONTROL
+    // ==========================================
+    function checkAuthentication() {
+      const overlay = document.getElementById('auth-lock-overlay');
+      const user = OWFC_AUTH.currentUser;
+      const expiredAlert = document.getElementById('auth-session-expired-alert');
+      const urlParams = new URLSearchParams(window.location.search);
+
+      const techRow = document.getElementById('auth-tech-status-row');
+      if (techRow) {
+        techRow.classList.toggle('hidden', urlParams.get('config') !== '1');
+      }
+      
+      updateHeaderUserBadge();
+      updateExportButtonsVisibility();
+      updateSupabaseStatusPill();
+
+      if (user) {
+        const isApproved = typeof OWFC_AUTH?.isApproved === 'function' ? OWFC_AUTH.isApproved() : true;
+        if (!isApproved) {
+          if (overlay) {
+            overlay.classList.remove('hidden');
+            overlay.innerHTML = `
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full p-8 text-center space-y-4">
+                <div class="text-4xl">⏳</div>
+                <h2 class="text-xl font-extrabold text-owcc-navy">Account Pending Club Approval</h2>
+                <p class="text-sm text-slate-600 leading-relaxed">Thanks for registering! A club administrator has been notified and will approve your membership access shortly.</p>
+                <button type="button" onclick="OWFC_AUTH.signOut().then(()=>location.reload())" class="px-5 py-2.5 rounded-xl bg-owcc-navy text-white text-xs font-bold hover:bg-slate-800 transition cursor-pointer">Sign Out</button>
+              </div>
+            `;
+          }
+          return;
+        }
+        if (overlay) overlay.classList.add('hidden');
+        if (expiredAlert) expiredAlert.classList.add('hidden');
+
+        // Check if arriving from match report, news article, or team sheets gate (same-origin allowlist only)
+        const rawReturnTo = urlParams.get('returnTo') || urlParams.get('redirect');
+        if (rawReturnTo) {
+          try {
+            const parsedReturn = new URL(rawReturnTo, window.location.origin);
+            const ALLOWED_RETURN_PATHS = new Set([
+              '/submit-match-report.html', '/submit-match-report',
+              '/submit-news.html', '/submit-news',
+              '/team-sheets.html', '/team-sheets',
+              '/fantasy.html', '/fantasy',
+              '/availability.html', '/availability',
+              '/admin.html', '/admin'
+            ]);
+            if (parsedReturn.origin === window.location.origin && ALLOWED_RETURN_PATHS.has(parsedReturn.pathname)) {
+              window.location.replace(parsedReturn.pathname + parsedReturn.search + parsedReturn.hash);
+              return;
+            }
+          } catch (e) {}
+        }
+
+        autoSelectLoggedInPlayer();
+        applyAvailabilityViewMode();
+        openRequestedView(urlParams.get('tab'));
+        if (activeMode === 'personal') {
+          renderPersonalFixtures();
+        } else if (activeMode === 'matrix') {
+          renderSquadMatrix();
+        }
+        syncAvailabilityFromCloud({ silent: true });
+        syncRosterFromCloud({ silent: true });
+      } else {
+        if (window.OWFC_AUTH && OWFC_AUTH.sessionReady === false) {
+          if (overlay) overlay.classList.add('hidden');
+          return;
+        }
+        if (overlay) overlay.classList.remove('hidden');
+        const easyBar = document.getElementById('easy-mode-top-bar');
+        const easySec = document.getElementById('view-simple-mode');
+        if (easyBar) easyBar.classList.add('hidden');
+        if (easySec) easySec.classList.add('hidden');
+
+        if (expiredAlert) {
+          if (OWFC_AUTH.sessionExpired) {
+            expiredAlert.classList.remove('hidden');
+          } else {
+            expiredAlert.classList.add('hidden');
+          }
+        }
+
+        const returnTo = urlParams.get('returnTo') || urlParams.get('redirect');
+        const requestedTab = (urlParams.get('tab') || window.location.hash.replace('#', '')).toLowerCase();
+        if (typeof switchAuthTab === 'function') {
+          if (requestedTab === 'signup' || requestedTab === 'register' || requestedTab === 'join') {
+            switchAuthTab('signup');
+          } else {
+            switchAuthTab('signin');
+          }
+        }
+        const returnBanner = document.getElementById('auth-return-banner');
+        if (returnBanner) {
+          if (returnTo) {
+            returnBanner.classList.remove('hidden');
+            const targetEl = document.getElementById('auth-return-target-name');
+            if (targetEl) {
+              targetEl.textContent = returnTo.includes('team-sheets.html')
+                ? 'Team Sheets Portal'
+                : (returnTo.includes('submit-news.html') ? 'News Article Submission' : 'Match Report Submission');
+            }
+          } else {
+            returnBanner.classList.add('hidden');
+          }
+        }
+      }
+    }
+
+    function updateSupabaseStatusPill() {
+      const pill = document.getElementById('supabase-status-pill');
+      if (!pill) return;
+      if (OWFC_AUTH.isConfigured()) {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span><span>Supabase PostgreSQL Live</span>';
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
+        pill.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span><span>Demo & Offline Mode (Click Settings)</span>';
+      }
+    }
+
+    function updateHeaderUserBadge() {
+      OWFC_AUTH.paintHeaderBadge();
+    }
+
+    function canExportAvailability() {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.currentUser) return false;
+      const isAdmin = typeof OWFC_AUTH.isAdmin === 'function' && OWFC_AUTH.isAdmin();
+      const isCaptain = typeof OWFC_AUTH.isCaptain === 'function' && OWFC_AUTH.isCaptain();
+      return Boolean(isAdmin || isCaptain);
+    }
+
+    function updateExportButtonsVisibility() {
+      const allowed = canExportAvailability();
+      ['btn-export-matrix-csv'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.classList.toggle('hidden', !allowed);
+        btn.classList.toggle('flex', allowed);
+      });
+
+      const isAdmin = Boolean(
+        window.OWFC_AUTH &&
+        OWFC_AUTH.currentUser &&
+        typeof OWFC_AUTH.isAdmin === 'function' &&
+        OWFC_AUTH.isAdmin()
+      );
+      const isCaptain = Boolean(
+        window.OWFC_AUTH &&
+        OWFC_AUTH.currentUser &&
+        typeof OWFC_AUTH.isCaptain === 'function' &&
+        OWFC_AUTH.isCaptain()
+      );
+
+      const addBtnTop = document.getElementById('btn-add-squad-player-top');
+      if (addBtnTop) {
+        addBtnTop.classList.toggle('hidden', !isAdmin);
+        addBtnTop.classList.toggle('flex', isAdmin);
+      }
+
+      // Only Admins can see Manage Roster (Admin) tab
+      const rosterBtn = document.getElementById('mode-btn-roster');
+      if (rosterBtn) {
+        rosterBtn.classList.toggle('hidden', !isAdmin);
+        rosterBtn.classList.toggle('flex', isAdmin);
+      }
+      if (!isAdmin && activeMode === 'roster') {
+        setPortalMode('personal');
+      }
+
+      updateTeamAndPlayerPickers();
+    }
+
+    // Captains and admins can look at any team and player. On their own answers
+    // those choices stay folded away, so that everyone lands on their next match.
+    function updateTeamAndPlayerPickers() {
+      const isStaff = canExportAvailability();
+      const personal = activeMode === 'personal';
+      // Someone who isn't in the squad list has no answers of their own, so let them choose straight away
+      const picking = playerPickerOpen || !findLoggedInRosterPlayer();
+      const strip = document.getElementById('team-selector-strip');
+      const showStrip = isStaff && (!personal || picking);
+      strip.classList.toggle('hidden', !showStrip);
+      strip.classList.toggle('flex', showStrip);
+      document.getElementById('player-picker').classList.toggle('hidden', !(isStaff && picking));
+      const btn = document.getElementById('player-picker-btn');
+      btn.classList.toggle('hidden', !isStaff || !findLoggedInRosterPlayer());
+      btn.textContent = playerPickerOpen ? 'Back to me' : 'Someone else';
+      btn.setAttribute('aria-expanded', String(playerPickerOpen));
+    }
+
+    function togglePlayerPicker() {
+      playerPickerOpen = !playerPickerOpen;
+      if (!playerPickerOpen) autoSelectLoggedInPlayer();
+      updateTeamAndPlayerPickers();
+      renderPersonalFixtures();
+    }
+
+    function todayInLondon() {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+    }
+
+    // Matches still to come first. A finished season is all in the past, so show the lot.
+    function splitMatches(matches) {
+      const sorted = [...matches].sort((a, b) => a.iso.localeCompare(b.iso));
+      const upcoming = sorted.filter(m => m.iso >= todayInLondon());
+      if (!upcoming.length) return { upcoming: sorted, past: [] };
+      return { upcoming, past: sorted.filter(m => m.iso < todayInLondon()) };
+    }
+
+    function pastMatchesButton(count) {
+      if (!count) return '';
+      return `<button type="button" onclick="togglePastMatches()" aria-expanded="${showPastMatches}" class="px-3 py-2 text-xs font-bold text-owcc-navy underline cursor-pointer">${showPastMatches ? 'Hide' : 'Show'} ${count} earlier match${count === 1 ? '' : 'es'}</button>`;
+    }
+
+    function togglePastMatches() {
+      showPastMatches = !showPastMatches;
+      if (activeMode === 'matrix') renderSquadMatrix();
+      else renderPersonalFixtures();
+    }
+
+    function normalizeTeamTab(teamName) {
+      const t = String(teamName || '').trim();
+      if (!t) return '4th XI';
+      if (t === '5th XI' || t.toLowerCase().includes('sunday')) return '5th XI & Friendly';
+      if (['1st XI', '2nd XI', '3rd XI', '4th XI', '5th XI & Friendly', 'All Teams'].includes(t)) return t;
+      return '4th XI';
+    }
+
+    function autoSelectLoggedInPlayer() {
+      if (!currentRoster || currentRoster.length === 0) return;
+      const userName = OWFC_AUTH.getUserName().toLowerCase().trim();
+      const found = currentRoster.find(p => p.name.toLowerCase().trim() === userName);
+      if (found) {
+        activePlayerId = found.id;
+        switchTeam(normalizeTeamTab(found.primaryTeam), found.id);
+        const dropdown = document.getElementById('player-dropdown');
+        if (dropdown) dropdown.value = found.id;
+      } else if (OWFC_AUTH.currentProfile && OWFC_AUTH.currentProfile.primary_team) {
+        switchTeam(normalizeTeamTab(OWFC_AUTH.currentProfile.primary_team));
+      }
+    }
+
+    function isCurrentUserRoster(playerId) {
+      const player = currentRoster.find(p => p.id == playerId);
+      if (!player) return false;
+      const userName = OWFC_AUTH.getUserName().toLowerCase().trim();
+      return player.name.toLowerCase().trim() === userName;
+    }
+
+    function canEditActivePlayer() {
+      if (OWFC_AUTH.isAdmin()) return true;
+      if (!activePlayerId) return false;
+      return isCurrentUserRoster(activePlayerId);
+    }
+
+    function canEditPlayer(playerId) {
+      if (OWFC_AUTH.isAdmin()) return true;
+      return isCurrentUserRoster(playerId);
+    }
+
+    function switchToMyOwnPlayer() {
+      const userName = OWFC_AUTH.getUserName().toLowerCase().trim();
+      const me = currentRoster.find(p => p.name.toLowerCase().trim() === userName);
+      if (me) {
+        activePlayerId = me.id;
+        switchTeam(normalizeTeamTab(me.primaryTeam), me.id);
+        const dropdown = document.getElementById('player-dropdown');
+        if (dropdown) dropdown.value = me.id;
+        renderPersonalFixtures();
+        showToast(`Switched to your profile (${me.name})`);
+      } else {
+        showToast('Your name was not found in the 2026 squad roster.');
+      }
+    }
+
+    // Modal & Auth Handlers
+    function switchAuthTab(tab) {
+      ['signin', 'signup', 'forgot'].forEach(t => {
+        const btn = document.getElementById('auth-tab-' + t);
+        const form = document.getElementById('auth-form-' + t) || document.getElementById('auth-section-' + t);
+        if (btn) {
+          if (t === tab) {
+            btn.className = 'flex-1 py-2 rounded-lg bg-white text-owcc-navy font-bold shadow-sm transition';
+          } else {
+            btn.className = 'flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+          }
+        }
+        if (form) {
+          if (t === tab) form.classList.remove('hidden');
+          else form.classList.add('hidden');
+        }
+      });
+    }
+
+    async function handleAuthForgotPassword(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('auth-forgot-email');
+      const statusBox = document.getElementById('auth-forgot-status');
+      const btn = document.getElementById('auth-forgot-btn');
+      if (!emailInput) return;
+
+      const email = emailInput.value.trim();
+      if (!email) return;
+
+      if (statusBox) {
+        statusBox.className = 'text-xs p-3 rounded-xl bg-amber-50 text-amber-900 border border-amber-200 block';
+        statusBox.textContent = '⏳ Sending password reset email...';
+        statusBox.classList.remove('hidden');
+      }
+      if (btn) btn.disabled = true;
+
+      try {
+        await OWFC_AUTH.resetPasswordForEmail(email);
+        if (statusBox) {
+          statusBox.className = 'text-xs p-3.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200 block space-y-1';
+          statusBox.innerHTML = `
+            <div class="font-bold text-sm">✅ Reset Email Dispatched!</div>
+            <div>We've sent a secure password reset link to <strong>${email}</strong>.</div>
+            <div class="text-[11px] text-emerald-700">Click the link in your email to choose your new password.</div>
+          `;
+        }
+      } catch (err) {
+        if (statusBox) {
+          statusBox.className = 'text-xs p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 block';
+          statusBox.textContent = '⚠️ ' + (err.message || 'Failed to dispatch reset email.');
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function openSetNewPasswordModal() {
+      const modal = document.getElementById('set-new-password-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSetNewPasswordModal() {
+      const modal = document.getElementById('set-new-password-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function handleSaveNewPasswordFromRecovery(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('recovery-new-password').value;
+      const p2 = document.getElementById('recovery-confirm-password').value;
+      const fb = document.getElementById('recovery-feedback');
+      const btn = document.getElementById('recovery-submit-btn');
+
+      if (p1 !== p2) {
+        if (fb) {
+          fb.className = 'text-xs p-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 block';
+          fb.textContent = '⚠️ Passwords do not match.';
+          fb.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+
+      try {
+        await OWFC_AUTH.updatePassword(p1);
+        if (fb) {
+          fb.className = 'text-xs p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+          fb.textContent = '✅ Password updated successfully! Signing you in...';
+          fb.classList.remove('hidden');
+        }
+        setTimeout(() => {
+          closeSetNewPasswordModal();
+          window.location.hash = '';
+          checkAuthentication();
+          showToast('Password updated successfully!');
+        }, 1200);
+      } catch (err) {
+        if (fb) {
+          fb.className = 'text-xs p-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 block';
+          fb.textContent = '⚠️ ' + (err.message || 'Failed to update password.');
+          fb.classList.remove('hidden');
+        }
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // Listen for Supabase password recovery event or hash on page load
+    window.addEventListener('owcc:password_recovery', () => {
+      openSetNewPasswordModal();
+    });
+
+    if (window.location.hash && window.location.hash.includes('type=recovery')) {
+      setTimeout(() => {
+        openSetNewPasswordModal();
+      }, 600);
+    }
+
+    async function handleAuthSignIn(e) {
+      e.preventDefault();
+      const email = String(document.getElementById('auth-signin-email').value || '').trim();
+      const password = document.getElementById('auth-signin-password').value;
+      const errBox = document.getElementById('auth-signin-error');
+      const submitBtn = e.target?.querySelector('button[type="submit"]');
+      if (errBox) errBox.classList.add('hidden');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        await OWFC_AUTH.signIn(email, password);
+        checkAuthentication();
+        showToast(`🔓 Welcome back, ${OWFC_AUTH.getUserName()}`);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = '⚠️ ' + (err.message || 'Failed to sign in. Please check credentials.');
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    function toggleAuthSignupOtherOffer() {
+      const otherCb = document.getElementById('auth-offer-other');
+      const wrap = document.getElementById('auth-signup-offer-other-wrap');
+      const input = document.getElementById('auth-signup-offer-other-text');
+      if (!otherCb || !wrap || !input) return;
+      const isChecked = Boolean(otherCb.checked);
+      wrap.classList.toggle('hidden', !isChecked);
+      input.required = isChecked;
+      if (!isChecked) input.value = '';
+    }
+
+    async function handleAuthSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('auth-signup-name').value;
+      const email = document.getElementById('auth-signup-email').value;
+      const password = document.getElementById('auth-signup-password').value;
+      const team = document.getElementById('auth-signup-team').value;
+      const selectedOffers = Array.from(document.querySelectorAll('input[name="authClubOffers"]:checked')).map(cb => cb.value);
+      const otherOffer = selectedOffers.includes('Other')
+        ? (document.getElementById('auth-signup-offer-other-text')?.value || '').trim()
+        : '';
+      const errBox = document.getElementById('auth-signup-error');
+      const okBox = document.getElementById('auth-signup-success');
+      if (errBox) errBox.classList.add('hidden');
+      if (okBox) okBox.classList.add('hidden');
+
+      if (selectedOffers.includes('Other') && !otherOffer) {
+        if (errBox) {
+          errBox.textContent = '⚠️ Please describe what you can offer in the "Other" field.';
+          errBox.classList.remove('hidden');
+        }
+        document.getElementById('auth-signup-offer-other-text')?.focus();
+        return;
+      }
+
+      try {
+        const res = await OWFC_AUTH.signUp(email, password, name, team, { offers: selectedOffers, otherOffer });
+        if (res?.emailConfirmationRequired) {
+          if (okBox) {
+            okBox.textContent = '📧 Check your email! Open the confirmation link we just sent you, then come back to sign in.';
+            okBox.classList.remove('hidden');
+          }
+          return;
+        }
+        if (okBox) {
+          okBox.textContent = '✅ Account created! Signing in...';
+          okBox.classList.remove('hidden');
+        }
+        setTimeout(() => {
+          checkAuthentication();
+          showToast(`🎉 Welcome to OWFC, ${name}!`);
+        }, 500);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = '⚠️ ' + (err.message || 'Failed to create account.');
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function handlePortalLogout() {
+      const confirmed = await window.showArchitectConfirm(
+        'Are you sure you want to log out of the Old Wilsonians Members Area? Any unsaved team selections will be cleared.',
+        {
+          title: 'The Architect',
+          subtitle: 'Old Wilsonians FC',
+          okText: 'Yes, Log Out',
+          cancelText: 'Stay Logged In',
+          danger: true
+        }
+      );
+      if (!confirmed) return;
+
+      if (window.OWFC_AUTH) {
+        await OWFC_AUTH.signOut();
+      }
+      window.location.href = 'index.html';
+    }
+
+    function openSupabaseConfigModal() {
+      const modal = document.getElementById('supabase-config-modal');
+      const urlIn = document.getElementById('supabase-input-url');
+      const anonIn = document.getElementById('supabase-input-anon');
+      if (urlIn) urlIn.value = OWFC_AUTH.config.url || '';
+      if (anonIn) anonIn.value = OWFC_AUTH.config.anonKey || '';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSupabaseConfigModal() {
+      const modal = document.getElementById('supabase-config-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleSaveSupabaseConfig(e) {
+      e.preventDefault();
+      const url = document.getElementById('supabase-input-url').value;
+      const anonKey = document.getElementById('supabase-input-anon').value;
+      const feedback = document.getElementById('supabase-config-feedback');
+      
+      OWFC_AUTH.saveConfig(url, anonKey);
+      const cleanUrl = OWFC_AUTH.config.url;
+      if (feedback) {
+        feedback.className = 'text-xs p-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+        feedback.innerHTML = `✅ Saved & sanitized: <code class="font-mono font-bold text-slate-900">${cleanUrl}</code>.<br>Reloading live connection...`;
+      }
+      setTimeout(() => {
+        closeSupabaseConfigModal();
+        location.reload();
+      }, 800);
+    }
+
+    function clearSupabaseConfig() {
+      localStorage.removeItem('owcc_supabase_config');
+      showToast('Reverted to demo / offline storage mode.');
+      setTimeout(() => location.reload(), 400);
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      if (el.type === 'password') {
+        el.type = 'text';
+        btnEl.textContent = '🙈';
+      } else {
+        el.type = 'password';
+        btnEl.textContent = '👁️';
+      }
+    }
+
+    // ==========================================
+    // STRICT PASSWORD SETTINGS MODAL
+    // ==========================================
+    function openPasswordSettingsModal() {
+      const modal = document.getElementById('password-settings-modal');
+      const activeDisplay = document.getElementById('current-active-password-display');
+      if (activeDisplay) activeDisplay.textContent = '••••••••';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePasswordSettingsModal() {
+      const modal = document.getElementById('password-settings-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function validateNewPassword(pw) {
+      const rLength = pw.length >= 10;
+      const rUpper = /[A-Z]/.test(pw);
+      const rLower = /[a-z]/.test(pw);
+      const rNumber = /[0-9]/.test(pw);
+      const rSpecial = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(pw);
+
+      updateRuleIndicator('rule-length', rLength, 'Minimum 10 characters');
+      updateRuleIndicator('rule-upper', rUpper, 'At least one uppercase letter (A–Z)');
+      updateRuleIndicator('rule-lower', rLower, 'At least one lowercase letter (a–z)');
+      updateRuleIndicator('rule-number', rNumber, 'At least one number (0–9)');
+      updateRuleIndicator('rule-special', rSpecial, 'At least one special character (!@#$%^&*...)');
+
+      const allValid = rLength && rUpper && rLower && rNumber && rSpecial;
+      const saveBtn = document.getElementById('save-password-btn');
+      if (saveBtn) {
+        saveBtn.disabled = !allValid;
+        if (allValid) {
+          saveBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-owcc-navy hover:bg-owcc-navylight text-white font-bold text-xs tracking-wide shadow-md transition cursor-pointer';
+        } else {
+          saveBtn.className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-300 text-slate-500 font-bold text-xs tracking-wide shadow-md transition cursor-not-allowed';
+        }
+      }
+      return allValid;
+    }
+
+    function updateRuleIndicator(elementId, passed, text) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      if (passed) {
+        el.className = 'flex items-center gap-2 text-emerald-700 font-medium';
+        el.innerHTML = `<span class="w-4 text-center font-bold text-emerald-600">✅</span> <span>${text}</span>`;
+      } else {
+        el.className = 'flex items-center gap-2 text-slate-500';
+        el.innerHTML = `<span class="w-4 text-center font-bold text-slate-400">❌</span> <span>${text}</span>`;
+      }
+    }
+
+    function handleUpdatePassword(e) {
+      e.preventDefault();
+      const newPw = document.getElementById('new-password-input').value;
+      const confirmPw = document.getElementById('confirm-password-input').value;
+      const errorMsg = document.getElementById('password-match-error');
+
+      if (newPw !== confirmPw) {
+        if (errorMsg) errorMsg.classList.remove('hidden');
+        return;
+      }
+
+      if (errorMsg) errorMsg.classList.add('hidden');
+      localStorage.setItem(STORAGE_KEY_PASSWORD, newPw);
+      closePasswordSettingsModal();
+      showToast('🔑 New squad passphrase updated successfully!');
+    }
+
+    function resetPasswordToTestingDefault() {
+      localStorage.removeItem(STORAGE_KEY_PASSWORD);
+      const activeDisplay = document.getElementById('current-active-password-display');
+      if (activeDisplay) activeDisplay.textContent = 'Supabase Auth';
+      closePasswordSettingsModal();
+      showToast('🔄 Local passphrase cleared; using Supabase member sign-in');
+    }
+
+    // ==========================================
+    // DATA & ROSTER INITIALIZATION
+    // ==========================================
+    function initData() {
+      // Remove legacy browser-only roster & random demo availability keys
+      try {
+        localStorage.removeItem('owcc_player_roster');
+        localStorage.removeItem('owcc_player_availability');
+      } catch (e) {}
+
+      // Load cached central roster snapshot or default Play-Cricket extraction while cloud sync runs
+      const savedRoster = localStorage.getItem(STORAGE_KEY_ROSTER);
+      if (savedRoster) {
+        try {
+          currentRoster = JSON.parse(savedRoster);
+        } catch (e) {
+          currentRoster = window.OWFC_DEFAULT_PLAYERS || [];
+        }
+      } else {
+        currentRoster = window.OWFC_DEFAULT_PLAYERS || [];
+      }
+      // Ensure placeholder names like "Unsure" are purged
+      currentRoster = (currentRoster || []).filter(p => p && p.name && p.name.trim().toLowerCase() !== 'unsure');
+      localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(currentRoster));
+
+      // Load cached central snapshot from localStorage as placeholder while cloud fetch completes
+      const savedAvail = localStorage.getItem(STORAGE_KEY_AVAIL);
+      if (savedAvail) {
+        try {
+          const parsed = JSON.parse(savedAvail);
+          currentAvailability = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } catch (e) {
+          currentAvailability = {};
+        }
+      } else {
+        currentAvailability = {};
+      }
+
+    }
+
+    function applyRosterDelta(delta) {
+      const base = (window.OWFC_DEFAULT_PLAYERS || []).filter(
+        p => p && p.name && p.name.trim().toLowerCase() !== 'unsure'
+      );
+      const removedSet = new Set((delta?.removedIds || []).map(String));
+      const merged = base.filter(p => !removedSet.has(String(p.id)));
+      const existingIds = new Set(merged.map(p => String(p.id)));
+
+      for (const p of (delta?.added || [])) {
+        if (p && p.name && !removedSet.has(String(p.id)) && !existingIds.has(String(p.id))) {
+          merged.push(p);
+          existingIds.add(String(p.id));
+        }
+      }
+
+      currentRoster = merged;
+      localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(currentRoster));
+      populatePlayerDropdown(activePlayerId);
+
+      if (activeMode === 'personal') {
+        renderPersonalFixtures();
+      } else if (activeMode === 'matrix') {
+        renderSquadMatrix();
+      } else if (activeMode === 'roster') {
+        renderRosterList();
+      }
+    }
+
+    async function syncRosterFromCloud({ silent = true } = {}) {
+      if (!window.OWFC_AUTH || typeof OWFC_AUTH.getCentralRosterDelta !== 'function') {
+        return;
+      }
+      if (rosterSyncPromise) {
+        if (silent) return rosterSyncPromise;
+        try { await rosterSyncPromise; } catch (e) {}
+      }
+
+      rosterSyncPromise = (async () => {
+        try {
+          const delta = await OWFC_AUTH.getCentralRosterDelta();
+          applyRosterDelta(delta);
+          if (typeof renderEasyAvailabilityView === 'function' && easyViewActive) {
+            renderEasyAvailabilityView();
+          }
+        } catch (err) {
+          console.warn('Cloud roster sync warning:', err);
+          if (!silent) {
+            showToast('⚠️ Could not reach central roster — showing cached squad', '⚠️');
+          }
+        } finally {
+          rosterSyncPromise = null;
+        }
+      })();
+
+      return rosterSyncPromise;
+    }
+
+    let currentAvailabilitySeason = '2027';
+
+    function getActiveSeasonMatches() {
+      if (currentAvailabilitySeason === '2026') {
+        return window.OWFC_2026_MATCHES || [];
+      }
+      return window.OWFC_2027_MATCHES || window.OWFC_MATCHES || window.OWFC_2026_MATCHES || [];
+    }
+
+    function switchAvailabilitySeason(newSeason) {
+      currentAvailabilitySeason = newSeason;
+      const select = document.getElementById('availability-season-select');
+      if (select) select.value = newSeason;
+      renderPersonalFixtures();
+      renderSquadMatrix();
+      showToast(`Switched to Summer ${newSeason} Fixtures`);
+    }
+
+    // Until the saved answers arrive every match looks unanswered, so say why
+    function updateLoadingMessage(state) {
+      const box = document.getElementById('availability-loading');
+      if (!box) return;
+      const waiting = !isCloudSynced && (state === 'syncing' || state === 'offline');
+      box.classList.toggle('hidden', !waiting);
+      if (!waiting) return;
+      box.innerHTML = state === 'syncing'
+        ? 'Loading your saved answers…'
+        : 'Your saved answers could not be loaded, so this list may be out of date. <button type="button" onclick="syncAvailabilityFromCloud({ silent: false })" class="underline font-bold cursor-pointer">Try again</button>';
+    }
+
+    function updateAvailabilitySyncStatusBadge(state, customMsg = '') {
+      updateLoadingMessage(state);
+      const el = document.getElementById('availability-sync-status');
+      if (!el) return;
+      if (customMsg) {
+        el.textContent = customMsg;
+        return;
+      }
+      if (state === 'syncing') {
+        el.textContent = '⏳ Syncing live availability...';
+      } else if (state === 'synced') {
+        let timeStr = '';
+        try {
+          const dt = lastCloudSyncAt ? new Date(lastCloudSyncAt) : new Date();
+          timeStr = dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          timeStr = '';
+        }
+        el.textContent = timeStr
+          ? `☁️ Synced centrally • ${timeStr}`
+          : '☁️ Synced centrally with OWFC cloud';
+      } else {
+        el.textContent = '⚠️ Offline cache (click Refresh to retry)';
+      }
+    }
+
+    async function syncAvailabilityFromCloud({ silent = false } = {}) {
+      if (!window.OWFC_AUTH || typeof OWFC_AUTH.getCentralAvailability !== 'function') {
+        return;
+      }
+      if (cloudSyncPromise) {
+        if (silent) return cloudSyncPromise;
+        try { await cloudSyncPromise; } catch (e) {}
+      }
+
+      updateAvailabilitySyncStatusBadge('syncing');
+
+      cloudSyncPromise = (async () => {
+        try {
+          const res = await OWFC_AUTH.getCentralAvailability();
+          currentAvailability = (res && res.availability && typeof res.availability === 'object') ? res.availability : {};
+          if (res && res.signedUpCountsByTeam && typeof res.signedUpCountsByTeam === 'object') {
+            window.owccSignedUpCountsByTeam = res.signedUpCountsByTeam;
+          }
+          localStorage.setItem(STORAGE_KEY_AVAIL, JSON.stringify(currentAvailability));
+          isCloudSynced = true;
+          lastCloudSyncAt = (res && res.updatedAt) ? res.updatedAt : new Date().toISOString();
+
+          if (activeMode === 'personal') {
+            renderPersonalFixtures();
+          } else if (activeMode === 'matrix') {
+            renderSquadMatrix();
+          }
+          if (typeof renderEasyAvailabilityView === 'function' && easyViewActive) {
+            renderEasyAvailabilityView();
+          }
+          updateAvailabilitySyncStatusBadge('synced');
+
+          if (!silent) {
+            syncRosterFromCloud({ silent: true });
+            showToast('☁️ Synced latest club availability');
+          }
+        } catch (err) {
+          console.warn('Cloud availability sync warning:', err);
+          isCloudSynced = false;
+          cloudSyncFailed = true;
+          updateAvailabilitySyncStatusBadge('offline');
+          if (!silent) {
+            showToast('⚠️ Could not reach central server — showing cached availability', '⚠️');
+          }
+        } finally {
+          cloudSyncPromise = null;
+        }
+      })();
+
+      return cloudSyncPromise;
+    }
+
+    // ==========================================
+    // TEAM & VIEW SWITCHING
+    // ==========================================
+    function switchTeam(teamName, preferredPlayerId = null) {
+      activeTeam = teamName;
+      
+      // Update tab buttons
+      const tabMap = {
+        '4th XI': 'tab-4th',
+        '1st XI': 'tab-1st',
+        '2nd XI': 'tab-2nd',
+        '3rd XI': 'tab-3rd',
+        '5th XI & Friendly': 'tab-5th',
+        'All Teams': 'tab-all'
+      };
+
+      Object.entries(tabMap).forEach(([t, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        if (t === teamName) {
+          btn.className = 'min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold transition bg-owcc-navy text-white cursor-pointer';
+        } else {
+          btn.className = 'min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold transition bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer';
+        }
+      });
+
+
+      // Refresh whatever view is currently active
+      if (activeMode === 'personal') {
+        populatePlayerDropdown(preferredPlayerId);
+        renderPersonalFixtures();
+      } else if (activeMode === 'matrix') {
+        renderSquadMatrix();
+      } else if (activeMode === 'roster') {
+        renderRosterList();
+      }
+    }
+
+    // Links such as availability.html?tab=members open that view once, when we know who has signed in
+    let requestedViewOpened = false;
+    function openRequestedView(tab) {
+      if (requestedViewOpened || !tab) return;
+      if (tab === 'squad' && canExportAvailability()) {
+        requestedViewOpened = true;
+        setPortalMode('matrix');
+      } else if ((tab === 'members' || tab === 'squadlist') && OWFC_AUTH.isAdmin()) {
+        requestedViewOpened = true;
+        setPortalMode('roster');
+        switchAdminRosterSubTab(tab === 'members' ? 'members' : 'ecb');
+      } else {
+        return;
+      }
+      requestAnimationFrame(() => {
+        const view = document.getElementById(tab === 'squad' ? 'view-matrix-mode' : 'view-roster-mode');
+        if (view) window.scrollTo({ top: view.getBoundingClientRect().top + window.scrollY - 90 });
+      });
+    }
+
+    function setPortalMode(mode) {
+      setMatrixEditing(false);
+      const isAdmin = Boolean(
+        window.OWFC_AUTH &&
+        OWFC_AUTH.currentUser &&
+        typeof OWFC_AUTH.isAdmin === 'function' &&
+        OWFC_AUTH.isAdmin()
+      );
+      if (mode === 'roster' && !isAdmin) {
+        mode = 'personal';
+      }
+      activeMode = mode;
+      
+      const vPersonal = document.getElementById('view-personal-mode');
+      const vMatrix = document.getElementById('view-matrix-mode');
+      const vRoster = document.getElementById('view-roster-mode');
+
+      const bPersonal = document.getElementById('mode-btn-personal');
+      const bMatrix = document.getElementById('mode-btn-matrix');
+      const bRoster = document.getElementById('mode-btn-roster');
+
+      const activeCls = 'flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-[#111214] text-white border-2 border-[#F5C518] transition flex items-center justify-center gap-2 font-bold cursor-pointer';
+      const inactiveCls = 'flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-white text-[#3A3D44] border border-[#D6D6D0] hover:bg-[#FEF9C3] hover:text-[#111214] transition flex items-center justify-center gap-2 font-bold cursor-pointer';
+
+      [vPersonal, vMatrix, vRoster].forEach(el => el && el.classList.add('hidden'));
+      [bPersonal, bMatrix, bRoster].forEach(btn => {
+        if (!btn) return;
+        if (btn.id === 'mode-btn-roster' && !isAdmin) {
+          btn.className = 'hidden';
+        } else {
+          btn.className = inactiveCls;
+        }
+      });
+
+      if (mode === 'personal') {
+        if (vPersonal) vPersonal.classList.remove('hidden');
+        if (bPersonal) bPersonal.className = activeCls;
+        populatePlayerDropdown(activePlayerId);
+        renderPersonalFixtures();
+      } else if (mode === 'matrix') {
+        if (vMatrix) vMatrix.classList.remove('hidden');
+        if (bMatrix) bMatrix.className = activeCls;
+        renderSquadMatrix();
+        syncAvailabilityFromCloud({ silent: true });
+        syncRosterFromCloud({ silent: true });
+      } else if (mode === 'roster') {
+        if (vRoster) vRoster.classList.remove('hidden');
+        if (bRoster) bRoster.className = activeCls;
+        renderRegisteredMembersTable();
+        renderRosterList();
+        syncRosterFromCloud({ silent: true });
+      }
+      updateTeamAndPlayerPickers();
+    }
+
+    // ==========================================
+    // VIEW A: PERSONAL PLAYER AVAILABILITY LOGIC
+    // ==========================================
+    function getPlayersForActiveTeam() {
+      const roster = (currentRoster || []).filter(p => p && p.name && p.name.trim().toLowerCase() !== 'unsure');
+      if (activeTeam === 'All Teams') return roster;
+      if (activeTeam === '5th XI & Friendly') {
+        return roster.filter(p => p.primaryTeam === '5th XI' || (p.primaryTeam && p.primaryTeam.includes('Sunday')));
+      }
+      return roster.filter(p => p.primaryTeam === activeTeam);
+    }
+
+    function getMatchesForActiveTeam() {
+      const allMatches = getActiveSeasonMatches();
+      if (activeTeam === 'All Teams') return allMatches;
+      if (activeTeam === '5th XI & Friendly') {
+        return allMatches.filter(m => m.owTeam === '5th XI' || m.owTeam.includes('Sunday'));
+      }
+      return allMatches.filter(m => m.owTeam === activeTeam);
+    }
+
+    function populatePlayerDropdown(preferredPlayerId = null) {
+      const dropdown = document.getElementById('player-dropdown');
+      const isAdmin = Boolean(window.OWFC_AUTH && OWFC_AUTH.currentUser && typeof OWFC_AUTH.isAdmin === 'function' && OWFC_AUTH.isAdmin());
+      const isCaptain = Boolean(window.OWFC_AUTH && OWFC_AUTH.currentUser && typeof OWFC_AUTH.isCaptain === 'function' && OWFC_AUTH.isCaptain());
+
+      // Players (non-admin, non-captain) are locked to their own profile only
+      if (!isAdmin && !isCaptain && window.OWFC_AUTH && OWFC_AUTH.currentUser) {
+        const userName = OWFC_AUTH.getUserName().toLowerCase().trim();
+        const me = (currentRoster || []).find(p => p && p.name && p.name.toLowerCase().trim() === userName);
+        if (me) {
+          activePlayerId = me.id;
+          if (dropdown) {
+            dropdown.innerHTML = `<option value="${me.id}">${escapeHtml(me.name)} (${escapeHtml(me.primaryTeam)})</option>`;
+            dropdown.value = me.id;
+          }
+        } else {
+          activePlayerId = null;
+        }
+        return;
+      }
+
+      if (!dropdown) return;
+
+      const teamPlayers = getPlayersForActiveTeam();
+      teamPlayers.sort((a, b) => a.name.localeCompare(b.name));
+
+      dropdown.innerHTML = teamPlayers.map(p => {
+        const roles = [];
+        if (p.isCaptain) roles.push('Captain');
+        if (p.isWicketKeeper) roles.push('Wicket Keeper');
+        const roleStr = roles.length > 0 ? ` [${roles.join(', ')}]` : '';
+        return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.primaryTeam)}${escapeHtml(roleStr)})</option>`;
+      }).join('');
+
+      let selectedPlayer = null;
+      if (preferredPlayerId != null) {
+        selectedPlayer = teamPlayers.find(p => p.id == preferredPlayerId);
+      }
+      if (!selectedPlayer && activePlayerId != null) {
+        selectedPlayer = teamPlayers.find(p => p.id == activePlayerId);
+      }
+      if (!selectedPlayer && window.OWFC_AUTH && OWFC_AUTH.currentUser) {
+        const userName = OWFC_AUTH.getUserName().toLowerCase().trim();
+        selectedPlayer = teamPlayers.find(p => p.name.toLowerCase().trim() === userName);
+      }
+      if (!selectedPlayer && (activeTeam === '4th XI' || activeTeam === 'All Teams')) {
+        selectedPlayer = teamPlayers.find(p => p.name.includes('Nick Herbert'));
+      }
+      if (!selectedPlayer && teamPlayers.length > 0) {
+        selectedPlayer = teamPlayers[0];
+      }
+
+      if (selectedPlayer) {
+        dropdown.value = selectedPlayer.id;
+        activePlayerId = selectedPlayer.id;
+      } else {
+        activePlayerId = null;
+      }
+    }
+
+    function onPlayerSelected(id) {
+      activePlayerId = parseInt(id) || id;
+      const player = currentRoster.find(p => p.id == activePlayerId);
+      if (player) {
+        renderPersonalFixtures();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Number the league rounds of each team, and call friendlies friendlies
+    function getFixtureLabels(matches) {
+      const rounds = {};
+      return matches.map(m => {
+        if (/friendly/i.test(String(m.comp || m.league || ''))) return 'Friendly';
+        rounds[m.owTeam] = (rounds[m.owTeam] || 0) + 1;
+        return `Round ${rounds[m.owTeam]}`;
+      });
+    }
+
+    // The Teams page links here with ?date=, so a picked player lands on the match they can't play
+    let linkedMatchDate = new URLSearchParams(window.location.search).get('date') || '';
+
+    function showLinkedMatch(container) {
+      if (!linkedMatchDate) return;
+      const card = [...container.querySelectorAll('[data-match-date]')].find(el => el.dataset.matchDate === linkedMatchDate);
+      if (card) card.scrollIntoView({ block: 'center' });
+      // The list is drawn again once the saved answers arrive, so keep the place until then
+      if (isCloudSynced || cloudSyncFailed) linkedMatchDate = '';
+    }
+
+    function renderPersonalFixtures() {
+      const container = document.getElementById('personal-fixtures-container');
+      const heading = document.getElementById('fixture-list-heading');
+      const sub = document.getElementById('fixture-list-subheading');
+      if (!container) return;
+
+      const matches = getMatchesForActiveTeam();
+      const player = currentRoster.find(p => p.id == activePlayerId);
+      const canEdit = canEditActivePlayer();
+      const isAdmin = OWFC_AUTH.isAdmin();
+
+      const isMe = Boolean(player) && isCurrentUserRoster(player.id);
+      const { upcoming, past } = splitMatches(matches);
+      const answered = upcoming.filter(m => ['available', 'unavailable', 'maybe'].includes(currentAvailability[`${activePlayerId}_${m.id}`]?.status)).length;
+      if (heading) heading.textContent = isMe ? 'When can you play?' : (player ? player.name : 'Matches');
+      if (sub) sub.textContent = `${activeTeam} • ${isCloudSynced ? `${answered} of ${upcoming.length} answered` : `${upcoming.length} matches`}`;
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center bg-white rounded-2xl border border-dashed border-slate-300">
+            <span class="text-3xl">🏏</span>
+            <div class="font-bold text-slate-700 mt-2">No fixtures scheduled for this team</div>
+          </div>
+        `;
+        return;
+      }
+
+      let bannerHtml = '';
+      if (!canEdit && player) {
+        bannerHtml = `
+          <div class="p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-sm text-amber-950">
+            You can look, but only ${escapeHtml(player.name)} or a club admin can change these answers.
+          </div>
+        `;
+      } else if (isAdmin && player && !isCurrentUserRoster(player.id)) {
+        bannerHtml = `
+          <div class="p-3.5 bg-blue-50 border border-blue-300 rounded-xl text-sm text-blue-950">
+            You are an admin, so anything you tap changes <strong>${escapeHtml(player.name)}</strong>'s answers.
+          </div>
+        `;
+      }
+
+      const labels = new Map(getFixtureLabels(matches).map((label, idx) => [matches[idx].id, label]));
+      const nextId = upcoming[0].iso >= todayInLondon() ? upcoming[0].id : null;
+      const renderCard = m => {
+        const isNext = m.id === nextId;
+        const key = `${activePlayerId}_${m.id}`;
+        const record = currentAvailability[key] || { status: 'unset', note: '' };
+        const status = record.status;
+        const homeGround = (m.owTeam === '3rd XI' || m.owTeam === '4th XI' || /hawesdown/i.test(String(m.ground || ''))) ? 'Hawesdown' : 'Hayes Hill';
+
+        // Date formatting
+        const parts = m.iso.split('-');
+        const dateObj = new Date(parts[0], parseInt(parts[1]) - 1, parts[2]);
+        const dateNice = dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+
+        const btnAvailClick = canEdit ? `onclick="setPlayerMatchStatus(${m.id}, 'available')"` : `onclick="showToast('🔒 Locked: Only ${escapeHtml(player ? player.name : 'player')} or Nick Herbert can edit this.', '🔒')"`;
+        const btnUnavailClick = canEdit ? `onclick="setPlayerMatchStatus(${m.id}, 'unavailable')"` : `onclick="showToast('🔒 Locked: Only ${escapeHtml(player ? player.name : 'player')} or Nick Herbert can edit this.', '🔒')"`;
+        const btnMaybeClick = canEdit ? `onclick="setPlayerMatchStatus(${m.id}, 'maybe')"` : `onclick="showToast('🔒 Locked: Only ${escapeHtml(player ? player.name : 'player')} or Nick Herbert can edit this.', '🔒')"`;
+
+        const disabledBtnClass = !canEdit ? 'opacity-50 cursor-not-allowed' : '';
+
+        return `
+          <div data-match-date="${m.iso}" class="bg-white rounded-2xl p-4 ${isNext ? 'border-2' : 'border'} ${isNext && status === 'unset' ? 'border-[#F5C518]' : ''} ${status === 'available' ? 'border-emerald-300 bg-emerald-50/20' : (status === 'unavailable' ? 'border-rose-200 bg-rose-50/20' : (status === 'maybe' ? 'border-amber-300 bg-amber-50/20' : (isNext ? '' : 'border-slate-200')))} shadow-sm transition hover:shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              
+              <!-- Fixture Info -->
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  ${isNext ? '<span class="px-2 py-0.5 rounded-lg bg-[#F5C518] text-[#111214] text-xs font-black">Next match</span>' : ''}
+                  ${isNext ? '' : `<span class="text-xs font-black text-owcc-navy bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-200 whitespace-nowrap">${labels.get(m.id)}</span>`}
+                  <span class="text-xs font-bold text-slate-700 whitespace-nowrap">${dateNice}, ${m.time || '12:00'}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full font-bold ${m.isHome ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-slate-100 text-slate-700'}">
+                    ${m.isHome ? `HOME @ ${homeGround}` : 'AWAY'}
+                  </span>
+                </div>
+
+                <div class="font-heritage font-bold text-base sm:text-lg text-slate-900">
+                  ${m.isHome ? `Old Wilsonians FC ${m.owTeam} vs ${m.opp}` : `${m.opp} vs Old Wilsonians FC ${m.owTeam}`}
+                </div>
+
+                <div class="text-xs text-slate-500 flex items-center gap-3">
+                  <span>📍 ${m.ground}</span>
+                  <span>•</span>
+                  <span>🏆 ${m.league || m.comp || 'Kent Cricket League'}</span>
+                </div>
+              </div>
+
+              <!-- Interactive Availability Selector -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="avail-choices flex sm:inline-flex p-1 bg-slate-100 rounded-xl gap-1">
+                  
+                  <!-- Available Button -->
+                  <button 
+                    ${btnAvailClick}
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${status === 'available' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-slate-700 hover:text-emerald-700'} ${disabledBtnClass}"
+                  >
+                    <span>✅</span> <span>Available</span>
+                  </button>
+
+                  <!-- Unavailable Button -->
+                  <button 
+                    ${btnUnavailClick}
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${status === 'unavailable' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-slate-700 hover:text-rose-700'} ${disabledBtnClass}"
+                  >
+                    <span>❌</span> <span>Unavailable</span>
+                  </button>
+
+                  <!-- Maybe Button -->
+                  <button 
+                    ${btnMaybeClick}
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1 ${status === 'maybe' ? 'bg-amber-500 text-slate-950 shadow-sm' : 'bg-white text-slate-700 hover:text-amber-800'} ${disabledBtnClass}"
+                  >
+                    <span>❓</span> <span>Maybe</span>
+                  </button>
+                </div>
+
+                <!-- Notes Input -->
+                <input 
+                  type="text" 
+                  value="${escapeHtml(record.note || '')}" 
+                  ${canEdit ? `placeholder="Notes (e.g. Can drive, after 1pm)..." onchange="setPlayerMatchNote(${m.id}, this.value)" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-700 focus:ring-1 focus:ring-amber-500 outline-none w-full sm:w-48 bg-white"` : `disabled readonly placeholder="Notes locked (view only)" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-400 bg-slate-50 cursor-not-allowed outline-none w-full sm:w-48"`}
+                >
+              </div>
+
+            </div>
+          </div>
+        `;
+      };
+
+      container.innerHTML = bannerHtml
+        + upcoming.map(renderCard).join('')
+        + pastMatchesButton(past.length)
+        + (showPastMatches ? past.map(renderCard).join('') : '');
+      showLinkedMatch(container);
+    }
+
+    function applyCentralSyncResult(res) {
+      if (res && res.availability && typeof res.availability === 'object') {
+        currentAvailability = res.availability;
+      }
+      isCloudSynced = true;
+      lastCloudSyncAt = (res && res.updatedAt) ? res.updatedAt : new Date().toISOString();
+      saveAvailability();
+      updateAvailabilitySyncStatusBadge('synced');
+    }
+
+    // Answers show on screen before they reach the club. If one doesn't get there, put back what was
+    // there before, so that nobody thinks their captain can see an answer that was never saved.
+    function copyAnswers(keys) {
+      return keys.map(key => [key, currentAvailability[key] && { ...currentAvailability[key] }]);
+    }
+
+    function putBackAnswers(copies) {
+      copies.forEach(([key, answer]) => {
+        if (answer) currentAvailability[key] = answer;
+        else delete currentAvailability[key];
+      });
+      saveAvailability();
+      updateAvailabilitySyncStatusBadge('offline');
+      showToast('⚠️ Not saved, so your captain can\'t see it. Please try again.', '⚠️');
+    }
+
+    async function setPlayerMatchStatus(matchId, status) {
+      if (!activePlayerId) return;
+      if (!canEditActivePlayer()) {
+        const player = currentRoster.find(p => p.id == activePlayerId);
+        showToast(`🔒 Locked: Only ${player ? player.name : 'this player'} or Nick Herbert can edit this.`, '🔒');
+        return;
+      }
+
+      const key = `${activePlayerId}_${matchId}`;
+      const before = copyAnswers([key]);
+      if (!currentAvailability[key]) {
+        currentAvailability[key] = { status: status, note: '' };
+      } else {
+        currentAvailability[key].status = status;
+      }
+
+      const match = (getActiveSeasonMatches() || []).find(m => m.id == matchId);
+      const matchDate = match ? match.iso : '';
+
+      saveAvailability();
+      renderPersonalFixtures();
+
+      try {
+        const res = await OWFC_AUTH.setCentralAvailabilityEntry(
+          String(activePlayerId),
+          String(matchId),
+          matchDate,
+          status,
+          currentAvailability[key].note || ''
+        );
+        applyCentralSyncResult(res);
+        showToast(`Saved centrally: ${status.toUpperCase()}`);
+      } catch (err) {
+        console.warn('Sync error:', err);
+        putBackAnswers(before);
+        renderPersonalFixtures();
+      }
+    }
+
+    async function setPlayerMatchNote(matchId, noteText) {
+      if (!activePlayerId) return;
+      if (!canEditActivePlayer()) {
+        showToast('🔒 Access Restricted: You cannot update another player\'s notes.', '🔒');
+        return;
+      }
+      const key = `${activePlayerId}_${matchId}`;
+      const before = copyAnswers([key]);
+      if (!currentAvailability[key]) {
+        currentAvailability[key] = { status: 'unset', note: noteText };
+      } else {
+        currentAvailability[key].note = noteText;
+      }
+
+      const match = (getActiveSeasonMatches() || []).find(m => m.id == matchId);
+      const matchDate = match ? match.iso : '';
+
+      saveAvailability();
+
+      try {
+        const res = await OWFC_AUTH.setCentralAvailabilityEntry(
+          String(activePlayerId),
+          String(matchId),
+          matchDate,
+          currentAvailability[key].status || 'unset',
+          noteText
+        );
+        applyCentralSyncResult(res);
+        showToast('Note saved centrally');
+      } catch (err) {
+        console.warn('Sync error:', err);
+        putBackAnswers(before);
+        renderPersonalFixtures();
+      }
+    }
+
+    async function markAllMatchesForActivePlayer(status) {
+      if (!activePlayerId) return;
+      if (!canEditActivePlayer()) {
+        const player = currentRoster.find(p => p.id == activePlayerId);
+        showToast(`🔒 Locked: Only ${player ? player.name : 'this player'} or Nick Herbert can edit this.`, '🔒');
+        return;
+      }
+      const matches = getMatchesForActiveTeam();
+      if (!matches || matches.length === 0) return;
+
+      const before = copyAnswers(matches.map(m => `${activePlayerId}_${m.id}`));
+      const entries = matches.map(m => {
+        const key = `${activePlayerId}_${m.id}`;
+        if (!currentAvailability[key]) currentAvailability[key] = { status: status, note: '' };
+        else currentAvailability[key].status = status;
+        return {
+          playerId: String(activePlayerId),
+          matchId: String(m.id),
+          matchDate: m ? m.iso : '',
+          status,
+          note: currentAvailability[key].note || ''
+        };
+      });
+
+      saveAvailability();
+      renderPersonalFixtures();
+
+      try {
+        const res = await OWFC_AUTH.bulkSetCentralAvailability(entries);
+        applyCentralSyncResult(res);
+        showToast(`Saved all ${matches.length} fixtures centrally as ${status.toUpperCase()}`);
+      } catch (err) {
+        console.warn('Bulk sync error:', err);
+        putBackAnswers(before);
+        renderPersonalFixtures();
+      }
+    }
+
+    async function clearAllMatchesForActivePlayer() {
+      if (!activePlayerId) return;
+      if (!canEditActivePlayer()) {
+        const player = currentRoster.find(p => p.id == activePlayerId);
+        showToast(`🔒 Locked: Only ${player ? player.name : 'this player'} or Nick Herbert can edit this.`, '🔒');
+        return;
+      }
+      const matches = getMatchesForActiveTeam();
+      if (!matches || matches.length === 0) return;
+
+      const before = copyAnswers(matches.map(m => `${activePlayerId}_${m.id}`));
+      const matchIds = matches.map(m => String(m.id));
+      matches.forEach(m => {
+        const key = `${activePlayerId}_${m.id}`;
+        delete currentAvailability[key];
+      });
+      saveAvailability();
+      renderPersonalFixtures();
+
+      try {
+        const res = await OWFC_AUTH.clearCentralPlayerAvailability(String(activePlayerId), matchIds);
+        applyCentralSyncResult(res);
+        showToast('Cleared all responses centrally');
+      } catch (err) {
+        console.warn('Clear sync error:', err);
+        putBackAnswers(before);
+        renderPersonalFixtures();
+      }
+    }
+
+    function saveAvailability() {
+      localStorage.setItem(STORAGE_KEY_AVAIL, JSON.stringify(currentAvailability));
+    }
+
+    // ==========================================
+    // VIEW B: SQUAD MATRIX GRID LOGIC
+    // ==========================================
+    // Who can play in the next match, so that nobody has to read it out of the grid
+    function renderNextMatchAnswers(players, match) {
+      const box = document.getElementById('next-match-answers');
+      const show = Boolean(match) && activeTeam !== 'All Teams' && match.iso >= todayInLondon();
+      box.classList.toggle('hidden', !show);
+      if (!show) return;
+
+      const answerOf = p => currentAvailability[`${p.id}_${match.id}`]?.status || 'unset';
+      const group = (status, label, cls) => {
+        const names = players.filter(p => answerOf(p) === status).map(p => escapeHtml(p.name)).sort();
+        return `
+          <div class="flex items-start gap-3 py-2">
+            <span class="shrink-0 w-32 px-2.5 py-1 rounded-lg text-xs font-bold flex justify-between ${cls}"><span>${label}</span><span>${names.length}</span></span>
+            <span class="min-w-0 pt-0.5 text-sm text-slate-700">${names.join(', ') || '–'}</span>
+          </div>
+        `;
+      };
+      const answered = players.filter(p => answerOf(p) !== 'unset').length;
+      const percent = players.length ? Math.round((answered / players.length) * 100) : 0;
+      // Only captains and admins are sent the sign-up counts
+      const signedUp = window.owccSignedUpCountsByTeam;
+      const teamsShown = activeTeam === '5th XI & Friendly' ? /5th|sunday|friendly|midweek/i : null;
+      const signedUpCount = signedUp && Object.entries(signedUp)
+        .reduce((sum, [team, n]) => sum + ((teamsShown ? teamsShown.test(team) : team === activeTeam) ? Number(n) || 0 : 0), 0);
+      box.innerHTML = `
+        <h2 class="compact-title text-owcc-navy">Next match: ${escapeHtml(formatEasyMatchDateLabel(match.iso))}</h2>
+        <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(match.owTeam)} v ${escapeHtml(match.opp)} (${match.isHome ? 'home' : 'away'})</p>
+        ${isCloudSynced ? `
+          <p class="mt-1 text-sm font-bold text-owcc-navy">${answered} of ${players.length} answered (${percent}%)${signedUp ? ` • ${signedUpCount} signed up to the site` : ''}</p>
+          <div class="mt-2 grid lg:grid-cols-2 lg:gap-x-8 divide-y divide-slate-100 lg:divide-y-0">
+            ${group('available', 'Available', 'bg-emerald-100 text-emerald-900')}
+            ${group('maybe', 'Maybe', 'bg-amber-100 text-amber-900')}
+            ${group('unavailable', 'Unavailable', 'bg-rose-100 text-rose-900')}
+            ${group('unset', 'No answer', 'bg-slate-100 text-slate-700')}
+          </div>
+        ` : `<p class="mt-2 text-sm text-slate-600">${cloudSyncFailed ? 'The answers could not be loaded. Tap refresh at the top.' : 'Loading answers…'}</p>`}
+      `;
+    }
+
+    function renderSquadMatrix() {
+      const table = document.getElementById('squad-matrix-table');
+      const heading = document.getElementById('matrix-heading');
+      if (!table) return;
+
+      const players = getPlayersForActiveTeam();
+      const allMatches = getMatchesForActiveTeam();
+      const { upcoming, past } = splitMatches(allMatches);
+      const matches = showPastMatches ? [...past, ...upcoming] : upcoming;
+      document.getElementById('matrix-past-toggle').innerHTML = pastMatchesButton(past.length);
+      renderNextMatchAnswers(players, upcoming[0]);
+
+      if (heading) heading.textContent = activeTeam === 'All Teams' ? 'Everyone' : `${activeTeam} squad`;
+
+      // Build Header: Player Name + Date Columns
+      const labelById = new Map(getFixtureLabels(allMatches).map((label, idx) => [allMatches[idx].id, label]));
+      let theadHtml = `
+        <thead class="bg-slate-100 text-slate-700 font-bold sticky top-0 z-20 border-b border-slate-200">
+          <tr>
+            <th class="py-3 px-3 min-w-[132px] sm:min-w-[180px] bg-slate-100 sticky left-0 z-30 shadow-[1px_0_0_#cbd5e1]">
+              Player (${players.length})
+            </th>
+      `;
+
+      matches.forEach(m => {
+        const parts = m.iso.split('-');
+        const dObj = new Date(parts[0], parseInt(parts[1]) - 1, parts[2]);
+        const dayStr = dObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+        theadHtml += `
+          <th class="py-2 px-2 text-center min-w-[70px] border-l border-slate-200">
+            <div class="text-[10px] text-slate-500 uppercase tracking-wider">${labelById.get(m.id).replace('Round ', 'R')}</div>
+            <div class="text-xs font-bold text-owcc-navy whitespace-nowrap">${dayStr}</div>
+            <div class="text-[9px] font-semibold text-slate-400">${m.isHome ? 'H' : 'A'}</div>
+          </th>
+        `;
+      });
+
+      theadHtml += `</tr></thead>`;
+
+      const isMatrixAdmin = Boolean(
+        window.OWFC_AUTH &&
+        OWFC_AUTH.currentUser &&
+        typeof OWFC_AUTH.isAdmin === 'function' &&
+        OWFC_AUTH.isAdmin()
+      );
+      const matrixSub = document.getElementById('matrix-subheading');
+      if (matrixSub) {
+        matrixSub.textContent = isMatrixAdmin
+          ? `${players.length} players. Tap a square to change an answer.`
+          : `${players.length} players. Change your own answers in My availability.`;
+      }
+      let tbodyHtml = `<tbody class="divide-y divide-slate-100">`;
+
+      const canTapCells = isMatrixAdmin && matrixEditing;
+      setMatrixEditing(canTapCells);
+
+      players.forEach(p => {
+        tbodyHtml += `
+          <tr class="hover:bg-slate-50 group">
+            <td class="py-2.5 px-3 bg-white group-hover:bg-slate-50 font-semibold text-slate-800 sticky left-0 z-10 shadow-[1px_0_0_#e2e8f0] flex items-center justify-between">
+              <span class="truncate pr-1">${escapeHtml(p.name)}</span>
+              ${p.isWicketKeeper ? '<span class="text-[9px] px-1 rounded bg-amber-100 text-amber-900 font-bold">WK</span>' : ''}
+              ${p.isCaptain ? '<span class="text-[9px] px-1 rounded bg-blue-100 text-blue-900 font-bold">C</span>' : ''}
+            </td>
+        `;
+
+        matches.forEach(m => {
+          const key = `${p.id}_${m.id}`;
+          const rec = currentAvailability[key] || { status: 'unset', note: '' };
+          const status = rec.status;
+          const noteText = (rec.note || '').trim();
+
+          let badge = `<span class="inline-block w-3 h-3 rounded-full bg-slate-200"></span>`;
+          if (status === 'available') badge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">YES</span>`;
+          else if (status === 'unavailable') badge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">NO</span>`;
+          else if (status === 'maybe') badge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">?</span>`;
+
+          const noteIndicator = noteText
+            ? `<span class="ml-0.5 text-[9px]" title="${escapeHtml(noteText)}">💬</span>`
+            : '';
+          const cellTitle = escapeHtml(`${p.name} - ${m.date}: ${status.toUpperCase()}${noteText ? ` (${noteText})` : ''}${canTapCells ? ' - Tap to change' : ''}`);
+          const cellClick = canTapCells ? `onclick="cycleMatrixCellStatus('${p.id}', '${m.id}')"` : '';
+          const cellCls = canTapCells
+            ? 'py-2 px-1 text-center border-l border-slate-100 cursor-pointer hover:bg-amber-50/50 transition'
+            : 'py-2 px-1 text-center border-l border-slate-100 cursor-default';
+
+          tbodyHtml += `
+            <td 
+              ${cellClick}
+              class="${cellCls}" 
+              title="${cellTitle}"
+            >
+              <span class="inline-flex items-center justify-center">${badge}${noteIndicator}</span>
+            </td>
+          `;
+        });
+
+        tbodyHtml += `</tr>`;
+      });
+
+      // Bottom Row: Total Available Per Fixture
+      tbodyHtml += `
+        <tr class="bg-slate-100 font-bold border-t-2 border-slate-300 text-slate-800">
+          <td class="py-2.5 px-3 sticky left-0 z-10 bg-slate-100 shadow-[1px_0_0_#cbd5e1]">
+            Total Available
+          </td>
+      `;
+
+      matches.forEach(m => {
+        let count = 0;
+        players.forEach(p => {
+          const key = `${p.id}_${m.id}`;
+          if (currentAvailability[key] && currentAvailability[key].status === 'available') {
+            count++;
+          }
+        });
+
+        const isFull = count >= 11;
+        tbodyHtml += `
+          <td class="py-2 px-1 text-center border-l border-slate-200 font-black ${isFull ? 'text-emerald-700 bg-emerald-50' : (count >= 8 ? 'text-amber-700 bg-amber-50' : 'text-rose-700 bg-rose-50')}">
+            ${count}
+          </td>
+        `;
+      });
+
+      tbodyHtml += `</tr></tbody>`;
+      table.innerHTML = theadHtml + tbodyHtml;
+
+      const unlinkedBox = document.getElementById('matrix-unlinked-members');
+      if (unlinkedBox) {
+        const extraEntries = Object.entries(currentAvailability || {})
+          .filter(([k, v]) => k.startsWith('member_') && v && v.status && v.status !== 'unset')
+          .map(([, v]) => v)
+          .sort((a, b) => String(a.matchDate || '').localeCompare(String(b.matchDate || '')));
+
+        if (extraEntries.length > 0) {
+          unlinkedBox.className = 'mt-4 p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2 text-xs';
+          unlinkedBox.innerHTML = `
+            <div class="font-bold text-sky-950 flex items-center gap-1.5">
+              <span>🆕</span>
+              <span>Additional Registered Members (Not Yet Assigned to a Squad)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${extraEntries.map(entry => {
+                const badge = entry.status === 'available'
+                  ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">YES</span>'
+                  : (entry.status === 'unavailable'
+                    ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">NO</span>'
+                    : '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">MAYBE</span>');
+                return `
+                  <div class="p-2.5 rounded-xl bg-white border border-sky-200 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-bold text-slate-900 truncate">${escapeHtml(entry.updatedBy || 'Club Member')}</div>
+                      <div class="text-[11px] text-slate-500">${escapeHtml(entry.matchDate || entry.matchId)}${entry.note ? ` • “${escapeHtml(entry.note)}”` : ''}</div>
+                    </div>
+                    ${badge}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          unlinkedBox.innerHTML = '';
+          unlinkedBox.className = 'hidden mt-4';
+        }
+      }
+    }
+
+    // Admins must switch editing on before a tap in the grid changes someone's answer
+    let matrixEditing = false;
+    function setMatrixEditing(on) {
+      matrixEditing = Boolean(on);
+      const btn = document.getElementById('matrix-edit-toggle');
+      const isAdmin = Boolean(window.OWFC_AUTH && OWFC_AUTH.currentUser && OWFC_AUTH.isAdmin());
+      if (btn) {
+        btn.classList.toggle('hidden', !isAdmin);
+        btn.setAttribute('aria-pressed', matrixEditing ? 'true' : 'false');
+        btn.textContent = matrixEditing ? '✓ Finish changing' : '✏️ Change answers';
+        btn.className = `${isAdmin ? '' : 'hidden '}px-3.5 py-2 min-h-[40px] rounded-xl font-bold text-xs shadow-sm transition border cursor-pointer ${matrixEditing ? 'bg-[#111214] text-white border-[#F5C518]' : 'bg-white hover:bg-slate-50 text-owcc-navy border-slate-300'}`;
+      }
+      const note = document.getElementById('matrix-edit-note');
+      if (note) note.classList.toggle('hidden', !matrixEditing);
+      const sub = document.getElementById('matrix-subheading');
+      if (sub && isAdmin) sub.textContent = 'Everyone\'s answers. Nothing changes unless you choose "Change answers" first.';
+    }
+
+    function toggleMatrixEditing() {
+      setMatrixEditing(!matrixEditing);
+      renderSquadMatrix();
+    }
+
+    async function cycleMatrixCellStatus(playerId, matchId) {
+      if (!matrixEditing) return;
+      const isAdmin = Boolean(
+        window.OWFC_AUTH &&
+        OWFC_AUTH.currentUser &&
+        typeof OWFC_AUTH.isAdmin === 'function' &&
+        OWFC_AUTH.isAdmin()
+      );
+      if (!isAdmin) {
+        showToast('🔒 Read-only matrix: Only Club Admins can edit availability in the matrix.', '🔒');
+        return;
+      }
+
+      const key = `${playerId}_${matchId}`;
+      const before = copyAnswers([key]);
+      const rec = currentAvailability[key] || { status: 'unset', note: '' };
+      
+      const order = ['unset', 'available', 'unavailable', 'maybe'];
+      const nextIdx = (order.indexOf(rec.status) + 1) % order.length;
+      const nextStatus = order[nextIdx];
+
+      if (nextStatus === 'unset' && !(rec.note || '').trim()) {
+        delete currentAvailability[key];
+      } else {
+        currentAvailability[key] = { status: nextStatus, note: rec.note || '' };
+      }
+
+      const match = (getActiveSeasonMatches() || []).find(m => m.id == matchId);
+      const matchDate = match ? match.iso : '';
+
+      saveAvailability();
+      renderSquadMatrix();
+
+      try {
+        const res = await OWFC_AUTH.setCentralAvailabilityEntry(
+          String(playerId),
+          String(matchId),
+          matchDate,
+          nextStatus,
+          nextStatus === 'unset' ? '' : (rec.note || '')
+        );
+        applyCentralSyncResult(res);
+        renderSquadMatrix();
+      } catch (err) {
+        console.warn('Sync error:', err);
+        putBackAnswers(before);
+        renderSquadMatrix();
+      }
+    }
+
+    function filterMatrixTable(query) {
+      const q = query.toLowerCase();
+      const rows = document.querySelectorAll('#squad-matrix-table tbody tr');
+      rows.forEach((row, idx) => {
+        // Skip last totals row
+        if (idx === rows.length - 1) return;
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    // ==========================================
+    // VIEW C: ADMIN SQUAD & REGISTERED MEMBER MANAGEMENT
+    // ==========================================
+    function switchAdminRosterSubTab(tab) {
+      const mSub = document.getElementById('subview-registered-members');
+      const eSub = document.getElementById('subview-ecb-roster');
+      const mBtn = document.getElementById('admin-subtab-members');
+      const eBtn = document.getElementById('admin-subtab-ecb');
+
+      if (tab === 'members') {
+        if (mSub) mSub.classList.remove('hidden');
+        if (eSub) eSub.classList.add('hidden');
+        if (mBtn) mBtn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-white text-owcc-navy font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5';
+        if (eBtn) eBtn.className = 'flex-1 py-2.5 px-3 rounded-xl text-slate-600 hover:text-slate-900 font-semibold text-xs transition flex items-center justify-center gap-1.5';
+        renderRegisteredMembersTable();
+      } else {
+        if (mSub) mSub.classList.add('hidden');
+        if (eSub) eSub.classList.remove('hidden');
+        if (eBtn) eBtn.className = 'flex-1 py-2.5 px-3 rounded-xl bg-white text-owcc-navy font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5';
+        if (mBtn) mBtn.className = 'flex-1 py-2.5 px-3 rounded-xl text-slate-600 hover:text-slate-900 font-semibold text-xs transition flex items-center justify-center gap-1.5';
+        renderRosterList();
+      }
+    }
+
+    async function renderRegisteredMembersTable() {
+      const tbody = document.getElementById('registered-members-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" class="py-8 text-center text-slate-400">
+            <div class="flex items-center justify-center gap-2">
+              <svg class="animate-spin h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              <span class="text-xs font-semibold">Loading registered member accounts...</span>
+            </div>
+          </td>
+        </tr>
+      `;
+
+      try {
+        const [profiles, offersData] = await Promise.all([
+          window.OWFC_AUTH.getAllProfiles(),
+          typeof window.OWFC_AUTH.getAllMemberOffers === 'function'
+            ? window.OWFC_AUTH.getAllMemberOffers()
+            : Promise.resolve({ byUserId: {}, byEmail: {} })
+        ]);
+
+        if (!profiles || profiles.length === 0) {
+          window.cachedAdminMemberRows = [];
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="py-6 text-center text-slate-400">
+                No registered member accounts found in database.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        const byUserId = offersData?.byUserId || {};
+        const byEmail = offersData?.byEmail || {};
+        window.cachedAdminMemberRows = profiles.map(p => {
+          const emailKey = String(p.email || '').trim().toLowerCase();
+          const offerRec = byUserId[p.id] || (emailKey ? byEmail[emailKey] : null) || null;
+          const offers = Array.isArray(offerRec?.offers)
+            ? offerRec.offers
+            : (Array.isArray(p.club_offers) ? p.club_offers : []);
+          const otherOffer = offerRec?.otherOffer || p.club_offers_other || '';
+          return {
+            ...p,
+            offers,
+            otherOffer
+          };
+        });
+
+        filterRegisteredMembersTable();
+      } catch (err) {
+        console.error('Failed to load registered profiles:', err);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-6 text-center text-rose-500">
+              Error loading registered member profiles: ${escapeHtml(err.message || err)}
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function filterRegisteredMembersTable() {
+      const tbody = document.getElementById('registered-members-table-body');
+      const cardsEl = document.getElementById('registered-members-cards');
+      if (!tbody && !cardsEl) return;
+
+      const filterVal = document.getElementById('admin-offers-filter')?.value || 'all';
+      const searchQ = (document.getElementById('admin-members-search')?.value || '').trim().toLowerCase();
+      const allRows = Array.isArray(window.cachedAdminMemberRows) ? window.cachedAdminMemberRows : [];
+      const waiting = allRows.filter(r => r.approved === false).length;
+      const waitingLabel = document.getElementById('members-waiting-label');
+      if (waitingLabel) {
+        waitingLabel.textContent = waiting === 0
+          ? 'No new members waiting.'
+          : `${waiting} new member${waiting === 1 ? '' : 's'} waiting, listed first.`;
+      }
+
+      const filtered = allRows.filter(row => {
+        if (searchQ) {
+          const hay = `${row.full_name || ''} ${row.email || ''}`.toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        const rowOffers = Array.isArray(row.offers) ? row.offers : [];
+        if (filterVal === 'all') return true;
+        if (filterVal === 'any_offer') return rowOffers.length > 0 || Boolean(row.otherOffer);
+        return rowOffers.includes(filterVal);
+      });
+
+      // Pending members first
+      filtered.sort((a, b) => {
+        const aPend = a.approved === false ? 0 : 1;
+        const bPend = b.approved === false ? 0 : 1;
+        if (aPend !== bPend) return aPend - bPend;
+        return String(a.full_name || a.email || '').localeCompare(String(b.full_name || b.email || ''));
+      });
+
+      if (filtered.length === 0) {
+        if (tbody) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8" class="py-6 text-center text-slate-400">
+                No member accounts match the selected filter.
+              </td>
+            </tr>
+          `;
+        }
+        if (cardsEl) {
+          cardsEl.innerHTML = '<div class="py-6 text-center text-xs text-slate-400 border border-slate-200 rounded-2xl">No member accounts match the selected filter.</div>';
+        }
+        return;
+      }
+
+      const currentUser = window.OWFC_AUTH.currentUser;
+      const baseTeams = ['1st XI', '2nd XI', '3rd XI', '4th XI', '5th XI', 'Sunday Friendly XI', 'Sunday League XI', 'Women & Girls XI', 'Junior / Colts Parent', 'Social Member'];
+      const ecbSquadByName = new Map();
+      (Array.isArray(currentRoster) ? currentRoster : []).forEach(r => {
+        const key = String(r?.name || '').trim().toLowerCase();
+        if (key && r?.primaryTeam) ecbSquadByName.set(key, r.primaryTeam);
+      });
+
+      tbody.innerHTML = filtered.map(p => {
+        const isCurrent = currentUser && (currentUser.id === p.id || currentUser.email === p.email);
+        const role = p.role || 'player';
+        const team = p.primary_team || '1st XI';
+        const ecbSquad = ecbSquadByName.get(String(p.full_name || '').trim().toLowerCase()) || '';
+        const teams = team === 'Non-Playing / Social Member'
+          ? [...baseTeams, 'Non-Playing / Social Member']
+          : baseTeams;
+        const shortId = p.id ? String(p.id).slice(0, 8) : 'usr';
+        const offersList = Array.isArray(p.offers) ? p.offers : [];
+        const offersHtml = offersList.length > 0
+          ? `<div class="flex flex-wrap gap-1">${offersList.map(o => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-owcc-navy border border-slate-200 text-[10px] font-bold">${escapeHtml(o)}</span>`).join('')}</div>${p.otherOffer ? `<div class="text-[10px] text-amber-900 font-semibold mt-1">Other: ${escapeHtml(p.otherOffer)}</div>` : ''}`
+          : '<span class="text-slate-400">—</span>';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-900 flex items-center gap-2">
+                <span>${escapeHtml(p.full_name || 'Member')}</span>
+                ${isCurrent ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">You</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-400 font-mono">ID: ${escapeHtml(shortId)}...</div>
+            </td>
+            <td class="py-3 px-4 font-mono text-[11px] text-slate-600">
+              ${escapeHtml(p.email || '—')}
+            </td>
+            <td class="py-3 px-4">
+              <select id="member-role-${p.id}" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                <option value="player" ${role === 'player' ? 'selected' : ''}>🏏 Player</option>
+                <option value="social" ${role === 'social' ? 'selected' : ''}>🥂 Social</option>
+                <option value="captain" ${role === 'captain' ? 'selected' : ''}>🧢 Captain</option>
+                <option value="admin" ${role === 'admin' ? 'selected' : ''}>👑 Admin (Overall)</option>
+              </select>
+            </td>
+            <td class="py-3 px-4">
+              <select id="member-team-${p.id}" class="px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                ${teams.map(t => `<option value="${t}" ${team === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              ${ecbSquad
+                ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-owcc-navy border border-slate-200 text-[11px] font-bold">${escapeHtml(ecbSquad)}</span>`
+                : '<span class="italic text-slate-400 text-[11px]">Not registered</span>'}
+            </td>
+            <td class="py-3 px-4 max-w-[240px]">
+              ${offersHtml}
+            </td>
+            <td class="py-3 px-4 text-center">
+              ${p.approved !== false ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Approved
+                </span>
+              ` : `
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-300">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  Pending
+                </span>
+              `}
+            </td>
+            <td class="py-3 px-4 text-right">
+              <div class="flex items-center justify-end gap-1.5">
+                ${!isCurrent ? `
+                  <button
+                    type="button"
+                    data-member-id="${escapeHtml(p.id)}"
+                    data-next-approved="${p.approved === false ? 'true' : 'false'}"
+                    onclick="toggleMemberApproval(this.dataset.memberId, this.dataset.nextApproved === 'true')"
+                    class="px-2.5 py-1.5 rounded-xl ${p.approved === false ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200'} text-xs font-bold transition"
+                  >
+                    ${p.approved === false ? 'Approve' : 'Revoke'}
+                  </button>
+                ` : ''}
+                <button 
+                  id="member-save-btn-${p.id}"
+                  onclick="saveMemberProfileUpdates('${p.id}')" 
+                  class="px-3 py-1.5 rounded-xl bg-owcc-navy hover:bg-slate-800 text-white text-xs font-bold transition shadow-sm"
+                >
+                  Save
+                </button>
+                ${!isCurrent ? `
+                  <button 
+                    data-member-id="${escapeHtml(p.id)}"
+                    data-member-name="${escapeHtml(p.full_name || p.email || 'Member')}"
+                    onclick="confirmDeleteMemberAccount(this.dataset.memberId, this.dataset.memberName)" 
+                    class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition border border-rose-200"
+                    title="Remove member account"
+                  >
+                    Delete
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      if (cardsEl) {
+        cardsEl.innerHTML = filtered.map(p => {
+          const isCurrent = currentUser && (currentUser.id === p.id || currentUser.email === p.email);
+          const isPending = p.approved === false;
+          const ecbSquad = ecbSquadByName.get(String(p.full_name || '').trim().toLowerCase()) || '';
+          return `
+            <div class="p-4 rounded-2xl border ${isPending ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-white'} space-y-2.5 text-xs">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-900 truncate">${escapeHtml(p.full_name || 'Member')} ${isCurrent ? '<span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-amber-100 text-amber-900">You</span>' : ''}</div>
+                  <div class="font-mono text-[11px] text-slate-500 truncate">${escapeHtml(p.email || '—')}</div>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${isPending ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+                  ${isPending ? 'Pending' : 'Approved'}
+                </span>
+              </div>
+              <div class="text-[11px] text-slate-600">Role: <strong>${escapeHtml(p.role || 'player')}</strong> • Squad: <strong>${escapeHtml(p.primary_team || '1st XI')}</strong> • ECB: <strong>${ecbSquad ? escapeHtml(ecbSquad) : 'Not registered'}</strong></div>
+              <details class="rounded-xl border border-slate-200 bg-white">
+                <summary class="px-3 py-2.5 font-bold text-owcc-navy cursor-pointer">Change role or squad</summary>
+                <div class="p-3 pt-1 space-y-2">
+                  <label class="block font-semibold text-slate-600">Role
+                    <select id="card-member-role-${p.id}" class="mt-1 w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-800">
+                      ${[['player', 'Player'], ['social', 'Social'], ['captain', 'Captain'], ['admin', 'Admin']].map(([v, l]) => `<option value="${v}" ${(p.role || 'player') === v ? 'selected' : ''}>${l}</option>`).join('')}
+                    </select>
+                  </label>
+                  <label class="block font-semibold text-slate-600">Squad
+                    <select id="card-member-team-${p.id}" class="mt-1 w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-800">
+                      ${[...new Set([...baseTeams, p.primary_team || '1st XI'])].map(t => `<option value="${escapeHtml(t)}" ${(p.primary_team || '1st XI') === t ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}
+                    </select>
+                  </label>
+                  <button type="button" id="card-member-save-btn-${p.id}" onclick="saveMemberProfileUpdates('${p.id}', 'card-')" class="w-full min-h-[44px] rounded-xl bg-owcc-navy text-white font-bold cursor-pointer">Save</button>
+                </div>
+              </details>
+              ${!isCurrent ? `
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" data-member-id="${escapeHtml(p.id)}" data-next-approved="${isPending ? 'true' : 'false'}" onclick="toggleMemberApproval(this.dataset.memberId, this.dataset.nextApproved === 'true')" class="px-3 py-1.5 rounded-xl ${isPending ? 'bg-emerald-600 text-white' : 'bg-amber-50 text-amber-800 border border-amber-200'} font-bold cursor-pointer">
+                    ${isPending ? 'Approve' : 'Revoke'}
+                  </button>
+                  <button type="button" data-member-id="${escapeHtml(p.id)}" data-member-name="${escapeHtml(p.full_name || p.email || 'Member')}" onclick="confirmDeleteMemberAccount(this.dataset.memberId, this.dataset.memberName)" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold cursor-pointer">
+                    Delete
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    async function exportRegisteredMemberOffersCsv() {
+      try {
+        await window.OWFC_AUTH.exportMemberOffersCsv();
+        showToast('Exported member skills & offers CSV');
+      } catch (err) {
+        console.error('Export member offers CSV error:', err);
+        showToast('Failed to export member skills CSV: ' + (err.message || err), '⚠️');
+      }
+    }
+
+    async function toggleMemberApproval(userId, nextApproved) {
+      if (!nextApproved && !confirm('Revoke approval for this member? They will lose member access until approved again.')) {
+        return;
+      }
+      try {
+        await window.OWFC_AUTH.adminSetMemberApproved(userId, nextApproved);
+        if (Array.isArray(window.cachedAdminMemberRows)) {
+          const target = window.cachedAdminMemberRows.find(r => String(r.id) === String(userId));
+          if (target) target.approved = nextApproved;
+          filterRegisteredMembersTable();
+        }
+        showToast(nextApproved ? 'Member approved!' : 'Member approval revoked.', '✅');
+        if (typeof loadAdminMembersList === 'function') loadAdminMembersList();
+      } catch (err) {
+        alert(err.message || 'Could not update member approval.');
+      }
+    }
+
+    async function confirmRoleChange(row, role) {
+      const from = row?.role || 'player';
+      if (!row || from === role) return true;
+      const name = row.full_name || row.email || 'this member';
+      const effect = {
+        admin: 'Admins can approve and delete members, change anyone\'s answers and edit everything on the site.',
+        captain: 'Captains can pick and publish teams, and approve match reports and news.',
+        player: 'They will lose the extra controls they have now.'
+      }[role];
+      const message = `Change ${name} from ${from} to ${role}?\n\n${effect}`;
+      if (typeof window.showArchitectConfirm !== 'function') return confirm(message);
+      return window.showArchitectConfirm(message, {
+        title: 'Change role',
+        subtitle: 'Members',
+        okText: 'Yes, change role',
+        cancelText: 'Cancel'
+      });
+    }
+
+    // idPrefix is 'card-' for the phone cards and empty for the laptop table
+    async function saveMemberProfileUpdates(userId, idPrefix = '') {
+      const roleSelect = document.getElementById(`${idPrefix}member-role-${userId}`);
+      const teamSelect = document.getElementById(`${idPrefix}member-team-${userId}`);
+      const saveBtn = document.getElementById(`${idPrefix}member-save-btn-${userId}`);
+
+      if (!roleSelect || !teamSelect) return;
+
+      const role = roleSelect.value;
+      const primary_team = teamSelect.value;
+      const row = (window.cachedAdminMemberRows || []).find(r => String(r.id) === String(userId));
+      if (!(await confirmRoleChange(row, role))) {
+        roleSelect.value = row.role || 'player';
+        return;
+      }
+
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<span>⏳ Saving...</span>';
+      }
+
+      try {
+        await window.OWFC_AUTH.adminUpdateProfile(userId, { role, primary_team });
+        showToast('Member profile updated successfully!');
+        if (row) Object.assign(row, { role, primary_team });
+        if (idPrefix) {
+          filterRegisteredMembersTable();
+          return;
+        }
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = '<span>✅ Saved</span>';
+          setTimeout(() => {
+            if (saveBtn) saveBtn.innerHTML = '<span>Save</span>';
+          }, 2000);
+        }
+      } catch (err) {
+        console.error('Failed to update member profile:', err);
+        alert('Failed to update member profile: ' + (err.message || err));
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = '<span>Save</span>';
+        }
+      }
+    }
+
+    async function confirmDeleteMemberAccount(userId, memberName) {
+      let confirmed = false;
+      if (typeof window.showArchitectConfirm === 'function') {
+        confirmed = await window.showArchitectConfirm(
+          `Are you sure you want to delete the registered account for "${memberName}"? This will remove their member profile and their availability entries.`,
+          {
+            title: 'Delete Member Account',
+            subtitle: 'Membership Administration',
+            okText: 'Yes, Delete Account',
+            cancelText: 'Cancel',
+            danger: true
+          }
+        );
+      } else {
+        confirmed = confirm(`Are you sure you want to delete the registered account for "${memberName}"? This will remove their member profile and their availability entries.`);
+      }
+      if (!confirmed) return;
+
+      try {
+        await window.OWFC_AUTH.adminDeleteProfile(userId);
+        showToast(`🗑️ Deleted member account: ${memberName}`);
+        await renderRegisteredMembersTable();
+      } catch (err) {
+        console.error('Failed to delete member account:', err);
+        alert('Could not delete member account: ' + (err.message || err));
+      }
+    }
+
+    // ==========================================
+    // VIEW C: ADMIN SQUAD ROSTER MANAGEMENT
+    // ==========================================
+    function renderRosterList() {
+      const tbody = document.getElementById('roster-table-body');
+      const searchInput = document.getElementById('roster-search-input');
+      const filterTeam = document.getElementById('roster-filter-team');
+      if (!tbody) return;
+
+      const q = searchInput ? searchInput.value.toLowerCase() : '';
+      const selectedTeam = filterTeam ? filterTeam.value : 'all';
+
+      const filtered = currentRoster.filter(p => {
+        if (!p || !p.name || p.name.trim().toLowerCase() === 'unsure') return false;
+        if (selectedTeam !== 'all' && p.primaryTeam !== selectedTeam) return false;
+        if (q && !p.name.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-6 text-center text-slate-400">
+              No players found matching your criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(p.name)}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+              ${escapeHtml(p.primaryTeam)}
+            </span>
+          </td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-1.5">
+              ${p.isWicketKeeper ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">🧤 Keeper</span>' : ''}
+              ${p.isCaptain ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 text-[10px] font-bold">©️ Captain</span>' : ''}
+              ${(!p.isWicketKeeper && !p.isCaptain) ? '<span class="text-slate-400 text-xs">Player</span>' : ''}
+            </div>
+          </td>
+          <td class="py-3 px-4 text-slate-600 font-medium">${p.teamMatches || p.totalGames || 0} games (2026)</td>
+          <td class="py-3 px-4 text-right">
+            <button 
+              type="button"
+              data-player-id="${escapeHtml(p.id)}"
+              onclick="deletePlayerFromRoster(this.dataset.playerId)" 
+              class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition border border-rose-200"
+              title="Remove player"
+            >
+              Remove
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function requireRosterAdminAccess() {
+      const allowed = Boolean(
+        window.OWFC_AUTH &&
+        OWFC_AUTH.currentUser &&
+        typeof OWFC_AUTH.isAdmin === 'function' &&
+        OWFC_AUTH.isAdmin()
+      );
+      if (!allowed) {
+        showToast('🔒 Admin access required to modify the club squad roster.', '🔒');
+        return false;
+      }
+      return true;
+    }
+
+    function openAddPlayerModal() {
+      if (!requireRosterAdminAccess()) return;
+      const modal = document.getElementById('add-player-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAddPlayerModal() {
+      const modal = document.getElementById('add-player-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function handleSaveNewPlayer(e) {
+      e.preventDefault();
+      if (!requireRosterAdminAccess()) return;
+
+      const nameInput = document.getElementById('new-player-name');
+      const teamInput = document.getElementById('new-player-team');
+      const wkInput = document.getElementById('role-wk');
+      const capInput = document.getElementById('role-captain');
+
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const newId = Date.now();
+      const newPlayer = {
+        id: newId,
+        name: name,
+        primaryTeam: teamInput.value,
+        teams: { [teamInput.value]: 1 },
+        totalGames: 1,
+        teamMatches: 1,
+        isCaptain: capInput.checked,
+        isWicketKeeper: wkInput.checked
+      };
+
+      currentRoster.push(newPlayer);
+      localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(currentRoster));
+
+      closeAddPlayerModal();
+
+      // Reset form
+      nameInput.value = '';
+      wkInput.checked = false;
+      capInput.checked = false;
+
+      renderRosterList();
+      populatePlayerDropdown(activePlayerId);
+
+      try {
+        const delta = await OWFC_AUTH.addCentralRosterPlayer(newPlayer);
+        applyRosterDelta(delta);
+        showToast(`Added ${name} to ${newPlayer.primaryTeam} (synced centrally)`);
+      } catch (err) {
+        console.warn('Roster add sync error:', err);
+        showToast('⚠️ Added locally only — cloud sync failed', '⚠️');
+      }
+    }
+
+    async function deletePlayerFromRoster(playerId) {
+      if (!requireRosterAdminAccess()) return;
+
+      const player = currentRoster.find(p => p.id == playerId);
+      if (!player) return;
+
+      if (confirm(`Remove ${player.name} from club roster?`)) {
+        currentRoster = currentRoster.filter(p => p.id != playerId);
+        localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(currentRoster));
+
+        // Clean up their availability locally & centrally
+        Object.keys(currentAvailability).forEach(k => {
+          if (k.startsWith(`${playerId}_`)) delete currentAvailability[k];
+        });
+        saveAvailability();
+        if (window.OWFC_AUTH && typeof OWFC_AUTH.clearCentralPlayerAvailability === 'function') {
+          OWFC_AUTH.clearCentralPlayerAvailability(String(playerId), null).catch(() => {});
+        }
+
+        renderRosterList();
+        populatePlayerDropdown(activePlayerId);
+
+        try {
+          const delta = await OWFC_AUTH.removeCentralRosterPlayer(String(playerId));
+          applyRosterDelta(delta);
+          showToast(`Removed ${player.name} (synced centrally)`);
+        } catch (err) {
+          console.warn('Roster remove sync error:', err);
+          showToast('⚠️ Removed locally only — cloud sync failed', '⚠️');
+        }
+      }
+    }
+
+    async function confirmResetRoster() {
+      if (!requireRosterAdminAccess()) return;
+
+      if (confirm('Reset squad roster back to the official 90 Play-Cricket extracted players? Custom added names will be cleared.')) {
+        currentRoster = (window.OWFC_DEFAULT_PLAYERS || []).filter(p => p && p.name && p.name.trim().toLowerCase() !== 'unsure');
+        localStorage.setItem(STORAGE_KEY_ROSTER, JSON.stringify(currentRoster));
+        renderRosterList();
+        populatePlayerDropdown(activePlayerId);
+
+        try {
+          const delta = await OWFC_AUTH.resetCentralRoster();
+          applyRosterDelta(delta);
+          showToast('Roster restored centrally to ECB Play-Cricket defaults');
+        } catch (err) {
+          console.warn('Roster reset sync error:', err);
+          showToast('⚠️ Reset locally only — cloud sync failed', '⚠️');
+        }
+      }
+    }
+
+    // ==========================================
+    // EXPORT FUNCTIONS (CSV / SPREADSHEET)
+    // ==========================================
+    function exportAvailabilityCSV() {
+      if (!canExportAvailability()) {
+        showToast('🔒 Access Restricted: Only Club Admins and Captains can export team availability.', '🔒');
+        return;
+      }
+      const players = getPlayersForActiveTeam();
+      const matches = getMatchesForActiveTeam();
+
+      const escapeCsvCell = (val) => {
+        let str = String(val || '');
+        if (/^[=+\-@\t\r]/.test(str.trimStart())) {
+          str = `'${str}`;
+        }
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+      let csv = 'Player,Team,Roles,' + matches.map(m => escapeCsvCell(`${m.date} (${m.opp})`)).join(',') + '\n';
+
+      players.forEach(p => {
+        const roles = [];
+        if (p.isCaptain) roles.push('Captain');
+        if (p.isWicketKeeper) roles.push('Wicket Keeper');
+        const roleStr = roles.join('/');
+
+        const row = [escapeCsvCell(p.name), escapeCsvCell(p.primaryTeam), escapeCsvCell(roleStr)];
+        matches.forEach(m => {
+          const key = `${p.id}_${m.id}`;
+          const rec = currentAvailability[key] || { status: 'unset', note: '' };
+          let cell = rec.status.toUpperCase();
+          if (rec.note) cell += ` - ${rec.note}`;
+          row.push(escapeCsvCell(cell));
+        });
+        csv += row.join(',') + '\n';
+      });
+
+      downloadFile(csv, `OWFC_${activeTeam.replace(/\s+/g, '_')}_Availability_${currentAvailabilitySeason}.csv`, 'text/csv');
+      showToast('Downloaded Availability CSV');
+    }
+
+    function exportMatrixCSV() {
+      exportAvailabilityCSV();
+    }
+
+    function downloadFile(content, fileName, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ==========================================
+    // TOAST UTILITY
+    // ==========================================
+    function showToast(text, icon = '✅') {
+      const toast = document.getElementById('toast-notification');
+      const tText = document.getElementById('toast-text');
+      const tIcon = document.getElementById('toast-icon');
+      if (!toast) return;
+
+      tText.textContent = text;
+      tIcon.textContent = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // ==========================================
+    // SIMPLE VIEW (60+ / BEGINNER MOBILE MODE)
+    // ==========================================
+    const EASY_QUICK_NOTES = [
+      'Need a lift',
+      'Can give a lift',
+      'Late arrival',
+      'Away on holiday'
+    ];
+    const EASY_VIEW_PREF_KEY = 'owcc_avail_view_pref';
+
+    let easyViewActive = false;
+    let easyShowAllDates = false;
+    let easyOpenNoteKeys = new Set();
+    let easySocialPlayOptIn = false;
+
+    function isStandalonePwa() {
+      try {
+        return Boolean(
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          (window.navigator && window.navigator.standalone === true)
+        );
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isSocialOrNonPlayingUser() {
+      const role = String(OWFC_AUTH?.currentProfile?.role || '').toLowerCase();
+      if (role === 'social') return true;
+      const pt = String(OWFC_AUTH?.currentProfile?.primary_team || '').toLowerCase();
+      return pt.includes('social') || pt.includes('non-playing') || pt.includes('parent');
+    }
+
+    function findLoggedInRosterPlayer() {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.currentUser || !Array.isArray(currentRoster)) return null;
+      const userName = String(OWFC_AUTH.getUserName() || '').toLowerCase().trim();
+      if (!userName || userName === 'unsure') return null;
+      return currentRoster.find(
+        p => p && p.name && p.name.trim().toLowerCase() !== 'unsure' && p.name.trim().toLowerCase() === userName
+      ) || null;
+    }
+
+    function shouldDefaultToEasyView() {
+      return false;
+    }
+
+    function applyAvailabilityViewMode() {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.currentUser) return;
+      easyViewActive = shouldDefaultToEasyView();
+      const topBar = document.getElementById('easy-mode-top-bar');
+      const easySec = document.getElementById('view-simple-mode');
+      const fullWrap = document.getElementById('full-portal-wrapper');
+
+      if (easyViewActive) {
+        if (topBar) topBar.classList.add('hidden');
+        if (easySec) easySec.classList.remove('hidden');
+        if (fullWrap) fullWrap.classList.add('hidden');
+        renderEasyAvailabilityView();
+      } else {
+        if (topBar) topBar.classList.remove('hidden');
+        if (easySec) easySec.classList.add('hidden');
+        if (fullWrap) fullWrap.classList.remove('hidden');
+      }
+    }
+
+    function setEasyViewMode(enableSimple) {
+      try {
+        localStorage.setItem(EASY_VIEW_PREF_KEY, enableSimple ? 'simple' : 'full');
+      } catch (e) {}
+      applyAvailabilityViewMode();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleEasyViewMode() {
+      setEasyViewMode(!easyViewActive);
+    }
+
+    function enableEasyPlayingDates() {
+      easySocialPlayOptIn = true;
+      renderEasyAvailabilityView();
+    }
+
+    function toggleEasyShowAllDates() {
+      easyShowAllDates = !easyShowAllDates;
+      renderEasyAvailabilityView();
+    }
+
+    function getEasyStartOnAvailabilityPref() {
+      if (window.OWFC_PWA_PREFS && typeof window.OWFC_PWA_PREFS.getStartOnAvailability === 'function') {
+        return window.OWFC_PWA_PREFS.getStartOnAvailability();
+      }
+      try { return localStorage.getItem('owcc_pwa_start_availability') === '1'; } catch (e) { return false; }
+    }
+
+    function toggleEasyStartOnAvailability() {
+      const next = !getEasyStartOnAvailabilityPref();
+      if (window.OWFC_PWA_PREFS && typeof window.OWFC_PWA_PREFS.setStartOnAvailability === 'function') {
+        window.OWFC_PWA_PREFS.setStartOnAvailability(next);
+      } else {
+        try {
+          if (next) localStorage.setItem('owcc_pwa_start_availability', '1');
+          else localStorage.removeItem('owcc_pwa_start_availability');
+        } catch (e) {}
+      }
+      renderEasyStartToggle();
+      showToast(next ? 'App will open straight to My Availability' : 'App will open to Club Homepage');
+    }
+
+    function renderEasyStartToggle() {
+      const card = document.getElementById('easy-start-avail-card');
+      const btn = document.getElementById('easy-start-avail-toggle');
+      if (!card || !btn) return;
+      const socialOnly = isSocialOrNonPlayingUser() && !easySocialPlayOptIn;
+      card.classList.toggle('hidden', socialOnly);
+      if (socialOnly) return;
+
+      const on = getEasyStartOnAvailabilityPref();
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        btn.textContent = '✓ ON';
+        btn.className = 'px-4 py-2.5 rounded-xl border-2 border-emerald-700 bg-emerald-700 text-white font-extrabold text-xs shrink-0 transition cursor-pointer';
+      } else {
+        btn.textContent = 'OFF';
+        btn.className = 'px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs shrink-0 transition cursor-pointer';
+      }
+    }
+
+    function formatEasyMatchDateLabel(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || '';
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString('en-GB', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        timeZone: 'UTC'
+      });
+    }
+
+    function getEasyMemberFixtures(linkedPlayer) {
+      const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+      const allSeasonMatches = getActiveSeasonMatches() || [];
+
+      if (linkedPlayer) {
+        const team = String(linkedPlayer.primaryTeam || '').trim();
+        let teamMatches = allSeasonMatches.filter(m => {
+          if (!team) return true;
+          if (team.toLowerCase().includes('sunday')) return String(m.owTeam || '').toLowerCase().includes('sunday');
+          return String(m.owTeam || '').toLowerCase() === team.toLowerCase();
+        });
+        if (teamMatches.length === 0) teamMatches = allSeasonMatches;
+        const sorted = [...teamMatches].sort((a, b) => String(a.iso || '').localeCompare(String(b.iso || '')));
+        const upcoming = sorted.filter(m => String(m.iso || '') >= todayIso);
+        const list = upcoming.length > 0 ? upcoming : sorted;
+
+        return list.map(m => ({
+          availPlayerId: String(linkedPlayer.id),
+          availMatchId: String(m.id),
+          matchKey: `${linkedPlayer.id}_${m.id}`,
+          matchDate: m.iso,
+          dateLabel: formatEasyMatchDateLabel(m.iso),
+          subtitle: `${m.owTeam} • ${m.isHome ? `Home — ${(m.owTeam === '3rd XI' || m.owTeam === '4th XI' || /hawesdown/i.test(String(m.ground || ''))) ? 'Hawesdown' : 'Hayes Hill'}` : `Away — ${m.ground || m.opp}`} • vs ${m.opp}`,
+          isLinked: true
+        }));
+      }
+
+      // Unlinked / floating playing member: one clean card per unique match date
+      const uid = OWFC_AUTH?.currentUser?.id || 'member';
+      const byIso = new Map();
+      allSeasonMatches.forEach(m => {
+        if (m && m.iso && !byIso.has(m.iso)) {
+          byIso.set(m.iso, m);
+        }
+      });
+      const sortedDates = [...byIso.values()].sort((a, b) => String(a.iso || '').localeCompare(String(b.iso || '')));
+      const upcomingDates = sortedDates.filter(m => String(m.iso || '') >= todayIso);
+      const list = upcomingDates.length > 0 ? upcomingDates : sortedDates;
+
+      return list.map(m => ({
+        availPlayerId: `member_${uid}`,
+        availMatchId: `date_${m.iso}`,
+        matchKey: `member_${uid}_date_${m.iso}`,
+        matchDate: m.iso,
+        dateLabel: formatEasyMatchDateLabel(m.iso),
+        subtitle: 'Saturday League Cricket • Team confirmed on selection',
+        isLinked: false
+      }));
+    }
+
+    function renderEasyAvailabilityView() {
+      const sec = document.getElementById('view-simple-mode');
+      const greetEl = document.getElementById('easy-user-greeting');
+      const subEl = document.getElementById('easy-user-subtitle');
+      const bannerEl = document.getElementById('easy-status-banner');
+      const areaEl = document.getElementById('easy-content-area');
+      if (!sec || !areaEl || !window.OWFC_AUTH || !OWFC_AUTH.currentUser) return;
+
+      const fullBtn = document.getElementById('easy-switch-full-btn');
+      if (fullBtn) {
+        const isStaff = Boolean(
+          (typeof OWFC_AUTH.isAdmin === 'function' && OWFC_AUTH.isAdmin()) ||
+          (typeof OWFC_AUTH.isCaptain === 'function' && OWFC_AUTH.isCaptain())
+        );
+        fullBtn.textContent = isStaff ? '📋 Squad Grid & Admin' : '📋 Full View';
+      }
+
+      const fullName = String(OWFC_AUTH.getUserName() || 'Member').trim();
+      const firstName = fullName.split(/\s+/)[0] || fullName;
+      if (greetEl) greetEl.textContent = `Hello, ${firstName}`;
+
+      const socialOnly = isSocialOrNonPlayingUser() && !easySocialPlayOptIn;
+      const linkedPlayer = findLoggedInRosterPlayer();
+
+      if (subEl) {
+        if (socialOnly) subEl.textContent = 'Social / Non-Playing Member';
+        else if (linkedPlayer) subEl.textContent = `${linkedPlayer.primaryTeam} • My Availability`;
+        else subEl.textContent = 'Club Playing Member • Availability';
+      }
+
+      renderEasyStartToggle();
+
+      // CASE 1: Social / Non-Playing Member
+      if (socialOnly) {
+        if (bannerEl) bannerEl.classList.add('hidden');
+        areaEl.innerHTML = `
+          <div class="bg-white rounded-3xl border-2 border-slate-300 p-6 space-y-4 shadow-xs text-center">
+            <div class="text-4xl">🤝</div>
+            <div class="space-y-1.5">
+              <h3 class="easy-title text-xl font-black text-[#111214]">Social / Non-Playing Member</h3>
+              <p class="easy-sub text-sm text-slate-600 leading-relaxed">
+                Your account is set up as a Social or Non-Playing member, so you do not need to fill in match availability.
+              </p>
+            </div>
+            <div class="space-y-2.5 pt-2">
+              <a href="/?stay=home" class="easy-btn w-full min-h-[54px] px-4 py-3 rounded-2xl bg-[#111214] hover:bg-[#3A3D44] border-2 border-[#F5C518] text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                <span>🏠</span><span>Go to Club Homepage</span>
+              </a>
+              <button
+                type="button"
+                onclick="enableEasyPlayingDates()"
+                class="w-full py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-xs cursor-pointer transition"
+              >
+                Want to play a match? Show Saturday dates
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // CASES 2 & 3: Linked or Unlinked Playing Member
+      const allFixtures = getEasyMemberFixtures(linkedPlayer);
+      const visibleFixtures = easyShowAllDates ? allFixtures : allFixtures.slice(0, 4);
+      const unansweredCount = visibleFixtures.filter(item => {
+        const rec = currentAvailability[item.matchKey];
+        return !rec || !rec.status || rec.status === 'unset';
+      }).length;
+
+      if (bannerEl) {
+        bannerEl.classList.remove('hidden');
+        if (visibleFixtures.length === 0) {
+          bannerEl.className = 'rounded-2xl px-4 py-3 text-sm font-bold border-2 bg-slate-100 border-slate-300 text-slate-800 flex items-center gap-2';
+          bannerEl.innerHTML = '<span>📅</span><span>No upcoming fixtures loaded for this season.</span>';
+        } else if (unansweredCount === 0) {
+          bannerEl.className = 'rounded-2xl px-4 py-3 text-sm font-bold border-2 bg-emerald-100 border-emerald-400 text-emerald-950 flex items-center gap-2';
+          bannerEl.innerHTML = '<span>✓</span><span>You’re all up to date for these dates!</span>';
+        } else {
+          bannerEl.className = 'rounded-2xl px-4 py-3 text-sm font-bold border-2 bg-amber-100 border-amber-400 text-amber-950 flex items-center gap-2';
+          bannerEl.innerHTML = `<span>⚠️</span><span>${unansweredCount} match${unansweredCount === 1 ? '' : 'es'} still need${unansweredCount === 1 ? 's' : ''} your answer</span>`;
+        }
+      }
+
+      let introBanner = '';
+      if (!linkedPlayer) {
+        introBanner = `
+          <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 text-xs sm:text-sm text-sky-950 font-medium leading-relaxed">
+            <strong>All Captains can see your answers:</strong> You aren’t tied to one specific XI yet — just tap YES, NOT SURE, or NO for any Saturday below.
+          </div>
+        `;
+      }
+
+      const cardsHtml = visibleFixtures.map((item, idx) => {
+        const rec = currentAvailability[item.matchKey] || { status: 'unset', note: '' };
+        const status = rec.status || 'unset';
+        const note = String(rec.note || '').trim();
+        const isNoteOpen = easyOpenNoteKeys.has(item.matchKey);
+        const isNext = idx === 0;
+
+        const cardBorder = status === 'unset'
+          ? 'border-amber-500 ring-2 ring-amber-300/60'
+          : (isNext ? 'border-[#111214] shadow-md' : 'border-slate-300');
+
+        const makeBtn = (targetStatus, activeCls, icon, label) => {
+          const isActive = status === targetStatus;
+          const cls = isActive
+            ? `${activeCls} shadow-sm`
+            : 'bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-900';
+          return `
+            <button
+              type="button"
+              data-player-id="${escapeHtml(item.availPlayerId)}"
+              data-match-id="${escapeHtml(item.availMatchId)}"
+              data-match-date="${escapeHtml(item.matchDate)}"
+              data-match-key="${escapeHtml(item.matchKey)}"
+              data-status="${targetStatus}"
+              onclick="setEasyMatchStatus(this)"
+              aria-pressed="${isActive ? 'true' : 'false'}"
+              class="easy-btn w-full min-h-[56px] px-4 py-3 rounded-2xl border-2 font-extrabold text-base flex items-center justify-between gap-3 transition cursor-pointer ${cls}"
+            >
+              <span class="flex items-center gap-3">
+                <span class="text-xl leading-none">${icon}</span>
+                <span>${label}</span>
+              </span>
+              ${isActive ? '<span class="text-xs font-black uppercase tracking-wider px-2 py-0.5 rounded-lg bg-white/25">Saved</span>' : ''}
+            </button>
+          `;
+        };
+
+        const proofBadge = status !== 'unset'
+          ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs font-bold flex items-center justify-between gap-2">
+               <span>✓ Saved — your Captain can see this now</span>
+             </div>`
+          : `<div class="mt-2.5 px-3 py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-bold">
+               👇 Tap YES, NOT SURE, or NO below
+             </div>`;
+
+        const noteDrawer = isNoteOpen ? `
+          <div class="mt-3 p-3.5 rounded-2xl bg-slate-100 border border-slate-300 space-y-2.5">
+            <div class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Quick Note (tap one):</div>
+            <div class="flex flex-wrap gap-2">
+              ${EASY_QUICK_NOTES.map(qn => `
+                <button
+                  type="button"
+                  data-player-id="${escapeHtml(item.availPlayerId)}"
+                  data-match-id="${escapeHtml(item.availMatchId)}"
+                  data-match-date="${escapeHtml(item.matchDate)}"
+                  data-match-key="${escapeHtml(item.matchKey)}"
+                  data-note="${escapeHtml(qn)}"
+                  onclick="selectEasyQuickNote(this)"
+                  class="easy-chip px-3 py-2 rounded-xl border-2 text-xs font-extrabold cursor-pointer transition ${note === qn
+                    ? 'bg-[#3A3D44] border-[#111214] text-white'
+                    : 'bg-white border-slate-300 text-slate-800 hover:bg-slate-50'}"
+                >
+                  ${escapeHtml(qn)}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex gap-2">
+              <input
+                type="text"
+                id="easy-note-input-${escapeHtml(item.matchKey)}"
+                value="${escapeHtml(note)}"
+                maxlength="120"
+                placeholder="Or type a short message..."
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-slate-300 bg-white text-sm font-medium text-slate-900 focus:border-[#111214] outline-none"
+              >
+              <button
+                type="button"
+                data-player-id="${escapeHtml(item.availPlayerId)}"
+                data-match-id="${escapeHtml(item.availMatchId)}"
+                data-match-date="${escapeHtml(item.matchDate)}"
+                data-match-key="${escapeHtml(item.matchKey)}"
+                onclick="saveEasyCustomNote(this)"
+                class="px-4 py-2 rounded-xl bg-[#3A3D44] text-white text-xs font-extrabold cursor-pointer"
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <article class="bg-white rounded-3xl border-2 p-4 sm:p-5 shadow-xs ${cardBorder}">
+            <div>
+              ${isNext ? '<span class="inline-block mb-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black uppercase tracking-wider">Next Match</span>' : ''}
+              <h3 class="easy-title text-lg font-black text-[#111214] leading-snug">${escapeHtml(item.dateLabel)}</h3>
+              <p class="easy-sub text-sm font-semibold text-slate-600 mt-0.5">${escapeHtml(item.subtitle)}</p>
+            </div>
+
+            ${proofBadge}
+
+            <div class="mt-3 space-y-2.5">
+              ${makeBtn('available', 'bg-emerald-700 border-emerald-800 text-white', '✓', 'YES — I Can Play')}
+              ${makeBtn('maybe', 'bg-amber-400 border-amber-600 text-slate-950', '?', 'NOT SURE')}
+              ${makeBtn('unavailable', 'bg-rose-700 border-rose-800 text-white', '✕', 'NO — Can’t Play')}
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-200">
+              <button
+                type="button"
+                data-match-key="${escapeHtml(item.matchKey)}"
+                onclick="toggleEasyNoteDrawer(this.dataset.matchKey)"
+                class="easy-sub text-sm font-extrabold text-[#111214] underline underline-offset-2 cursor-pointer"
+              >
+                ${isNoteOpen ? '▾ Hide note options' : (note ? `✎ Note: “${escapeHtml(note)}” (Edit)` : '+ Add a note (optional)')}
+              </button>
+            </div>
+
+            ${noteDrawer}
+          </article>
+        `;
+      }).join('');
+
+      const showMoreBtnHtml = allFixtures.length > 4 ? `
+        <button
+          type="button"
+          onclick="toggleEasyShowAllDates()"
+          class="easy-btn w-full min-h-[52px] px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 border-2 border-slate-300 text-[#111214] font-extrabold text-sm shadow-xs transition cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>📅</span>
+          <span>${easyShowAllDates ? 'Show Next 4 Dates Only' : `Show All Remaining Dates (${allFixtures.length - 4} More)`}</span>
+        </button>
+      ` : '';
+
+      areaEl.innerHTML = introBanner + cardsHtml + showMoreBtnHtml;
+    }
+
+    async function persistEasyAvailabilityUpdate({ playerId, matchId, matchDate, matchKey, status, note, toastText }) {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.currentUser) return;
+      const before = copyAnswers([matchKey]);
+      currentAvailability[matchKey] = {
+        status,
+        note,
+        playerId,
+        matchId,
+        matchDate,
+        updatedAt: new Date().toISOString(),
+        updatedBy: OWFC_AUTH.getUserName()
+      };
+      saveAvailability();
+      renderEasyAvailabilityView();
+
+      try {
+        const res = await OWFC_AUTH.setCentralAvailabilityEntry(
+          String(playerId),
+          String(matchId),
+          String(matchDate || ''),
+          String(status || 'unset'),
+          String(note || '')
+        );
+        applyCentralSyncResult(res);
+        renderEasyAvailabilityView();
+        showToast(toastText || '✓ Saved for your Captain');
+      } catch (err) {
+        console.warn('Easy View sync error:', err);
+        putBackAnswers(before);
+        renderEasyAvailabilityView();
+      }
+    }
+
+    function setEasyMatchStatus(btnEl) {
+      if (!btnEl) return;
+      const { playerId, matchId, matchDate, matchKey, status } = btnEl.dataset;
+      const existingNote = (currentAvailability[matchKey] && currentAvailability[matchKey].note) || '';
+      const msgMap = {
+        available: '✓ Saved: YES — I Can Play',
+        maybe: '? Saved: NOT SURE yet',
+        unavailable: '✕ Saved: NO — Can’t Play'
+      };
+      persistEasyAvailabilityUpdate({
+        playerId,
+        matchId,
+        matchDate,
+        matchKey,
+        status,
+        note: existingNote,
+        toastText: msgMap[status] || '✓ Saved'
+      });
+    }
+
+    function toggleEasyNoteDrawer(matchKey) {
+      if (!matchKey) return;
+      if (easyOpenNoteKeys.has(matchKey)) easyOpenNoteKeys.delete(matchKey);
+      else easyOpenNoteKeys.add(matchKey);
+      renderEasyAvailabilityView();
+    }
+
+    function selectEasyQuickNote(btnEl) {
+      if (!btnEl) return;
+      const { playerId, matchId, matchDate, matchKey, note } = btnEl.dataset;
+      const cur = currentAvailability[matchKey] || { status: 'unset', note: '' };
+      const nextNote = (cur.note === note) ? '' : note;
+      persistEasyAvailabilityUpdate({
+        playerId,
+        matchId,
+        matchDate,
+        matchKey,
+        status: cur.status || 'unset',
+        note: nextNote,
+        toastText: nextNote ? `✓ Saved note: ${nextNote}` : '✓ Note cleared'
+      });
+    }
+
+    function saveEasyCustomNote(btnEl) {
+      if (!btnEl) return;
+      const { playerId, matchId, matchDate, matchKey } = btnEl.dataset;
+      const input = document.getElementById(`easy-note-input-${matchKey}`);
+      const nextNote = String(input ? input.value : '').trim().slice(0, 120);
+      const cur = currentAvailability[matchKey] || { status: 'unset', note: '' };
+      easyOpenNoteKeys.delete(matchKey);
+      persistEasyAvailabilityUpdate({
+        playerId,
+        matchId,
+        matchDate,
+        matchKey,
+        status: cur.status || 'unset',
+        note: nextNote,
+        toastText: nextNote ? '✓ Note saved for your Captain' : '✓ Note updated'
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-toggle-btn');
+      if (!menu) return;
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+
+    // ==========================================
+    // ON LOAD INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initData();
+      switchTeam('4th XI'); // Default to 4th XI as requested by user
+      checkAuthentication();
+      syncAvailabilityFromCloud({ silent: true });
+      syncRosterFromCloud({ silent: true });
+
+      // Listen for Supabase auth state shifts
+      if (window.OWFC_AUTH) {
+        OWFC_AUTH.onAuthStateChange(() => {
+          checkAuthentication();
+        });
+      }
+
+      // Close dropdown menus when clicking anywhere outside
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.group')) {
+          document.querySelectorAll('.group button').forEach(btn => btn.blur());
+        }
+      });
+    });
+  </script>
+</body>
+</html>

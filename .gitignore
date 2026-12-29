@@ -1,0 +1,10 @@
+.DS_Store
+.wrangler/
+*.zip
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+junior-matches-raw.json
+junior-scorecards-raw.json
+

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google Analytics gated by Cookie Consent -->
+  <script src="/cookie-consent.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Admin | Old Wilsonians Football Club</title>
+  <meta name="description" content="Every Old Wilsonians FC admin job in one place.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="preload" href="/vendor/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#site-header" blocking="render">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#3A3D44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="OWFC">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Supabase JS CDN & OWFC Auth Client -->
+  <script src="/vendor/supabase.min.js"></script>
+  <script src="supabase-client.js?v=20261227"></script>
+  <script src="architect-dialog.js"></script>
+  <script src="pwa.js?v=20261227" defer></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            owcc: {
+              navy: '#3A3D44',
+              navylight: '#4A4E57',
+              navydark: '#32353C',
+              gold: '#F5C518',
+              goldlight: '#FDE047',
+              golddark: '#9A6E00'
+            }
+          },
+          fontFamily: {
+            heritage: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261227">
+
+  <style>
+    body { font-family: 'Outfit', system-ui, sans-serif; }
+    .font-heritage { font-family: 'Playfair Display', Georgia, serif; }
+    /* This is a list to scan, so headings stay smaller than on the public pages */
+    body h1 { font-size: 1.5rem !important; line-height: 1.2 !important; }
+    body main h2 { font-size: 1.125rem !important; line-height: 1.3 !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================== -->
+  <!-- PORTAL NAVIGATION HEADER                                 -->
+  <!-- ======================================================== -->
+  <!-- SHARP TWO-TONE CLUB TRIM (Black Keyline Accent + OWFC Yellow Ribbon) -->
+  <div class="w-full">
+    <div class="h-1 w-full bg-[#111214]"></div>
+    <div class="h-1 w-full bg-[#F5C518]"></div>
+  </div>
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-1.5 lg:py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 lg:gap-3.5 group">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
+        <div>
+          <div class="font-heritage font-bold text-base lg:text-xl text-owcc-navy tracking-tight leading-tight whitespace-nowrap flex items-center gap-2">
+            <span>Old Wilsonians FC</span>
+          </div>
+          <div class="hidden lg:block text-xs text-slate-500">Hayes Hill, Bromley</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-owcc-navy">
+          <a href="availability.html" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition" title="Member Availability">Availability</a>
+
+          <a href="team-sheets.html" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition" title="Matchday Team Sheets">Team Sheets</a>
+
+          <!-- Match Centre Dropdown -->
+          <div class="relative group">
+            <button type="button" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
+              <span>Match Centre</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu absolute top-full right-0 w-64 pt-2 z-50">
+              <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1">
+                <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Calendar and team results</a>
+                <a href="matches.html#team-sheets" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Team sheets</a>
+                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Kent League Standings</a>
+                <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Player Stats</a>
+                <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Live match streaming</a>
+                <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">KCL Club Grounds Map</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- User Profile Chip -->
+        <div class="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">
+          <div id="user-session-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold">
+            <span id="badge-avatar-icon">🔒</span>
+            <span id="badge-user-name" class="font-bold text-slate-900 max-w-[120px] truncate">Guest</span>
+            <span id="badge-user-role" class="px-1.5 py-0.5 rounded text-[10px] bg-rose-200 text-rose-900 font-bold">Locked</span>
+          </div>
+        </div>
+
+        <!-- Mobile Burger Button -->
+        <button
+          type="button"
+          id="mobile-menu-toggle-btn"
+          onclick="toggleMobileMenu()"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden p-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] transition cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Accordion -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-3 max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain shadow-2xl">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">Members Area</div>
+      <div class="grid grid-cols-1 gap-1.5 text-sm font-semibold text-[#111214]">
+        <a href="availability.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Availability</a>
+        <a href="team-sheets.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Team Sheets</a>
+        <a href="matches.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Match Centre</a>
+        <a href="kcl-clubs.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">KCL Club Grounds Map</a>
+        <a href="/?stay=home" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-zinc-600 transition border-t border-[#EFEFEC] mt-1 pt-2.5">← Club Homepage</a>
+      </div>
+      <button
+        type="button"
+        id="mobile-portal-logout-btn"
+        onclick="toggleMobileMenu(); handlePortalLogout();"
+        class="hidden w-full py-2.5 px-4 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+      >
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <section class="page-bar border-b border-owcc-navydark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 lg:py-3.5 lg:flex lg:items-center lg:gap-3">
+      <h1>Admin</h1>
+      <p class="text-slate-300 text-xs sm:text-sm">What needs doing, and where every admin job is.</p>
+    </div>
+  </section>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-4 lg:py-6">
+
+    <!-- Shown to anyone who isn't a signed-in admin -->
+    <div id="admin-gate" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center max-w-lg mx-auto space-y-4">
+      <h2 id="admin-gate-title" class="font-heritage text-xl font-bold text-owcc-navy"></h2>
+      <p id="admin-gate-text" class="text-sm text-slate-600"></p>
+      <a id="admin-gate-link" href="availability.html" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-owcc-navy text-white font-bold text-sm"></a>
+    </div>
+
+    <div id="admin-content" class="hidden space-y-6">
+      <section aria-labelledby="waiting-heading">
+        <h2 id="waiting-heading" class="font-heritage font-bold text-lg text-owcc-navy mb-2">Waiting for you</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <a href="availability.html?tab=members" id="wait-members" class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm hover:border-owcc-gold transition">
+          <span class="min-w-0"><span class="block font-bold text-sm text-owcc-navy">Members to approve</span><span data-detail class="block text-xs text-slate-600 truncate">Checking…</span></span>
+          <span data-count class="shrink-0 min-w-[36px] h-9 px-2 rounded-full bg-slate-100 text-slate-600 font-extrabold text-base flex items-center justify-center">…</span>
+        </a>
+        <a href="submit-match-report.html?tab=approvals" id="wait-reports" class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm hover:border-owcc-gold transition">
+          <span class="min-w-0"><span class="block font-bold text-sm text-owcc-navy">Match reports to check</span><span data-detail class="block text-xs text-slate-600 truncate">Checking…</span></span>
+          <span data-count class="shrink-0 min-w-[36px] h-9 px-2 rounded-full bg-slate-100 text-slate-600 font-extrabold text-base flex items-center justify-center">…</span>
+        </a>
+        <a href="submit-news.html?tab=approvals" id="wait-news" class="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm hover:border-owcc-gold transition">
+          <span class="min-w-0"><span class="block font-bold text-sm text-owcc-navy">News articles to check</span><span data-detail class="block text-xs text-slate-600 truncate">Checking…</span></span>
+          <span data-count class="shrink-0 min-w-[36px] h-9 px-2 rounded-full bg-slate-100 text-slate-600 font-extrabold text-base flex items-center justify-center">…</span>
+        </a>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+      <div class="space-y-5">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <h2 class="px-4 pt-4 pb-2 font-heritage font-bold text-lg text-owcc-navy">People</h2>
+        <ul class="divide-y divide-slate-100 border-t border-slate-100">
+          <li>
+            <a href="availability.html?tab=members" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">Approve or remove members</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Admins only</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Let new members in, make someone a captain or admin, or delete an account.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Availability page, Members</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </a>
+          </li>
+          <li>
+            <a href="availability.html?tab=squadlist" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">Squad list</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Admins only</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Add or remove the players captains can pick from.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Availability page, Squad list</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </a>
+          </li>
+          <li>
+            <a href="join.html?admin=enquiries" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">New player enquiries</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Admins only</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">See who has filled in the form on the Join page.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Join page</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <h2 class="px-4 pt-4 pb-2 font-heritage font-bold text-lg text-owcc-navy">Reports and news</h2>
+        <ul class="divide-y divide-slate-100 border-t border-slate-100">
+          <li>
+            <a href="submit-match-report.html?tab=approvals" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">Match reports</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-900">Captains too</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Approve new reports. Only admins can edit or delete published ones.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Match reports page, Pending Approvals</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </a>
+          </li>
+          <li>
+            <a href="submit-news.html?tab=approvals" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">News articles</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-900">Captains too</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Approve new articles. Only admins can edit or delete published ones.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">News page, Pending Approvals</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      </div>
+      <div class="space-y-5">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <h2 class="px-4 pt-4 pb-2 font-heritage font-bold text-lg text-owcc-navy">Matches</h2>
+        <ul class="divide-y divide-slate-100 border-t border-slate-100">
+          <li>
+            <a href="team-sheets.html" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">Pick and publish teams</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-900">Captains too</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Members see a team as soon as it is published.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Team Sheets page</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </a>
+          </li>
+          <li>
+            <a href="availability.html?tab=squad" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">Change someone’s availability</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Admins only</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Captains can look at everyone’s answers, but only admins can change them.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Availability page, squad grid</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <h2 class="px-4 pt-4 pb-2 font-heritage font-bold text-lg text-owcc-navy">Messages and fantasy</h2>
+        <ul class="divide-y divide-slate-100 border-t border-slate-100">
+          <li>
+            <button type="button" onclick="window.OWFC_PUSH && window.OWFC_PUSH.openModal()" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">Send a phone alert</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Admins only</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Goes to everyone who has turned alerts on.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Alert settings, Admin Broadcast</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" onclick="window.OWFC_MESSAGES && window.OWFC_MESSAGES.openModal()" class="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-50 transition cursor-pointer">
+            <span class="min-w-0 flex-1">
+              <span class="flex items-center justify-between gap-2"><span class="font-bold text-sm text-owcc-navy">Clear club messages</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900">Admins only</span></span>
+              <span class="block text-xs text-slate-600 mt-0.5">Removes every message for all members.</span>
+              <span class="block text-xs font-semibold text-owcc-golddark mt-0.5">Messages, Clear</span>
+            </span>
+            <span aria-hidden="true" class="text-slate-400 text-lg">›</span>
+            </button>
+          </li>
+          <li>
+            </li>
+          <li>
+            </li>
+        </ul>
+      </section>
+      </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-[#373A40] text-zinc-200 border-t-[3px] border-[#F5C518] py-12 px-4 sm:px-8 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
+        <div>
+          <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1886</div>
+          <div class="text-[11px] text-zinc-400 mt-1">Secondary ground: Hawesdown, West Wickham, BR2 7HN • Serving Bromley, Hayes, Beckenham & Orpington</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="/" class="text-white hover:text-[#F5C518] hover:underline transition">Home</a>
+        <a href="news.html" class="text-white hover:text-[#F5C518] hover:underline transition">Newsroom</a>
+        <a href="matches.html#matchday-finder" class="text-white hover:text-[#F5C518] hover:underline transition">Fixtures</a>
+        <a href="matches.html" class="text-white hover:text-[#F5C518] hover:underline transition">Match Centre</a>
+        <a href="venue-hire.html" class="text-white hover:text-[#F5C518] hover:underline transition">Clubhouse Hire</a>
+        <a href="faq.html" class="text-white hover:text-[#F5C518] hover:underline transition">FAQ</a>
+        <a href="social.html" class="text-white hover:text-[#F5C518] hover:underline transition">Social</a>
+        <a href="availability.html" class="text-white hover:text-[#F5C518] hover:underline transition">Availability</a>
+        <a href="men-of-the-hill.html" class="text-white hover:text-[#F5C518] hover:underline transition">Men of the Hill</a>
+        <a href="about.html" class="text-white hover:text-[#F5C518] hover:underline transition">About OWFC</a>
+        <a href="/privacy" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
+        <a href="legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
+        <a href="legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
+        <a href="https://oldwilsonians.play-cricket.com" target="_blank" class="text-[#F5C518] hover:underline transition">Play-Cricket ↗</a>
+      </div>
+
+      <div class="text-zinc-400">
+        &copy; 2026 Old Wilsonians Football Club.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // This page only lists and links to the admin jobs. Each job stays on its own page,
+    // and the server checks the person's role again before it saves anything.
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-toggle-btn');
+      if (!menu) return;
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+
+    async function handlePortalLogout() {
+      await OWFC_AUTH.signOut();
+      window.location.href = 'availability.html';
+    }
+
+    function updateHeaderBadge() {
+      OWFC_AUTH.paintHeaderBadge();
+      document.getElementById('mobile-portal-logout-btn').classList.toggle('hidden', !OWFC_AUTH.currentUser);
+    }
+
+    function showWaiting(id, count, detail) {
+      const card = document.getElementById(`wait-${id}`);
+      const countEl = card.querySelector('[data-count]');
+      countEl.textContent = count;
+      countEl.className = `shrink-0 min-w-[36px] h-9 px-2 rounded-full font-extrabold text-base flex items-center justify-center ${count > 0 ? 'bg-owcc-gold text-[#111214]' : 'bg-slate-100 text-slate-600'}`;
+      card.querySelector('[data-detail]').textContent = detail;
+    }
+
+    // Ask the database directly, so a failed check is never shown as "nothing waiting"
+    async function loadWaiting(id, query, nameOf) {
+      try {
+        const { data, error } = await query();
+        if (error) throw error;
+        const names = data.map(nameOf).filter(Boolean);
+        const more = names.length > 2 ? ` and ${names.length - 2} more` : '';
+        showWaiting(id, data.length, data.length ? names.slice(0, 2).join(', ') + more : 'Nothing waiting');
+      } catch (err) {
+        console.warn(`Admin page: could not check ${id}`, err);
+        showWaiting(id, '?', 'Could not check. Tap to look.');
+      }
+    }
+
+    function loadAllWaiting() {
+      const db = OWFC_AUTH.client;
+      loadWaiting('members', async () => {
+        const removed = (await OWFC_AUTH.getCentralDeletedProfileIds()).map(String);
+        const res = await db.from('profiles').select('id, full_name, email').eq('approved', false);
+        return res.error ? res : { data: res.data.filter(p => !removed.includes(String(p.id))) };
+      }, p => p.full_name || p.email);
+      loadWaiting('reports', async () => {
+        const res = await db.from('match_reports').select('id, heading').eq('status', 'pending');
+        return res.error ? res : { data: res.data.filter(r => !String(r.heading || '').startsWith('__owcc_')) };
+      }, r => r.heading);
+      loadWaiting('news', () => db.from('news_articles').select('id, heading').eq('status', 'pending'), a => a.heading);
+    }
+
+    let waitingLoaded = false;
+    let gateTimer = null;
+
+    function showGate(title, text, linkText, href) {
+      document.getElementById('admin-gate-title').textContent = title;
+      document.getElementById('admin-gate-text').textContent = text;
+      const link = document.getElementById('admin-gate-link');
+      link.textContent = linkText;
+      link.href = href;
+      document.getElementById('admin-gate').classList.remove('hidden');
+    }
+
+    function updateAccess() {
+      updateHeaderBadge();
+      clearTimeout(gateTimer);
+      const isAdmin = Boolean(OWFC_AUTH.currentUser && OWFC_AUTH.isAdmin());
+      document.getElementById('admin-content').classList.toggle('hidden', !isAdmin);
+      document.getElementById('admin-gate').classList.add('hidden');
+      if (isAdmin) {
+        if (!waitingLoaded) {
+          waitingLoaded = true;
+          loadAllWaiting();
+        }
+        return;
+      }
+      waitingLoaded = false;
+      if (OWFC_AUTH.sessionReady === false) return;
+      if (!OWFC_AUTH.currentUser) {
+        showGate('Please log in', 'This page is for club admins.', 'Log in', 'availability.html?tab=signin&returnTo=admin.html');
+        return;
+      }
+      // The person's role can arrive a moment after they are signed in
+      gateTimer = setTimeout(() => {
+        showGate('This page is for club admins', 'Your account does not have admin access. Ask a club admin if you think it should.', 'Go to Availability', 'availability.html');
+      }, 1500);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => OWFC_AUTH.onAuthStateChange(updateAccess));
+    // Coming back with the Back button should show fresh numbers
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted && OWFC_AUTH.isAdmin()) loadAllWaiting();
+    });
+  </script>
+</body>
+</html>

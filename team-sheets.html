@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google Analytics gated by Cookie Consent -->
+  <script src="/cookie-consent.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Team Sheets &amp; Matchday Selection | Old Wilsonians Football Club</title>
+  <meta name="description" content="Official Old Wilsonians FC Members Area Team Sheets. View weekly announced Playing XIs or publish matchday squads (Captains & Admins).">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="preload" href="/vendor/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#site-header" blocking="render">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#3A3D44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="OWFC">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Supabase JS CDN & OWFC Auth Client -->
+  <script src="/vendor/supabase.min.js"></script>
+  <script src="supabase-client.js?v=20261227"></script>
+  <script src="architect-dialog.js"></script>
+  <script src="pwa.js?v=20261227" defer></script>
+  <script src="availability-data.js"></script>
+  <script src="matches-data.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            owcc: {
+              navy: '#3A3D44',
+              navylight: '#4A4E57',
+              navydark: '#32353C',
+              gold: '#F5C518',
+              goldlight: '#FDE047',
+              golddark: '#9A6E00'
+            }
+          },
+          fontFamily: {
+            heritage: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261227">
+
+  <style>
+    body { font-family: 'Outfit', system-ui, sans-serif; }
+    .font-heritage { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================== -->
+  <!-- PORTAL NAVIGATION HEADER                                 -->
+  <!-- ======================================================== -->
+  <!-- SHARP TWO-TONE CLUB TRIM (Black Keyline Accent + OWFC Yellow Ribbon) -->
+  <div class="w-full">
+    <div class="h-1 w-full bg-[#111214]"></div>
+    <div class="h-1 w-full bg-[#F5C518]"></div>
+  </div>
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-1.5 lg:py-3.5 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2.5 lg:gap-3.5 group">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
+        <div>
+          <div class="font-heritage font-bold text-base lg:text-xl text-owcc-navy tracking-tight leading-tight whitespace-nowrap flex items-center gap-2">
+            <span>Old Wilsonians FC</span>
+          </div>
+          <div class="hidden lg:block text-xs text-slate-500">Hayes Hill, Bromley</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-owcc-navy">
+          <a href="availability.html" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition" title="Member Availability">Availability</a>
+
+          <a href="team-sheets.html" class="px-3 py-2 rounded-xl bg-slate-100 text-owcc-navy font-bold transition" title="Matchday Team Sheets">Team Sheets</a>
+
+          <!-- Match Centre Dropdown -->
+          <div class="relative group">
+            <button type="button" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
+              <span>Match Centre</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu absolute top-full right-0 w-64 pt-2 z-50">
+              <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1">
+                <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Calendar and team results</a>
+                <a href="matches.html#team-sheets" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Team sheets</a>
+                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Kent League Standings</a>
+                <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Player Stats</a>
+                <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Live match streaming</a>
+                <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">KCL Club Grounds Map</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- User Profile Chip -->
+        <div class="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">
+          <div id="user-session-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold">
+            <span id="badge-avatar-icon">🔒</span>
+            <span id="badge-user-name" class="font-bold text-slate-900 max-w-[120px] truncate">Guest</span>
+            <span id="badge-user-role" class="px-1.5 py-0.5 rounded text-[10px] bg-rose-200 text-rose-900 font-bold">Locked</span>
+          </div>
+        </div>
+
+        <!-- Mobile Burger Button -->
+        <button
+          type="button"
+          id="mobile-menu-toggle-btn"
+          onclick="toggleMobileMenu()"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden p-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] transition cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Accordion -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-3 max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain shadow-2xl">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">Members Area</div>
+      <div class="grid grid-cols-1 gap-1.5 text-sm font-semibold text-[#111214]">
+        <a href="availability.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Availability</a>
+        <a href="team-sheets.html" class="py-2.5 px-3 rounded-xl bg-[#EFEFEC] border-l-4 border-[#F5C518] font-bold text-[#111214]">Team Sheets</a>
+        <a href="matches.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Match Centre</a>
+        <a href="kcl-clubs.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">KCL Club Grounds Map</a>
+        <a href="/?stay=home" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-zinc-600 transition border-t border-[#EFEFEC] mt-1 pt-2.5">← Club Homepage</a>
+      </div>
+      <button
+        type="button"
+        id="mobile-portal-logout-btn"
+        onclick="toggleMobileMenu(); handlePortalLogout();"
+        class="hidden w-full py-2.5 px-4 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+      >
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- PAGE TITLE BAR                                           -->
+  <!-- ======================================================== -->
+  <section class="page-bar border-b border-owcc-navydark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 lg:py-3.5 flex items-center justify-between gap-3">
+      <div class="min-w-0 lg:flex lg:items-baseline lg:gap-3">
+        <h1>Team Sheets</h1>
+        <p id="team-sheets-sync-status" class="text-xs text-slate-300 truncate" role="status"></p>
+      </div>
+      <div id="page-actions" class="hidden items-center gap-2 shrink-0">
+        <a href="matches.html#team-sheets" class="hidden lg:flex min-h-[44px] px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">Match Centre →</a>
+        <button type="button" onclick="window.OWFC_PUSH && window.OWFC_PUSH.openModal()" class="px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer" aria-label="Alerts" title="Choose which alerts you get">
+          <span>🔔</span> <span class="hidden sm:inline">Alerts</span>
+        </button>
+        <button type="button" onclick="refreshAllTeamSheetsData()" class="px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer" aria-label="Refresh" title="Get the latest teams">
+          <span>🔄</span> <span class="hidden sm:inline">Refresh</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- MAIN CONTENT                                             -->
+  <!-- ======================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-4 lg:py-6">
+
+    <!-- 1. SIGN-IN GATE (Shown when not logged in) -->
+    <div id="auth-gate" class="hidden bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-10 text-center max-w-lg mx-auto">
+      <div class="w-12 h-12 rounded-2xl bg-owcc-navy text-amber-400 flex items-center justify-center mx-auto mb-3 font-bold text-2xl shadow-md">
+        🔒
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+        <span>Members Area • Playing &amp; Non-Playing Members</span>
+      </div>
+      <h2 class="font-heritage text-2xl font-bold text-owcc-navy mb-2">Club Member Sign-In Required</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+        Sign into your Members Area account to view this week's published Team Sheets. Captains and Admins can also post or update squad selections. Non-playing &amp; social members are encouraged to sign up too.
+      </p>
+
+      <div id="gate-session-expired" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-300 p-3 mb-4 rounded-xl text-left flex items-start gap-2.5">
+        <span class="text-base leading-none">⏱️</span>
+        <div>
+          <div class="font-bold">Session Timed Out</div>
+          <div class="text-[11px] text-amber-800 mt-0.5">Your session has expired. Please sign in again to continue.</div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a 
+            href="availability.html?tab=signin&returnTo=team-sheets.html" 
+            class="w-full py-3.5 px-4 rounded-xl bg-owcc-navy hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm"
+          >
+            <span>Log In to Members Area →</span>
+          </a>
+          <a 
+            href="availability.html?tab=signup&returnTo=team-sheets.html" 
+            class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-owcc-navy border border-slate-300 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-xs"
+          >
+            <span>New Member? Sign Up →</span>
+          </a>
+        </div>
+
+        <div class="relative my-5">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+          <div class="relative flex justify-center text-[10px] uppercase font-bold text-slate-400 bg-white px-3">
+            Or Sign In Directly Below
+          </div>
+        </div>
+
+        <form id="direct-signin-form" onsubmit="handleDirectSignIn(event)" class="space-y-3 text-left">
+          <div>
+            <label for="direct-email" class="block text-xs font-bold uppercase text-slate-700 mb-1">Registered Club Email</label>
+            <input 
+              type="email" 
+              id="direct-email" 
+              placeholder="player@owfc.co.uk" 
+              required 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-owcc-navy focus:ring-2 focus:ring-amber-500 focus:outline-none"
+            >
+          </div>
+          <div>
+            <label for="direct-password" class="block text-xs font-bold uppercase text-slate-700 mb-1">Password</label>
+            <input 
+              type="password" 
+              id="direct-password" 
+              placeholder="Enter your account password" 
+              required 
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-owcc-navy focus:ring-2 focus:ring-amber-500 focus:outline-none"
+            >
+          </div>
+          <div id="direct-signin-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2.5"></div>
+          <button 
+            type="submit" 
+            class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition cursor-pointer shadow-sm"
+          >
+            Sign In to View Team Sheets
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. AUTHENTICATED PORTAL CONTENT -->
+    <div id="portal-content" class="hidden flex flex-col gap-4">
+
+      <!-- Captains and admins switch between the published teams and picking the next ones -->
+      <div id="captain-tabs" class="hidden sm:w-fit gap-1.5 p-1.5 bg-[#EFEFEC] border border-[#D6D6D0] rounded-2xl text-sm">
+        <button type="button" id="captain-tab-teams" onclick="showCaptainView('teams')" class="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-white text-[#3A3D44] border border-[#D6D6D0] hover:bg-[#FEF9C3] hover:text-[#111214] transition flex items-center justify-center gap-2 font-bold cursor-pointer">This week's teams</button>
+        <button type="button" id="captain-tab-pick" onclick="showCaptainView('pick')" class="flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-white text-[#3A3D44] border border-[#D6D6D0] hover:bg-[#FEF9C3] hover:text-[#111214] transition flex items-center justify-center gap-2 font-bold cursor-pointer">
+          <span>Pick teams</span>
+          <span id="staging-tab-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black leading-none" title="Teams being drafted">0</span>
+        </button>
+      </div>
+
+      <div id="pick-teams-panel" class="hidden space-y-6">
+      <!-- ==================================================== -->
+      <!-- VIEW 1: STAGING SELECTIONS (Captains & Admins ONLY)  -->
+      <!-- ==================================================== -->
+      <section id="view-staging" class="hidden lg:grid-cols-[360px_minmax(0,1fr)] gap-4 lg:gap-6 items-start">
+        <!-- Steps: beside the squads on wide screens, above them on phones -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-xs text-slate-600">🔒 Only captains and admins see this until the teams are published.</p>
+            <button
+              type="button"
+              onclick="openDraftBuilderFor('', selectedStagingDate || getNextMatchDate())"
+              class="shrink-0 px-3 py-2 rounded-xl bg-owcc-navy text-white text-xs font-bold transition cursor-pointer"
+            >
+              ＋ New team
+            </button>
+          </div>
+
+          <!-- Step 1: match day -->
+          <div class="space-y-2">
+            <div class="text-sm font-bold text-owcc-navy">1. Match day</div>
+            <div id="staging-date-pills" class="pill-row">
+              <!-- Populated dynamically -->
+            </div>
+            <details class="text-xs">
+              <summary class="py-1.5 font-bold text-slate-600 cursor-pointer">Another date</summary>
+              <div class="flex items-center gap-2 pt-1">
+                <input
+                  type="date"
+                  id="staging-date-input"
+                  aria-label="Another match date"
+                  class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-owcc-navy focus:ring-2 focus:ring-amber-500 outline-none"
+                >
+                <button
+                  type="button"
+                  onclick="openSelectedStagingDateInput()"
+                  class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-owcc-navy text-xs font-bold transition cursor-pointer"
+                >
+                  Open
+                </button>
+              </div>
+            </details>
+          </div>
+
+          <!-- Step 2: teams playing. Folds away once teams are ticked -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold text-owcc-navy">2. Teams playing <span id="staging-expected-count-pill" class="font-normal text-slate-600"></span></div>
+              <button type="button" id="staging-teams-toggle" onclick="toggleTeamsPlayingList()" class="hidden px-3 rounded-lg text-xs font-bold text-owcc-navy underline cursor-pointer">Change</button>
+            </div>
+            <div id="staging-expected-teams-pills" class="flex flex-wrap gap-2">
+              <!-- Toggle pills populated via JS -->
+            </div>
+            <div id="staging-no-teams-warning" class="hidden text-xs font-semibold text-amber-900">
+              Tick every team with a match on this day. Then draft each squad.
+            </div>
+          </div>
+
+          <!-- Step 3: readiness and publishing -->
+          <div class="rounded-xl bg-owcc-navy text-white p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">3. Agree and publish</span>
+              <span id="staging-progress-pill" class="px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-bold text-white">0 / 0 Agreed</span>
+            </div>
+            <div id="staging-day-summary-bar" class="flex flex-wrap gap-1.5 text-xs">
+              <!-- Per-team readiness pills -->
+            </div>
+            <p id="staging-publish-hint" class="text-[11px] text-slate-300"></p>
+            <button
+              type="button"
+              id="staging-publish-day-btn"
+              onclick="handlePublishStagedMatchDay()"
+              disabled
+              class="w-full px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-600 disabled:text-slate-300 disabled:cursor-not-allowed text-slate-950 font-black text-sm transition cursor-pointer"
+            >
+              <span id="staging-publish-btn-label">Publish All Teams</span>
+            </button>
+          </div>
+
+          <!-- Cross-Team Duplicate Player Warning -->
+          <div id="staging-conflicts-banner" class="hidden rounded-2xl bg-rose-50 border border-rose-300 p-4 text-xs text-rose-900 space-y-1">
+            <div class="font-black flex items-center gap-1.5">
+              <span>⚠️ Duplicate Player Clash Detected</span>
+            </div>
+            <div id="staging-conflicts-list" class="text-[11px] font-semibold"></div>
+          </div>
+        </div>
+
+        <!-- The squads being drafted -->
+        <div id="staging-cards-grid" class="grid grid-cols-1 xl:grid-cols-2 gap-4 lg:gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- VIEW 2: INLINE DRAFT / EDIT TEAM SHEET EDITOR        -->
+      <!-- ==================================================== -->
+      <section id="view-post" class="hidden">
+        <div class="bg-white rounded-3xl border border-indigo-200 shadow-md p-6 sm:p-8 max-w-4xl mx-auto">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-200 text-[10px] font-black uppercase tracking-wider mb-1">
+                <span>🧢 Captain &amp; Admin Exclusive</span>
+              </div>
+              <h2 id="ts-builder-title" class="font-heritage font-bold text-2xl text-owcc-navy">Draft Team Sheet (Staging)</h2>
+              <p id="ts-builder-subtitle" class="text-xs text-slate-500 mt-0.5">
+                Save to the staging area above. You can save partial squads and remove or adjust players before all Captains agree and publish together.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <button type="button" onclick="resetTeamSheetForm()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+                Clear Blank Sheet
+              </button>
+              <button type="button" onclick="closeTeamSheetEditor()" class="px-3.5 py-2 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-800 text-xs font-bold transition cursor-pointer">
+                ✕ Close
+              </button>
+            </div>
+          </div>
+
+          <!-- Editing Notice Banner -->
+          <div id="editing-sheet-banner" class="hidden mt-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3 text-xs text-amber-950">
+            <div>
+              <span id="editing-sheet-mode-prefix" class="font-bold">✏️ Editing Team Sheet:</span>
+              <span id="editing-sheet-label"></span>
+            </div>
+            <button type="button" onclick="cancelTeamSheetEditor()" class="px-3 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 font-bold text-slate-950 transition cursor-pointer">
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="team-sheet-form" onsubmit="handlePublishTeamSheet(event)" class="mt-6 space-y-6">
+            <input type="hidden" id="ts-edit-id" value="">
+            <input type="hidden" id="ts-form-mode" value="staged">
+
+            <!-- Row 1: Team, Opposition, Match Date -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="ts-team" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  OWFC Team <span class="text-rose-500">*</span>
+                </label>
+                <select id="ts-team" required onchange="autoFillFixtureDetails()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-owcc-navy focus:ring-2 focus:ring-amber-500 outline-none">
+                  <option value="1st XI">1st XI</option>
+                  <option value="2nd XI">2nd XI</option>
+                  <option value="3rd XI">3rd XI</option>
+                  <option value="4th XI">4th XI</option>
+                  <option value="5th XI">5th XI</option>
+                  <option value="Sunday Friendly XI">Sunday Friendly XI</option>
+                  <option value="Sunday League XI">Sunday League XI</option>
+                  <option value="Women & Girls XI">Women &amp; Girls XI</option>
+                  <option value="Midweek / T20 XI">Midweek / T20 XI</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="ts-opposition" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Opposition Team Name <span id="ts-opposition-req-hint" class="text-slate-400 font-normal normal-case">(Required to agree)</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="ts-opposition" 
+                  maxlength="120"
+                  placeholder="e.g. Bromley Common CC 1st XI"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none"
+                >
+              </div>
+
+              <div>
+                <label for="ts-match-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Match Date <span class="text-rose-500">*</span>
+                </label>
+                <input 
+                  type="date" 
+                  id="ts-match-date" 
+                  required 
+                  onchange="updateMatchWeekHint(); autoFillFixtureDetails(); renderAvailablePlayersPicker();"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none"
+                >
+                <p id="ts-matchweek-hint" class="text-[11px] text-slate-500 mt-1"></p>
+              </div>
+            </div>
+
+            <!-- Row 2: Venue Section -->
+            <div class="space-y-3">
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                Match Venue / Location <span class="text-rose-500">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-slate-50/70 cursor-pointer transition has-[:checked]:border-owcc-navy has-[:checked]:bg-amber-50/60">
+                  <input type="radio" name="ts-venue" value="Home - Main Pitch" checked onchange="toggleAwayAddressField()" class="mt-0.5 text-owcc-navy focus:ring-amber-500">
+                  <div>
+                    <div class="text-xs font-bold text-owcc-navy">🏟️ Home Main Pitch</div>
+                    <div class="text-[11px] text-slate-500">Hayes Hill, BR2 7HN</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-slate-50/70 cursor-pointer transition has-[:checked]:border-owcc-navy has-[:checked]:bg-amber-50/60">
+                  <input type="radio" name="ts-venue" value="Home - Hawesdown Pitch" onchange="toggleAwayAddressField()" class="mt-0.5 text-owcc-navy focus:ring-amber-500">
+                  <div>
+                    <div class="text-xs font-bold text-owcc-navy">🌿 Home Hawesdown Pitch</div>
+                    <div class="text-[11px] text-slate-500">Hawesdown Ground</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-amber-400 bg-slate-50/70 cursor-pointer transition has-[:checked]:border-owcc-navy has-[:checked]:bg-amber-50/60">
+                  <input type="radio" name="ts-venue" value="Away" onchange="toggleAwayAddressField()" class="mt-0.5 text-owcc-navy focus:ring-amber-500">
+                  <div>
+                    <div class="text-xs font-bold text-owcc-navy">🚗 Away</div>
+                    <div class="text-[11px] text-slate-500">Opposition ground</div>
+                  </div>
+                </label>
+              </div>
+
+              <!-- Optional Away Ground Address (Revealed when Away selected) -->
+              <div id="ts-away-address-group" class="hidden pt-1">
+                <label for="ts-away-address" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  Away Ground Address <span class="text-slate-400 font-normal normal-case">(Optional)</span>
+                </label>
+                <textarea 
+                  id="ts-away-address" 
+                  rows="2" 
+                  maxlength="300"
+                  placeholder="Enter ground name, street address, or postcode for travelling players..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Row 3: 11-Slot Blank Team Sheet -->
+            <div class="space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">
+                    Playing XI — 11 Slots <span class="text-rose-500">*</span>
+                  </label>
+                  <p class="text-[11px] text-slate-500">
+                    Type each player's name and select both <strong>©️ C</strong> (Captain) and <strong>🧤 WK</strong> (Wicket Keeper) before saving to staging.
+                  </p>
+                </div>
+                <div id="ts-builder-summary" class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700">
+                  0/11 players entered • Captain: None • WK: None
+                </div>
+              </div>
+
+              <div id="ts-available-players-picker" class="hidden p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-emerald-950">✅ Available / Maybe for this date (tap to add)</span>
+                  <span id="ts-avail-picker-count" class="text-[11px] font-semibold text-emerald-800"></span>
+                </div>
+                <div id="ts-avail-picker-chips" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <div id="ts-slots-container" class="space-y-2">
+                <!-- 11 player slots rendered cleanly via JS -->
+              </div>
+              <datalist id="owcc-players-datalist"></datalist>
+            </div>
+
+            <!-- Error Banner & Submit -->
+            <div id="ts-form-error" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3 font-semibold"></div>
+
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <p id="ts-submit-helper" class="text-[11px] text-slate-500">
+                Saves to the private <strong>Staging Area</strong> where Captains &amp; Admins can rearrange players and agree teams before publishing together.
+              </p>
+              <button 
+                type="submit" 
+                id="ts-submit-btn"
+                class="px-6 py-3 rounded-xl bg-owcc-navy hover:bg-owcc-navylight text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer"
+              >
+                <span>🗂️</span> <span>Save to Staging Area</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- VIEW 3: PUBLISHED TEAM SHEETS (All Players & Staff)  -->
+      <!-- ==================================================== -->
+      <section id="view-published" class="space-y-4">
+        <!-- Personal Selection Highlight Banner (Matches signed-in user across ALL published XIs) -->
+        <div id="my-selection-banner" class="hidden space-y-3"></div>
+
+        <!-- Team Filter Pills -->
+        <div id="team-filter-row" class="hidden pill-row text-xs font-bold" role="group" aria-label="Show one team">
+          <button type="button" onclick="setTeamFilter('All Teams')" data-filter-team="All Teams" class="filter-pill px-3.5 py-1.5 rounded-xl bg-owcc-navy text-white shadow-xs transition">All Teams</button>
+          <button type="button" onclick="setTeamFilter('1st XI')" data-filter-team="1st XI" class="filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">1st XI</button>
+          <button type="button" onclick="setTeamFilter('2nd XI')" data-filter-team="2nd XI" class="filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">2nd XI</button>
+          <button type="button" onclick="setTeamFilter('3rd XI')" data-filter-team="3rd XI" class="filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">3rd XI</button>
+          <button type="button" onclick="setTeamFilter('4th XI')" data-filter-team="4th XI" class="filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">4th XI</button>
+          <button type="button" onclick="setTeamFilter('5th XI')" data-filter-team="5th XI" class="filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">5th XI</button>
+          <button type="button" onclick="setTeamFilter('Sunday XIs')" data-filter-team="Sunday XIs" class="filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">Sunday XIs</button>
+          <button type="button" onclick="setTeamFilter('Women & Girls / Midweek')" data-filter-team="Women & Girls / Midweek" class="filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">Women &amp; Girls / Midweek</button>
+        </div>
+
+        <!-- Published Cards Container -->
+        <div id="published-sheets-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-6 items-start">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="published-empty-state" class="hidden max-w-2xl bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div>
+            <h2 id="published-empty-title" class="compact-title text-owcc-navy">No teams published yet</h2>
+            <p id="published-empty-text" class="text-sm text-slate-600 mt-1"></p>
+          </div>
+          <div id="next-match-day"></div>
+          <div class="flex flex-wrap gap-2">
+            <a href="availability.html" class="flex-1 sm:flex-none min-h-[44px] px-5 rounded-xl bg-owcc-navy text-white text-sm font-bold transition flex items-center justify-center">Say if you can play</a>
+            <button
+              type="button"
+              id="empty-post-cta-btn"
+              onclick="showCaptainView('pick')"
+              class="hidden flex-1 sm:flex-none min-h-[44px] px-5 rounded-xl border border-slate-300 bg-white text-owcc-navy text-sm font-bold transition cursor-pointer"
+            >
+              Pick teams
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-owcc-navy text-white px-4 py-3 rounded-2xl shadow-xl border border-amber-400/40 flex items-center gap-2.5 text-xs font-bold">
+    <span id="toast-icon">✅</span>
+    <span id="toast-text">Updated</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#373A40] text-zinc-200 border-t-[3px] border-[#F5C518] py-12 px-4 sm:px-8 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
+        <div>
+          <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1886</div>
+          <div class="text-[11px] text-zinc-400 mt-1">Secondary ground: Hawesdown, West Wickham, BR2 7HN • Serving Bromley, Hayes, Beckenham & Orpington</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="/" class="text-white hover:text-[#F5C518] hover:underline transition">Home</a>
+        <a href="news.html" class="text-white hover:text-[#F5C518] hover:underline transition">Newsroom</a>
+        <a href="matches.html#matchday-finder" class="text-white hover:text-[#F5C518] hover:underline transition">Fixtures</a>
+        <a href="matches.html" class="text-white hover:text-[#F5C518] hover:underline transition">Match Centre</a>
+        <a href="venue-hire.html" class="text-white hover:text-[#F5C518] hover:underline transition">Clubhouse Hire</a>
+        <a href="faq.html" class="text-white hover:text-[#F5C518] hover:underline transition">FAQ</a>
+        <a href="social.html" class="text-white hover:text-[#F5C518] hover:underline transition">Social</a>
+        <a href="availability.html" class="text-white hover:text-[#F5C518] hover:underline transition">Availability</a>
+        <a href="men-of-the-hill.html" class="text-white hover:text-[#F5C518] hover:underline transition">Men of the Hill</a>
+        <a href="about.html" class="text-white hover:text-[#F5C518] hover:underline transition">About OWFC</a>
+        <a href="/privacy" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
+        <a href="legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
+        <a href="legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
+        <a href="https://oldwilsonians.play-cricket.com" target="_blank" class="text-[#F5C518] hover:underline transition">Play-Cricket ↗</a>
+      </div>
+
+      <div class="text-zinc-400">
+        &copy; 2026 Old Wilsonians Football Club.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TEAM_FILTER_OPTIONS = [
+      '1st XI', '2nd XI', '3rd XI', '4th XI', '5th XI',
+      'Sunday Friendly XI', 'Sunday League XI', 'Women & Girls XI', 'Midweek / T20 XI'
+    ];
+
+    let activeTeamFilter = 'All Teams';
+    let activeTeamSheets = [];
+    let stagedWorkspace = { version: 1, matchDays: {}, sheets: [] };
+    let selectedStagingDate = '';
+    let stagingBusy = false;
+    let selectedCaptainSlot = null;
+    let selectedWkSlot = null;
+    let publishedTeamsState = 'loading'; // 'loading' | 'ready' | 'failed'
+    let captainView = null; // 'teams' | 'pick', chosen once the published teams have loaded
+    let teamsPlayingListOpen = false;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(text, icon = '✅') {
+      const toast = document.getElementById('toast-notification');
+      const tText = document.getElementById('toast-text');
+      const tIcon = document.getElementById('toast-icon');
+      if (!toast) return;
+      tText.textContent = text;
+      tIcon.textContent = icon;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function formatDisplayDate(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || '';
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString('en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC'
+      });
+    }
+
+    function getUpcomingSaturdayIso() {
+      const todayIso = (window.OWFC_AUTH && typeof OWFC_AUTH.getTodayLondonIso === 'function')
+        ? OWFC_AUTH.getTodayLondonIso()
+        : new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+      const [y, m, d] = todayIso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const dow = dt.getUTCDay(); // 0=Sun..6=Sat
+      const daysUntilSat = dow === 6 ? 0 : (6 - dow + 7) % 7;
+      const sat = new Date(Date.UTC(y, m - 1, d + daysUntilSat));
+      return sat.toISOString().slice(0, 10);
+    }
+
+    function populatePlayersDatalist() {
+      const dl = document.getElementById('owcc-players-datalist');
+      if (!dl) return;
+      const roster = Array.isArray(window.OWFC_DEFAULT_PLAYERS) ? window.OWFC_DEFAULT_PLAYERS : [];
+      const names = [...new Set(
+        roster
+          .map(p => (p && p.name ? String(p.name).trim() : ''))
+          .filter(n => n && n.toLowerCase() !== 'unsure')
+      )].sort((a, b) => a.localeCompare(b));
+      dl.innerHTML = names.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+    }
+
+    // --------------------------------------------------------
+    // AUTHENTICATION & ACCESS CONTROL
+    // --------------------------------------------------------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-toggle-btn');
+      if (!menu) return;
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+
+    // The next day with a match in the fixture list, or the coming Saturday if there is none
+    function getNextMatchDate() {
+      return getNextMatchDayFixtures()[0]?.iso || getUpcomingSaturdayIso();
+    }
+
+    function getNextMatchDayFixtures() {
+      const today = OWFC_AUTH.getTodayLondonIso();
+      const upcoming = (window.OWFC_2027_MATCHES || []).filter(m => m.iso >= today).sort((a, b) => a.iso.localeCompare(b.iso));
+      return upcoming.filter(m => m.iso === upcoming[0].iso)
+        .sort((a, b) => teamOrder(a.owTeam) - teamOrder(b.owTeam));
+    }
+
+    function teamOrder(team) {
+      const index = TEAM_FILTER_OPTIONS.indexOf(team);
+      return index === -1 ? 99 : index;
+    }
+
+    // --------------------------------------------------------
+    // CAPTAINS: PUBLISHED TEAMS OR PICKING TEAMS
+    // --------------------------------------------------------
+    function showCaptainView(view) {
+      captainView = view;
+      updateCaptainView();
+      window.scrollTo({ top: 0 });
+    }
+
+    function updateCaptainView() {
+      const canPost = OWFC_AUTH.isCaptainOrAdmin();
+      if (canPost && !captainView && publishedTeamsState !== 'loading') {
+        captainView = getActivePublishedSheets().length > 0 ? 'teams' : 'pick';
+      }
+      const picking = canPost && captainView === 'pick';
+      const tabs = document.getElementById('captain-tabs');
+      tabs.classList.toggle('hidden', !canPost);
+      tabs.classList.toggle('flex', canPost);
+      document.getElementById('pick-teams-panel').classList.toggle('hidden', !picking);
+      document.getElementById('view-published').classList.toggle('hidden', picking || (canPost && !captainView));
+
+      ['teams', 'pick'].forEach(name => {
+        const active = captainView === name;
+        const btn = document.getElementById(`captain-tab-${name}`);
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className = active
+          ? 'flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-[#111214] text-white border-2 border-[#F5C518] transition flex items-center justify-center gap-2 font-bold cursor-pointer'
+          : 'flex-1 sm:flex-none min-h-[44px] px-3 sm:px-5 py-2 rounded-xl bg-white text-[#3A3D44] border border-[#D6D6D0] hover:bg-[#FEF9C3] hover:text-[#111214] transition flex items-center justify-center gap-2 font-bold cursor-pointer';
+      });
+    }
+
+    function getActivePublishedSheets() {
+      return activeTeamSheets.filter(s => OWFC_AUTH.isTeamSheetActive(s));
+    }
+
+    function toggleTeamsPlayingList() {
+      teamsPlayingListOpen = !teamsPlayingListOpen;
+      renderStagingArea();
+    }
+
+    function updateHeaderBadge() {
+      if (!window.OWFC_AUTH) return;
+      OWFC_AUTH.paintHeaderBadge();
+      const signedIn = Boolean(OWFC_AUTH.currentUser);
+      ['portal-logout-btn', 'mobile-portal-logout-btn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle('hidden', !signedIn);
+      });
+    }
+
+    function updatePortalAccessUI() {
+      updateHeaderBadge();
+      const gate = document.getElementById('auth-gate');
+      const content = document.getElementById('portal-content');
+      const expiredBanner = document.getElementById('gate-session-expired');
+      const stagingView = document.getElementById('view-staging');
+      const postView = document.getElementById('view-post');
+      const emptyPostBtn = document.getElementById('empty-post-cta-btn');
+
+      const signedIn = Boolean(window.OWFC_AUTH && OWFC_AUTH.currentUser);
+      const pageActions = document.getElementById('page-actions');
+      pageActions.classList.toggle('hidden', !signedIn);
+      pageActions.classList.toggle('flex', signedIn);
+      const canPost = Boolean(signedIn && typeof OWFC_AUTH.isCaptainOrAdmin === 'function' && OWFC_AUTH.isCaptainOrAdmin());
+
+      if (!signedIn) {
+        if (window.OWFC_AUTH && OWFC_AUTH.sessionReady === false) {
+          if (gate) gate.classList.add('hidden');
+          if (content) content.classList.add('hidden');
+          return;
+        }
+        if (gate) gate.classList.remove('hidden');
+        if (content) content.classList.add('hidden');
+        if (expiredBanner) {
+          if (window.OWFC_AUTH && OWFC_AUTH.sessionExpired) expiredBanner.classList.remove('hidden');
+          else expiredBanner.classList.add('hidden');
+        }
+        return;
+      }
+
+      if (gate) gate.classList.add('hidden');
+      if (content) content.classList.remove('hidden');
+
+      if (stagingView) {
+        stagingView.classList.toggle('hidden', !canPost);
+        stagingView.classList.toggle('grid', canPost);
+      }
+      if (!canPost && postView) postView.classList.add('hidden');
+      if (emptyPostBtn) emptyPostBtn.classList.toggle('hidden', !canPost);
+
+      // Default Team Selector to Captain's primary team when blank form isn't currently editing
+      const editId = document.getElementById('ts-edit-id')?.value;
+      const teamSel = document.getElementById('ts-team');
+      if (canPost && !editId && teamSel && OWFC_AUTH.currentProfile?.primary_team) {
+        const pt = OWFC_AUTH.currentProfile.primary_team;
+        if (TEAM_FILTER_OPTIONS.includes(pt)) {
+          teamSel.value = pt;
+        }
+      }
+
+      renderPublishedTeamSheets();
+      if (canPost) {
+        updateStagingBadge();
+        renderStagingArea();
+      }
+      updateCaptainView();
+    }
+
+    function openTeamSheetEditor() {
+      const canPost = Boolean(window.OWFC_AUTH && OWFC_AUTH.isCaptainOrAdmin());
+      if (!canPost) {
+        showToast('🔒 Only Club Captains and Admins can draft or edit team sheets.', '🔒');
+        return;
+      }
+      const vPost = document.getElementById('view-post');
+      if (vPost) {
+        showCaptainView('pick');
+        vPost.classList.remove('hidden');
+        vPost.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Only fill in new sheets. A saved sheet keeps the venue its captain chose.
+        const isSavedSheet = Boolean(document.getElementById('ts-edit-id')?.value.trim());
+        if (!isSavedSheet && typeof autoFillFixtureDetails === 'function') autoFillFixtureDetails();
+        if (typeof renderAvailablePlayersPicker === 'function') renderAvailablePlayersPicker();
+      }
+    }
+
+    let tsFormDirty = false;
+    let centralAvailByDateCache = null;
+
+    function closeTeamSheetEditor(force = false) {
+      if (!force && tsFormDirty) {
+        if (!confirm('You have unsaved changes on this team sheet. Close without saving?')) {
+          return;
+        }
+      }
+      tsFormDirty = false;
+      const vPost = document.getElementById('view-post');
+      if (vPost) vPost.classList.add('hidden');
+    }
+
+    function cancelTeamSheetEditor() {
+      tsFormDirty = false;
+      resetTeamSheetForm();
+      closeTeamSheetEditor(true);
+    }
+
+    async function ensureCentralAvailabilityLoaded() {
+      if (centralAvailByDateCache) return centralAvailByDateCache;
+      try {
+        const token = await window.OWFC_AUTH?.getAccessToken?.().catch(() => '');
+        if (!token) return null;
+        const resp = await fetch('/api/availability', {
+          headers: { 'Authorization': `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        if (!resp.ok) return null;
+        const json = await resp.json();
+        const avail = json?.availability || {};
+        const rosterById = new Map();
+        (window.OWFC_SQUAD_ROSTER || []).forEach(p => {
+          if (p?.id && p?.name) rosterById.set(String(p.id), p.name);
+        });
+        const byDate = {};
+        const byDateName = {};
+        for (const [k, rec] of Object.entries(avail)) {
+          const dt = String(rec?.matchDate || '').trim();
+          const st = String(rec?.status || '').toLowerCase();
+          if (!dt || (st !== 'available' && st !== 'maybe' && st !== 'unavailable')) continue;
+          const pid = String(rec?.playerId || k.split('_')[0] || '').trim();
+          const name = rosterById.get(pid) || String(rec?.updatedBy || '').trim();
+          if (!name) continue;
+          if (!byDate[dt]) byDate[dt] = [];
+          if (!byDateName[dt]) byDateName[dt] = new Map();
+          const prev = byDateName[dt].get(name.toLowerCase());
+          if (!prev || st === 'available') {
+            byDateName[dt].set(name.toLowerCase(), st);
+          }
+          if (!byDate[dt].some(x => x.name.toLowerCase() === name.toLowerCase())) {
+            byDate[dt].push({ name, status: st });
+          }
+        }
+        centralAvailByDateCache = { byDate, byDateName };
+        return centralAvailByDateCache;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getPlayerAvailReplyForDate(playerName, matchDate) {
+      if (!centralAvailByDateCache || !matchDate || !playerName) return '';
+      const m = centralAvailByDateCache.byDateName?.[matchDate];
+      return m ? (m.get(String(playerName).trim().toLowerCase()) || '') : '';
+    }
+
+    async function renderAvailablePlayersPicker() {
+      const box = document.getElementById('ts-available-players-picker');
+      const chips = document.getElementById('ts-avail-picker-chips');
+      const countEl = document.getElementById('ts-avail-picker-count');
+      const matchDate = document.getElementById('ts-match-date')?.value?.trim();
+      if (!box || !chips || !matchDate) {
+        if (box) box.classList.add('hidden');
+        return;
+      }
+      const cache = await ensureCentralAvailabilityLoaded();
+      const list = (cache?.byDate?.[matchDate] || []).filter(p => p.status === 'available' || p.status === 'maybe');
+      if (list.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      list.sort((a, b) => (a.status === b.status ? a.name.localeCompare(b.name) : (a.status === 'available' ? -1 : 1)));
+      if (countEl) countEl.textContent = `${list.length} replied`;
+      chips.innerHTML = list.map(p => {
+        const cls = p.status === 'available'
+          ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+          : 'bg-amber-200 hover:bg-amber-300 text-amber-950';
+        const icon = p.status === 'available' ? '✅' : '🟡';
+        return `<button type="button" data-player-name="${escapeHtml(p.name)}" onclick="addAvailablePlayerToNextSlot(this.dataset.playerName)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${cls}">${icon} ${escapeHtml(p.name)}</button>`;
+      }).join('');
+      box.classList.remove('hidden');
+    }
+
+    function addAvailablePlayerToNextSlot(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return;
+      for (let i = 1; i <= 11; i++) {
+        const inp = document.getElementById(`ts-player-${i}`);
+        if (inp && inp.value.trim().toLowerCase() === clean.toLowerCase()) {
+          showToast(`${clean} is already in slot ${i}`, 'ℹ️');
+          return;
+        }
+      }
+      for (let i = 1; i <= 11; i++) {
+        const inp = document.getElementById(`ts-player-${i}`);
+        if (inp && !inp.value.trim()) {
+          inp.value = clean;
+          tsFormDirty = true;
+          updateSheetBuilderSummary();
+          return;
+        }
+      }
+      showToast('All 11 slots are filled.', '⚠️');
+    }
+
+    function autoFillFixtureDetails() {
+      const team = document.getElementById('ts-team')?.value?.trim();
+      const matchDate = document.getElementById('ts-match-date')?.value?.trim();
+      const oppInput = document.getElementById('ts-opposition');
+      if (!team || !matchDate || !Array.isArray(window.OWFC_MATCHES)) return;
+      const fx = window.OWFC_MATCHES.find(m => m.iso === matchDate && String(m.owTeam || '').toLowerCase() === team.toLowerCase());
+      if (!fx) return;
+      if (oppInput && (!oppInput.value.trim() || oppInput.dataset.autofilled === '1')) {
+        oppInput.value = fx.isHome ? (fx.awayTeam || fx.opp || '') : (fx.homeTeam || fx.opp || '');
+        oppInput.dataset.autofilled = '1';
+      }
+      let venueVal = 'Away';
+      if (fx.isHome) {
+        venueVal = (team === '3rd XI' || team === '4th XI' || /hawesdown/i.test(String(fx.ground || '')))
+          ? 'Home - Hawesdown Pitch'
+          : 'Home - Main Pitch';
+      }
+      const radio = document.querySelector(`input[name="ts-venue"][value="${venueVal}"]`);
+      if (radio) {
+        radio.checked = true;
+        if (typeof toggleAwayAddressField === 'function') toggleAwayAddressField();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const opp = document.getElementById('ts-opposition');
+      if (opp) opp.addEventListener('input', () => { opp.dataset.autofilled = '0'; });
+      const form = document.getElementById('team-sheet-form');
+      if (form) {
+        form.addEventListener('input', () => { tsFormDirty = true; });
+        form.addEventListener('change', () => { tsFormDirty = true; });
+      }
+    });
+
+    async function refreshAllTeamSheetsData() {
+      await loadPublishedTeamSheets({ silent: false });
+      if (window.OWFC_AUTH && typeof OWFC_AUTH.isCaptainOrAdmin === 'function' && OWFC_AUTH.isCaptainOrAdmin()) {
+        await loadStagedTeamSheets({ silent: true });
+      }
+    }
+
+    async function handleDirectSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('direct-email').value.trim();
+      const password = document.getElementById('direct-password').value;
+      const errEl = document.getElementById('direct-signin-error');
+      if (errEl) errEl.classList.add('hidden');
+
+      try {
+        await OWFC_AUTH.signIn(email, password);
+        updatePortalAccessUI();
+        await loadPublishedTeamSheets({ silent: true });
+        if (OWFC_AUTH.isCaptainOrAdmin()) {
+          await loadStagedTeamSheets({ silent: true });
+        }
+        showToast(`Welcome back, ${OWFC_AUTH.getUserName()}`);
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = '⚠️ ' + (err.message || 'Sign-in failed. Please check your credentials.');
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    async function handlePortalLogout() {
+      let confirmed = true;
+      if (typeof window.showArchitectConfirm === 'function') {
+        confirmed = await window.showArchitectConfirm(
+          'Are you sure you want to sign out of the Old Wilsonians Members Area?',
+          {
+            title: 'The Architect says...',
+            subtitle: 'Old Wilsonians FC',
+            okText: 'Yes, Sign Out',
+            cancelText: 'Cancel',
+            danger: true
+          }
+        );
+      }
+      if (!confirmed) return;
+      if (window.OWFC_AUTH) {
+        await OWFC_AUTH.signOut();
+      }
+      window.location.href = 'index.html';
+    }
+
+    // --------------------------------------------------------
+    // FILTERS
+    // --------------------------------------------------------
+
+    function setTeamFilter(teamFilter) {
+      activeTeamFilter = teamFilter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filterTeam === teamFilter) {
+          btn.className = 'filter-pill px-3.5 py-1.5 rounded-xl bg-owcc-navy text-white shadow-xs transition';
+        } else {
+          btn.className = 'filter-pill px-3.5 py-1.5 rounded-xl text-slate-600 hover:bg-slate-100 transition';
+        }
+      });
+      renderPublishedTeamSheets();
+    }
+
+    function matchesTeamFilter(sheetTeam, filter) {
+      if (filter === 'All Teams') return true;
+      const t = String(sheetTeam || '').trim();
+      if (filter === 'Sunday XIs') {
+        return t.toLowerCase().includes('sunday');
+      }
+      if (filter === 'Women & Girls / Midweek') {
+        return !['1st XI', '2nd XI', '3rd XI', '4th XI', '5th XI'].includes(t) && !t.toLowerCase().includes('sunday');
+      }
+      return t === filter;
+    }
+
+    // --------------------------------------------------------
+    // PUBLISHED TEAM SHEETS RENDERING & MANAGEMENT
+    // --------------------------------------------------------
+    async function loadPublishedTeamSheets({ silent = true } = {}) {
+      if (!window.OWFC_AUTH || typeof OWFC_AUTH.getActiveTeamSheets !== 'function') return;
+      const syncEl = document.getElementById('team-sheets-sync-status');
+      if (syncEl) syncEl.textContent = 'Loading teams…';
+
+      try {
+        const res = await OWFC_AUTH.getActiveTeamSheets();
+        activeTeamSheets = Array.isArray(res?.teamSheets) ? res.teamSheets : [];
+        publishedTeamsState = 'ready';
+        if (syncEl) {
+          const nowStr = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+          syncEl.textContent = `Up to date at ${nowStr}`;
+        }
+        renderPublishedTeamSheets();
+        updateCaptainView();
+        if (!silent) {
+          showToast('☁️ Refreshed published team sheets');
+        }
+      } catch (err) {
+        console.warn('Failed to fetch active team sheets:', err);
+        if (syncEl) syncEl.textContent = '⚠️ Could not load. Tap refresh.';
+        if (publishedTeamsState === 'loading') publishedTeamsState = 'failed';
+        renderPublishedTeamSheets();
+        updateCaptainView();
+        if (!silent) {
+          showToast('⚠️ Could not reach central server', '⚠️');
+        }
+      }
+    }
+
+    function renderVenueLineHtml(sheet) {
+      const vt = sheet.venueType;
+      if (vt === 'Home - Main Pitch') {
+        return `<span class="inline-flex items-center gap-1.5 font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg"><span>🏟️</span> <span>Home — Main Pitch (Hayes Hill)</span></span>`;
+      }
+      if (vt === 'Home - Hawesdown Pitch') {
+        return `<span class="inline-flex items-center gap-1.5 font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg"><span>🌿</span> <span>Home — Hawesdown Pitch</span></span>`;
+      }
+      const addr = String(sheet.awayAddress || '').trim();
+      const mapHref = addr ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}` : '';
+      return `
+        <div class="space-y-1">
+          <span class="inline-flex items-center gap-1.5 font-semibold text-sky-900 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg">
+            <span>🚗</span> <span>Away Ground</span>
+          </span>
+          ${addr ? `
+            <div class="text-xs text-slate-600 pl-1 flex flex-wrap items-center gap-2">
+              <span>📍 ${escapeHtml(addr)}</span>
+              <a href="${mapHref}" target="_blank" rel="noopener noreferrer" class="text-owcc-navy hover:text-amber-700 font-bold underline">View Map ↗</a>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderNoTeams(onlyFiltered) {
+      const failed = publishedTeamsState === 'failed';
+      const title = document.getElementById('published-empty-title');
+      const text = document.getElementById('published-empty-text');
+      const nextDay = document.getElementById('next-match-day');
+      nextDay.innerHTML = '';
+      if (failed || onlyFiltered) {
+        title.textContent = failed ? 'The teams could not be loaded' : 'That team is no longer published';
+        text.textContent = failed ? 'Check your connection, then tap refresh at the top of the page.' : 'Choose another team above.';
+        return;
+      }
+
+      const fixtures = getNextMatchDayFixtures();
+      title.textContent = 'No teams published yet';
+      text.textContent = fixtures.length ? 'Teams appear here as soon as the captains publish them.' : 'There are no more matches in the fixture list.';
+      if (!fixtures.length) return;
+      nextDay.innerHTML = `
+        <div class="text-sm font-bold text-owcc-navy pb-1">Next match day: ${escapeHtml(formatDisplayDate(fixtures[0].iso))}</div>
+        <ul class="divide-y divide-slate-100 border-y border-slate-100">
+          ${fixtures.map(m => `
+            <li class="py-2 flex items-baseline gap-3 text-sm">
+              <span class="w-24 shrink-0 font-bold text-slate-900">${escapeHtml(m.owTeam)}</span>
+              <span class="min-w-0 text-slate-700">v ${escapeHtml(m.opp)} <span class="text-slate-500">(${m.isHome ? 'home' : 'away'}, ${escapeHtml(m.time || '12:00')})</span></span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+    }
+
+    function renderPublishedTeamSheets() {
+      const grid = document.getElementById('published-sheets-grid');
+      const empty = document.getElementById('published-empty-state');
+      if (!grid || !empty) return;
+
+      const todayIso = (window.OWFC_AUTH && typeof OWFC_AUTH.getTodayLondonIso === 'function')
+        ? OWFC_AUTH.getTodayLondonIso()
+        : new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+
+      const myNameKey = (window.OWFC_AUTH && OWFC_AUTH.currentUser && typeof OWFC_AUTH.getUserName === 'function')
+        ? normalizeClientPlayerKey(OWFC_AUTH.getUserName())
+        : '';
+
+      // Render personal selection highlight across all active published XIs (supports unlinked/floating players too)
+      const myBanner = document.getElementById('my-selection-banner');
+      if (myBanner) {
+        const mySelectedSheets = myNameKey
+          ? activeTeamSheets.filter(s => {
+              if (window.OWFC_AUTH && typeof OWFC_AUTH.isTeamSheetActive === 'function' && !OWFC_AUTH.isTeamSheetActive(s, todayIso)) return false;
+              return (Array.isArray(s.players) ? s.players : []).some(p => normalizeClientPlayerKey(p?.name) === myNameKey);
+            })
+          : [];
+        if (mySelectedSheets.length > 0) {
+          myBanner.classList.remove('hidden');
+          myBanner.innerHTML = mySelectedSheets.map(s => `
+            <div class="rounded-2xl bg-[#3A3D44] text-white p-4 border-2 border-amber-400 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black uppercase tracking-wider">
+                  <span>✓</span> <span>Selected to Play</span>
+                </div>
+                <h3 class="compact-title font-bold">
+                  You are in the ${escapeHtml(s.team)} vs ${escapeHtml(s.opposition)}
+                </h3>
+                <div class="text-xs text-amber-200 font-semibold flex flex-wrap items-center gap-3">
+                  <span>📅 ${escapeHtml(formatDisplayDate(s.matchDate))}</span>
+                  <span>•</span>
+                  <span>📍 ${escapeHtml(s.venueType || 'Home - Main Pitch')}${s.venueType === 'Away' && s.awayAddress ? ` — ${escapeHtml(s.awayAddress)}` : ''}</span>
+                </div>
+                ${/* Nobody is alerted when a picked player changes their answer, so ask them to tell the captain */ s.matchDate >= todayIso ? `
+                  <p class="text-xs text-slate-200">
+                    <a href="availability.html?date=${encodeURIComponent(s.matchDate)}" class="inline-block py-1 font-bold text-white underline underline-offset-2">Can't play any more?</a>
+                    Tell your captain too.
+                  </p>
+                ` : ''}
+              </div>
+              ${s.venueType === 'Away' && s.awayAddress ? `
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.awayAddress)}" target="_blank" rel="noopener noreferrer" class="self-start sm:self-center px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs shrink-0 transition">
+                  🗺️ Open Map ↗
+                </a>
+              ` : ''}
+            </div>
+          `).join('');
+        } else {
+          // Match days are only shown once published, so this can't give an unpublished team away
+          const showNotPicked = getActivePublishedSheets().length > 0 && OWFC_AUTH.currentProfile?.role !== 'social' && !/social|parent/i.test(OWFC_AUTH.currentProfile?.primary_team || '');
+          myBanner.innerHTML = showNotPicked
+            ? '<p class="px-4 py-3 rounded-xl bg-slate-100 text-sm text-slate-700">Your name isn\'t on a team published so far.</p>'
+            : '';
+          myBanner.classList.toggle('hidden', !showNotPicked);
+        }
+      }
+
+      const filtered = activeTeamSheets.filter(s => {
+        if (window.OWFC_AUTH && typeof OWFC_AUTH.isTeamSheetActive === 'function') {
+          if (!OWFC_AUTH.isTeamSheetActive(s, todayIso)) return false;
+        }
+        return matchesTeamFilter(s.team, activeTeamFilter);
+      });
+      // Your own team first, then by match day and team
+      const hasMe = sheet => (sheet.players || []).some(p => myNameKey && normalizeClientPlayerKey(p?.name) === myNameKey);
+      filtered.sort((a, b) => hasMe(b) - hasMe(a) || String(a.matchDate).localeCompare(String(b.matchDate)) || teamOrder(a.team) - teamOrder(b.team));
+
+      // Only offer teams that are published, and only when there is a choice to make
+      const published = getActivePublishedSheets();
+      document.getElementById('team-filter-row').classList.toggle('hidden', published.length < 2);
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        btn.classList.toggle('hidden', !published.some(s => matchesTeamFilter(s.team, btn.dataset.filterTeam)));
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        empty.classList.toggle('hidden', publishedTeamsState === 'loading');
+        renderNoTeams(published.length > 0);
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      const canManage = Boolean(window.OWFC_AUTH && typeof OWFC_AUTH.isCaptainOrAdmin === 'function' && OWFC_AUTH.isCaptainOrAdmin());
+
+      grid.innerHTML = filtered.map(sheet => {
+        const players = (Array.isArray(sheet.players) ? sheet.players : []).filter(p => String(p?.name || '').trim());
+        const weekEndLabel = sheet.matchWeekEnd ? formatDisplayDate(sheet.matchWeekEnd) : '';
+        const pubTime = sheet.publishedAt
+          ? new Date(sheet.publishedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+          : '';
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-owcc-navy to-owcc-navylight text-white px-4 py-3 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
+                  ${escapeHtml(sheet.team)}
+                </span>
+                <span class="text-xs text-slate-200 font-semibold">📅 ${escapeHtml(formatDisplayDate(sheet.matchDate))}</span>
+              </div>
+              <h3 class="compact-title font-bold">v ${escapeHtml(sheet.opposition)}</h3>
+            </div>
+
+            <div class="p-4 space-y-3 flex-1">
+              <div class="text-xs">
+                ${renderVenueLineHtml(sheet)}
+              </div>
+
+              <div class="border border-slate-200 rounded-2xl overflow-hidden">
+                <div class="bg-slate-100 px-3.5 py-2 text-[11px] font-black uppercase tracking-wider text-slate-600 border-b border-slate-200">
+                  ${players.length === 11 ? 'Selected Playing XI' : `Selected Squad (${players.length}/11)`}
+                </div>
+                <ol class="divide-y divide-slate-100">
+                  ${players.map((p, idx) => {
+                    const isMe = Boolean(myNameKey && normalizeClientPlayerKey(p?.name) === myNameKey);
+                    return `
+                    <li class="px-3.5 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm ${isMe ? 'bg-amber-100/90' : (idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/40')}">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-5 h-5 rounded-full ${isMe ? 'bg-[#3A3D44] text-amber-300' : 'bg-slate-200 text-slate-700'} font-bold text-[11px] flex items-center justify-center shrink-0">${p.slot || (idx + 1)}</span>
+                        <span class="${isMe ? 'font-black text-[#111214]' : 'font-semibold text-slate-900'} break-words">${escapeHtml(p.name)}</span>
+                        ${isMe ? '<span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black shrink-0">You</span>' : ''}
+                      </div>
+                      <div class="flex items-center gap-1 shrink-0">
+                        ${p.isCaptain ? '<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 border border-blue-200 text-[10px] font-black">©️ Captain</span>' : ''}
+                        ${p.isWicketKeeper ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black">🧤 WK</span>' : ''}
+                      </div>
+                    </li>
+                  `;
+                  }).join('')}
+                </ol>
+              </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <div class="space-y-1">
+                <div>
+                  Published by <strong class="text-slate-700">${escapeHtml(sheet.publishedBy || 'Club Captain')}</strong>${pubTime ? ` • ${escapeHtml(pubTime)}` : ''}
+                </div>
+                ${weekEndLabel ? `<div>Shown until ${escapeHtml(weekEndLabel)}</div>` : ''}
+                ${canManage && sheet.lastPushSummary ? `
+                  <div class="text-[10px] font-semibold ${Number(sheet.lastPushSummary.delivered) > 0 ? 'text-emerald-700' : 'text-amber-800'}">
+                    ${escapeHtml(formatTeamSheetPushFeedback(sheet.lastPushSummary))}
+                  </div>
+                ` : ''}
+              </div>
+              ${canManage ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-sheet-id="${escapeHtml(sheet.id)}" onclick="notifyPublishedTeamSheet(this.dataset.sheetId, this)" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold transition">
+                    🔔 Send Alert
+                  </button>
+                  <button type="button" data-sheet-id="${escapeHtml(sheet.id)}" onclick="editPublishedTeamSheet(this.dataset.sheetId)" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-owcc-navy border border-slate-300 font-bold transition">
+                    ✏️ Edit
+                  </button>
+                  <button type="button" data-sheet-id="${escapeHtml(sheet.id)}" onclick="withdrawPublishedTeamSheet(this.dataset.sheetId)" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition">
+                    🗑️ Withdraw
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function formatTeamSheetPushFeedback(pushSummary) {
+      if (!pushSummary || typeof pushSummary !== 'object') {
+        return '⚠️ Push status unavailable';
+      }
+      if (pushSummary.error) {
+        return `⚠️ Push error: ${pushSummary.error}`;
+      }
+      if (pushSummary.configured === false || pushSummary.reason === 'vapid_not_configured') {
+        const hostName = pushSummary.host || window.location.hostname;
+        return `⚠️ Push not configured on ${hostName} (publish on owcc-website.pages.dev)`;
+      }
+      if (pushSummary.reason === 'no_matching_subscribers') {
+        return '⚠️ No devices subscribed to Team Sheets alerts';
+      }
+      const delivered = Number(pushSummary.delivered) || 0;
+      const targeted = Number(pushSummary.targeted) || 0;
+      if (delivered > 0) {
+        return `🔔 Push sent to ${delivered}/${targeted} device${delivered === 1 ? '' : 's'}`;
+      }
+      return `⚠️ Push delivered to 0/${targeted} device${targeted === 1 ? '' : 's'}`;
+    }
+
+    async function notifyPublishedTeamSheet(sheetId, btnEl) {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.isCaptainOrAdmin()) {
+        showToast('Access restricted to Captains and Admins.', '🔒');
+        return;
+      }
+      const origHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '⏳ Sending...';
+      }
+      try {
+        let res;
+        if (typeof OWFC_AUTH.notifyTeamSheet === 'function') {
+          res = await OWFC_AUTH.notifyTeamSheet(sheetId);
+        } else {
+          const reqHeaders = typeof OWFC_AUTH._getAdminRequestHeaders === 'function'
+            ? await OWFC_AUTH._getAdminRequestHeaders()
+            : { 'Content-Type': 'application/json' };
+          const resp = await fetch('/api/team-sheets', {
+            method: 'POST',
+            headers: reqHeaders,
+            body: JSON.stringify({ action: 'notify_team', id: String(sheetId) })
+          });
+          const json = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            throw new Error(json.error || `Push dispatch failed (${resp.status})`);
+          }
+          res = json;
+        }
+        if (Array.isArray(res?.teamSheets)) {
+          activeTeamSheets = res.teamSheets;
+        }
+        renderPublishedTeamSheets();
+        const rawMsg = formatTeamSheetPushFeedback(res?.pushSummary);
+        const icon = res?.pushSummary?.delivered > 0 ? '🔔' : '⚠️';
+        showToast(rawMsg.replace(/^[🔔⚠️]\s*/, ''), icon);
+      } catch (err) {
+        showToast(err.message || 'Failed to send team alert.', '⚠️');
+      } finally {
+        if (btnEl && btnEl.isConnected) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = origHtml || '🔔 Send Alert';
+        }
+      }
+    }
+
+    function editPublishedTeamSheet(sheetId) {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.isCaptainOrAdmin()) {
+        showToast('🔒 Access restricted to Captains and Admins.', '🔒');
+        return;
+      }
+      const sheet = activeTeamSheets.find(s => String(s.id) === String(sheetId));
+      if (!sheet) return;
+
+      populateBuilderFromSheet(sheet, 'published');
+      openTeamSheetEditor();
+    }
+
+    function populateBuilderFromSheet(sheet, mode = 'staged') {
+      const modeEl = document.getElementById('ts-form-mode');
+      if (modeEl) modeEl.value = mode;
+
+      document.getElementById('ts-edit-id').value = sheet?.id || '';
+      document.getElementById('ts-team').value = sheet?.team || '1st XI';
+      document.getElementById('ts-opposition').value = sheet?.opposition || '';
+      document.getElementById('ts-match-date').value = sheet?.matchDate || selectedStagingDate || getUpcomingSaturdayIso();
+
+      const targetVenue = sheet?.venueType || 'Home - Main Pitch';
+      document.querySelectorAll('input[name="ts-venue"]').forEach(r => {
+        r.checked = (r.value === targetVenue);
+      });
+      document.getElementById('ts-away-address').value = sheet?.awayAddress || '';
+      toggleAwayAddressField();
+      updateMatchWeekHint();
+
+      selectedCaptainSlot = null;
+      selectedWkSlot = null;
+
+      for (let i = 1; i <= 11; i++) {
+        const slotPlayer = (sheet?.players || []).find((p, idx) => (p.slot || idx + 1) === i) || (sheet?.players || [])[i - 1];
+        const input = document.getElementById(`ts-player-${i}`);
+        if (input) input.value = slotPlayer ? (slotPlayer.name || '') : '';
+        if (slotPlayer?.name && slotPlayer?.isCaptain) selectedCaptainSlot = i;
+        if (slotPlayer?.name && slotPlayer?.isWicketKeeper) selectedWkSlot = i;
+      }
+
+      refreshSlotMarkerButtons();
+      updateSheetBuilderSummary();
+      updateFormModeUI(sheet);
+    }
+
+    function openDraftBuilderFor(teamName = '', matchDate = '') {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.isCaptainOrAdmin()) {
+        showToast('🔒 Access restricted to Captains and Admins.', '🔒');
+        return;
+      }
+      const targetDate = matchDate || selectedStagingDate || getUpcomingSaturdayIso();
+      const chosenTeam = teamName && TEAM_FILTER_OPTIONS.includes(teamName)
+        ? teamName
+        : (OWFC_AUTH.currentProfile?.primary_team && TEAM_FILTER_OPTIONS.includes(OWFC_AUTH.currentProfile.primary_team)
+          ? OWFC_AUTH.currentProfile.primary_team
+          : '1st XI');
+
+      // If a staged sheet already exists for (chosenTeam, targetDate), open it for editing instead of overwriting
+      const existing = (stagedWorkspace?.sheets || []).find(
+        s => String(s.matchDate) === targetDate && String(s.team || '').toLowerCase() === chosenTeam.toLowerCase()
+      );
+      if (existing) {
+        editStagedTeamSheet(existing.id);
+        return;
+      }
+
+      resetTeamSheetForm();
+      const modeEl = document.getElementById('ts-form-mode');
+      if (modeEl) modeEl.value = 'staged';
+      document.getElementById('ts-team').value = chosenTeam;
+      document.getElementById('ts-match-date').value = targetDate;
+      updateMatchWeekHint();
+      updateFormModeUI(null);
+      openTeamSheetEditor();
+    }
+
+    function editStagedTeamSheet(sheetId) {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.isCaptainOrAdmin()) {
+        showToast('🔒 Access restricted to Captains and Admins.', '🔒');
+        return;
+      }
+      const sheet = (stagedWorkspace?.sheets || []).find(s => String(s.id) === String(sheetId));
+      if (!sheet) return;
+      populateBuilderFromSheet(sheet, 'staged');
+      openTeamSheetEditor();
+    }
+
+    function updateFormModeUI(sheet = null) {
+      const mode = document.getElementById('ts-form-mode')?.value || 'staged';
+      const editId = document.getElementById('ts-edit-id')?.value.trim();
+      const titleEl = document.getElementById('ts-builder-title');
+      const subtitleEl = document.getElementById('ts-builder-subtitle');
+      const banner = document.getElementById('editing-sheet-banner');
+      const bannerPrefix = document.getElementById('editing-sheet-mode-prefix');
+      const bannerLabel = document.getElementById('editing-sheet-label');
+      const submitBtn = document.getElementById('ts-submit-btn');
+      const helperEl = document.getElementById('ts-submit-helper');
+      const oppHint = document.getElementById('ts-opposition-req-hint');
+
+      if (mode === 'published') {
+        if (titleEl) titleEl.textContent = 'Edit Live Published Team Sheet';
+        if (subtitleEl) subtitleEl.textContent = 'Updating a live published team sheet keeps it visible in Members Area & Matchday Centre without sending a new push alert.';
+        if (oppHint) oppHint.textContent = '*';
+        if (helperEl) helperEl.innerHTML = 'Updates the live team sheet in <strong>Members Area → Team Sheets</strong> (push alerts are only sent on full matchday publication).';
+        if (submitBtn) submitBtn.innerHTML = '<span>💾</span> <span>Update Published Team Sheet</span>';
+        if (banner) {
+          banner.className = 'mt-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3 text-xs text-amber-950';
+          if (bannerPrefix) bannerPrefix.textContent = '✏️ Editing Published Team Sheet:';
+          if (bannerLabel && sheet) bannerLabel.textContent = `${sheet.team} vs ${sheet.opposition} (${formatDisplayDate(sheet.matchDate)})`;
+          banner.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (oppHint) oppHint.textContent = '(Required to agree)';
+      if (helperEl) helperEl.innerHTML = 'Saves to the private <strong>Staging Area</strong> where Captains &amp; Admins can rearrange players and agree teams before publishing together.';
+
+      if (editId) {
+        if (titleEl) titleEl.textContent = 'Edit Staged Team Sheet';
+        if (subtitleEl) subtitleEl.textContent = 'Adjust players, opposition, or venue in staging. Saving edits resets Captain agreement for this team so it can be freshly agreed.';
+        if (submitBtn) submitBtn.innerHTML = '<span>💾</span> <span>Update Staged Draft</span>';
+        if (banner) {
+          banner.className = 'mt-5 p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-3 text-xs text-indigo-950';
+          if (bannerPrefix) bannerPrefix.textContent = '🗂️ Editing Staged Draft (resets Captain agreement on save):';
+          if (bannerLabel && sheet) bannerLabel.textContent = `${sheet.team}${sheet.opposition ? ' vs ' + sheet.opposition : ''} (${formatDisplayDate(sheet.matchDate)})`;
+          banner.classList.remove('hidden');
+        }
+      } else {
+        if (titleEl) titleEl.textContent = 'Draft Team Sheet (Staging Area)';
+        if (subtitleEl) subtitleEl.textContent = 'Save to the Captain & Admin Staging Area. You can save partial squads and move players between teams before all Captains agree and publish together.';
+        if (submitBtn) submitBtn.innerHTML = '<span>🗂️</span> <span>Save to Staging Area</span>';
+        if (banner) banner.classList.add('hidden');
+      }
+    }
+
+    // --------------------------------------------------------
+    // STAGING AREA WORKFLOW (CAPTAINS & ADMINS ONLY)
+    // --------------------------------------------------------
+    function getDefaultStagingDate() {
+      const dates = getActiveStagingDates();
+      if (dates.length > 0) return dates[0];
+      return getNextMatchDate();
+    }
+
+    function getActiveStagingDates() {
+      const set = new Set();
+      Object.keys(stagedWorkspace?.matchDays || {}).forEach(d => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d)) set.add(d);
+      });
+      (stagedWorkspace?.sheets || []).forEach(s => {
+        if (s?.matchDate && /^\d{4}-\d{2}-\d{2}$/.test(s.matchDate)) set.add(s.matchDate);
+      });
+      return [...set].sort((a, b) => a.localeCompare(b));
+    }
+
+    function getExpectedTeamsForDate(matchDate) {
+      const list = stagedWorkspace?.matchDays?.[matchDate]?.expectedTeams;
+      if (!Array.isArray(list)) return [];
+      return [...list].sort((a, b) => {
+        const ia = TEAM_FILTER_OPTIONS.indexOf(a);
+        const ib = TEAM_FILTER_OPTIONS.indexOf(b);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+    }
+
+    function normalizeClientPlayerKey(name) {
+      return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+    }
+
+    function computeStagingDayConflicts(matchDate, expectedTeams) {
+      const expectedSet = new Set((expectedTeams || []).map(t => String(t || '').trim().toLowerCase()));
+      const sheetsForDate = (stagedWorkspace?.sheets || []).filter(s => String(s?.matchDate) === matchDate);
+      const scopedSheets = expectedSet.size > 0
+        ? sheetsForDate.filter(s => expectedSet.has(String(s?.team || '').trim().toLowerCase()))
+        : sheetsForDate;
+
+      const byPlayer = new Map();
+      const duplicateKeys = new Set();
+
+      scopedSheets.forEach(sheet => {
+        const seenInSheet = new Set();
+        (sheet.players || []).forEach(p => {
+          const raw = String(p?.name || '').trim();
+          const key = normalizeClientPlayerKey(raw);
+          if (!key) return;
+          if (seenInSheet.has(key)) {
+            duplicateKeys.add(key);
+          } else {
+            seenInSheet.add(key);
+          }
+          if (!byPlayer.has(key)) {
+            byPlayer.set(key, { playerName: raw, teams: [] });
+          }
+          byPlayer.get(key).teams.push(sheet.team);
+        });
+      });
+
+      const conflicts = [];
+      byPlayer.forEach((entry, key) => {
+        if (entry.teams.length > 1) {
+          duplicateKeys.add(key);
+          conflicts.push(entry);
+        }
+      });
+
+      return { conflicts, duplicateKeys };
+    }
+
+    function updateStagingBadge() {
+      const badge = document.getElementById('staging-tab-badge');
+      if (!badge) return;
+      const count = Array.isArray(stagedWorkspace?.sheets) ? stagedWorkspace.sheets.length : 0;
+      badge.textContent = String(count);
+      if (count > 0) badge.classList.remove('hidden');
+      else badge.classList.add('hidden');
+    }
+
+    async function loadStagedTeamSheets({ silent = true } = {}) {
+      if (!window.OWFC_AUTH || typeof OWFC_AUTH.isCaptainOrAdmin !== 'function' || !OWFC_AUTH.isCaptainOrAdmin()) return;
+      if (typeof OWFC_AUTH.getStagedTeamSheets !== 'function') return;
+      try {
+        const res = await OWFC_AUTH.getStagedTeamSheets();
+        if (res?.staged && typeof res.staged === 'object') {
+          stagedWorkspace = {
+            version: 1,
+            matchDays: res.staged.matchDays || {},
+            sheets: Array.isArray(res.staged.sheets) ? res.staged.sheets : []
+          };
+        }
+        const activeDates = getActiveStagingDates();
+        if (!selectedStagingDate || (activeDates.length > 0 && !activeDates.includes(selectedStagingDate) && !document.getElementById('staging-date-input')?.value)) {
+          selectedStagingDate = getDefaultStagingDate();
+        }
+        if (!selectedStagingDate) selectedStagingDate = getNextMatchDate();
+        updateStagingBadge();
+        renderStagingArea();
+        if (!silent) showToast('🗂️ Refreshed Staging Area');
+      } catch (err) {
+        console.warn('Failed to fetch staged team sheets:', err);
+        if (!silent) showToast('⚠️ ' + (err.message || 'Could not load Staging Area'), '⚠️');
+      }
+    }
+
+    function selectStagingDate(dateIso) {
+      if (!dateIso || !/^\d{4}-\d{2}-\d{2}$/.test(dateIso)) return;
+      selectedStagingDate = dateIso;
+      teamsPlayingListOpen = false;
+      const dateInput = document.getElementById('staging-date-input');
+      if (dateInput) dateInput.value = dateIso;
+      renderStagingArea();
+    }
+
+    function openSelectedStagingDateInput() {
+      const val = document.getElementById('staging-date-input')?.value.trim();
+      if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) {
+        showToast('Select a valid match date first.', '⚠️');
+        return;
+      }
+      selectStagingDate(val);
+    }
+
+    async function toggleExpectedTeamForDate(teamName) {
+      if (stagingBusy || !window.OWFC_AUTH?.isCaptainOrAdmin()) return;
+      if (!selectedStagingDate) selectedStagingDate = getDefaultStagingDate();
+      const current = getExpectedTeamsForDate(selectedStagingDate);
+      const exists = current.some(t => t.toLowerCase() === teamName.toLowerCase());
+      const next = exists
+        ? current.filter(t => t.toLowerCase() !== teamName.toLowerCase())
+        : [...current, teamName];
+
+      stagingBusy = true;
+      teamsPlayingListOpen = true;
+      renderStagingArea();
+      try {
+        const res = await OWFC_AUTH.setMatchDayExpectedTeams(selectedStagingDate, next);
+        if (res?.staged) stagedWorkspace = res.staged;
+        updateStagingBadge();
+        showToast(exists ? `Removed ${teamName} from ${formatDisplayDate(selectedStagingDate)}` : `Added ${teamName} to ${formatDisplayDate(selectedStagingDate)}`);
+      } catch (err) {
+        showToast(err.message || 'Could not update teams for date.', '⚠️');
+      } finally {
+        stagingBusy = false;
+        renderStagingArea();
+      }
+    }
+
+    async function removeStagedPlayerSlot(sheetId, slot) {
+      if (stagingBusy || !window.OWFC_AUTH?.isCaptainOrAdmin()) return;
+      stagingBusy = true;
+      renderStagingArea();
+      try {
+        const res = await OWFC_AUTH.removeStagedPlayer(sheetId, slot);
+        if (res?.staged) stagedWorkspace = res.staged;
+        updateStagingBadge();
+        const who = res?.removedPlayer || `Slot ${slot}`;
+        showToast(`Removed ${who} from ${res?.team || 'staged draft'}`, '🗑️');
+      } catch (err) {
+        showToast(err.message || 'Could not remove player.', '⚠️');
+      } finally {
+        stagingBusy = false;
+        renderStagingArea();
+      }
+    }
+
+    async function confirmShortSquadWithArchitect(contextMessage, okText = 'Yes, Continue') {
+      if (typeof window.showArchitectConfirm === 'function') {
+        return await window.showArchitectConfirm(contextMessage, {
+          title: 'The Architect says...',
+          subtitle: 'Old Wilsonians FC • Incomplete Squad Warning',
+          okText,
+          cancelText: 'Go Back',
+          danger: true
+        });
+      }
+      return confirm(contextMessage);
+    }
+
+    async function toggleStagedTeamApproval(sheetId, approve) {
+      if (stagingBusy || !window.OWFC_AUTH?.isCaptainOrAdmin()) return;
+
+      if (approve) {
+        const sheet = (stagedWorkspace?.sheets || []).find(s => String(s.id) === String(sheetId));
+        if (sheet) {
+          const filledCount = (sheet.players || []).filter(p => String(p?.name || '').trim()).length;
+          if (filledCount < 11) {
+            const proceed = await confirmShortSquadWithArchitect(
+              `Warning: ${sheet.team} only has ${filledCount} of 11 players selected. Are you sure you want to mark this short-handed team as agreed and ready for publication?`,
+              'Yes, Agree (< 11)'
+            );
+            if (!proceed) return;
+          }
+        }
+      }
+
+      stagingBusy = true;
+      renderStagingArea();
+      try {
+        const res = await OWFC_AUTH.setStagedTeamApproval(sheetId, approve);
+        if (res?.staged) stagedWorkspace = res.staged;
+        updateStagingBadge();
+        const tName = res?.stagedSheet?.team || 'Team';
+        showToast(approve ? `✅ ${tName} agreed & marked ready` : `↩️ ${tName} returned to draft`, approve ? '✅' : '↩️');
+      } catch (err) {
+        showToast(err.message || 'Could not update team agreement.', '⚠️');
+      } finally {
+        stagingBusy = false;
+        renderStagingArea();
+      }
+    }
+
+    async function deleteStagedTeamDraft(sheetId) {
+      if (stagingBusy || !window.OWFC_AUTH?.isCaptainOrAdmin()) return;
+      const sheet = (stagedWorkspace?.sheets || []).find(s => String(s.id) === String(sheetId));
+      if (!sheet) return;
+      const msg = `Delete the staged draft for ${sheet.team} (${formatDisplayDate(sheet.matchDate)})? Published sheets will not be affected.`;
+      let confirmed = false;
+      if (typeof window.showArchitectConfirm === 'function') {
+        confirmed = await window.showArchitectConfirm(msg, {
+          title: 'The Architect says...',
+          subtitle: 'Old Wilsonians FC • Delete Staged Draft',
+          okText: 'Yes, Delete Draft',
+          cancelText: 'Keep Draft',
+          danger: true
+        });
+      } else {
+        confirmed = confirm(msg);
+      }
+      if (!confirmed) return;
+
+      stagingBusy = true;
+      renderStagingArea();
+      try {
+        const res = await OWFC_AUTH.deleteStagedTeamSheet(sheetId);
+        if (res?.staged) stagedWorkspace = res.staged;
+        updateStagingBadge();
+        showToast(`Deleted staged draft for ${sheet.team}`, '🗑️');
+      } catch (err) {
+        showToast(err.message || 'Could not delete staged draft.', '⚠️');
+      } finally {
+        stagingBusy = false;
+        renderStagingArea();
+      }
+    }
+
+    async function handlePublishStagedMatchDay() {
+      if (stagingBusy || !window.OWFC_AUTH?.isCaptainOrAdmin()) return;
+      const matchDate = selectedStagingDate;
+      const expectedTeams = getExpectedTeamsForDate(matchDate);
+      if (expectedTeams.length === 0) return;
+
+      const sheetsOnDate = (stagedWorkspace?.sheets || []).filter(s => String(s.matchDate) === matchDate);
+      const shortTeams = [];
+      expectedTeams.forEach(teamName => {
+        const found = sheetsOnDate.find(s => String(s.team || '').toLowerCase() === teamName.toLowerCase());
+        const count = found ? (found.players || []).filter(p => String(p?.name || '').trim()).length : 0;
+        if (found && count < 11) {
+          shortTeams.push(`${teamName} (${count}/11)`);
+        }
+      });
+
+      let confirmed = false;
+      if (shortTeams.length > 0) {
+        confirmed = await confirmShortSquadWithArchitect(
+          `Warning: The following squad(s) have fewer than 11 players selected: ${shortTeams.join(', ')}. Publishing all ${expectedTeams.length} teams for ${formatDisplayDate(matchDate)} will make them live and send the push notification to members. Are you sure you want to publish?`,
+          'Yes, Publish Anyway'
+        );
+      } else {
+        const msg = `Publish all ${expectedTeams.length} agreed team sheets for ${formatDisplayDate(matchDate)} (${expectedTeams.join(', ')})? They will go live in Members Area & Matchday Centre and send the push notification to members.`;
+        if (typeof window.showArchitectConfirm === 'function') {
+          confirmed = await window.showArchitectConfirm(msg, {
+            title: 'The Architect says...',
+            subtitle: 'Old Wilsonians FC • Publish Matchday Teams',
+            okText: `Publish ${expectedTeams.length} Team${expectedTeams.length === 1 ? '' : 's'}`,
+            cancelText: 'Cancel',
+            danger: false
+          });
+        } else {
+          confirmed = confirm(msg);
+        }
+      }
+      if (!confirmed) return;
+
+      stagingBusy = true;
+      renderStagingArea();
+      try {
+        const res = await OWFC_AUTH.publishStagedMatchDay(matchDate, { sendPush: true });
+        if (Array.isArray(res?.teamSheets)) {
+          activeTeamSheets = res.teamSheets;
+        }
+        if (res?.staged) {
+          stagedWorkspace = res.staged;
+        }
+        selectedStagingDate = getDefaultStagingDate();
+        updateStagingBadge();
+        renderStagingArea();
+        renderPublishedTeamSheets();
+        setTeamFilter('All Teams');
+        if (window.refreshOwccTeamSheetsNav) window.refreshOwccTeamSheetsNav(true);
+        const pushNote = formatTeamSheetPushFeedback(res?.pushSummary);
+        showToast(`📢 Published ${expectedTeams.length} team sheet${expectedTeams.length === 1 ? '' : 's'} for ${formatDisplayDate(matchDate)}! • ${pushNote}`);
+        showCaptainView('teams');
+      } catch (err) {
+        showToast(err.message || 'Failed to publish matchday team sheets.', '⚠️');
+      } finally {
+        stagingBusy = false;
+        renderStagingArea();
+      }
+    }
+
+    function renderStagingArea() {
+      const view = document.getElementById('view-staging');
+      if (!view) return;
+      if (!selectedStagingDate) selectedStagingDate = getDefaultStagingDate();
+
+      const dateInput = document.getElementById('staging-date-input');
+      if (dateInput && dateInput.value !== selectedStagingDate) {
+        dateInput.value = selectedStagingDate;
+      }
+
+      // Build clickable date pills
+      const pillsEl = document.getElementById('staging-date-pills');
+      if (pillsEl) {
+        const allDates = new Set(getActiveStagingDates());
+        allDates.add(selectedStagingDate);
+        allDates.add(getNextMatchDate());
+        const sortedDates = [...allDates].sort((a, b) => a.localeCompare(b));
+        pillsEl.innerHTML = sortedDates.map(d => {
+          const isActive = d === selectedStagingDate;
+          const sheetsOnDate = (stagedWorkspace?.sheets || []).filter(s => String(s.matchDate) === d).length;
+          const expectedOnDate = getExpectedTeamsForDate(d).length;
+          const countHint = (sheetsOnDate || expectedOnDate) ? ` (${sheetsOnDate}/${expectedOnDate || '?'})` : '';
+          return `<button type="button" data-date="${escapeHtml(d)}" onclick="selectStagingDate(this.dataset.date)" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${isActive ? 'bg-owcc-navy text-white shadow-xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${escapeHtml(formatDisplayDate(d))}${escapeHtml(countHint)}</button>`;
+        }).join('');
+      }
+
+      const expectedTeams = getExpectedTeamsForDate(selectedStagingDate);
+      const expectedSet = new Set(expectedTeams.map(t => t.toLowerCase()));
+
+      const countPill = document.getElementById('staging-expected-count-pill');
+      if (countPill) {
+        countPill.textContent = expectedTeams.length ? `(${expectedTeams.length})` : '';
+      }
+
+      // Render Step 1 toggle pills
+      const teamPillsEl = document.getElementById('staging-expected-teams-pills');
+      if (teamPillsEl) {
+        // Once teams are ticked only those stay on show, until someone taps Change
+        const listOpen = teamsPlayingListOpen || expectedTeams.length === 0;
+        const toggle = document.getElementById('staging-teams-toggle');
+        toggle.classList.toggle('hidden', expectedTeams.length === 0);
+        toggle.textContent = listOpen ? 'Done' : 'Change';
+        toggle.setAttribute('aria-expanded', String(listOpen));
+        if (!listOpen) {
+          teamPillsEl.innerHTML = `<p class="text-sm text-slate-700">${escapeHtml(expectedTeams.join(', '))}</p>`;
+        } else teamPillsEl.innerHTML = TEAM_FILTER_OPTIONS.map(team => {
+          const checked = expectedSet.has(team.toLowerCase());
+          return `
+            <button
+              type="button"
+              data-team="${escapeHtml(team)}"
+              onclick="toggleExpectedTeamForDate(this.dataset.team)"
+              ${stagingBusy ? 'disabled' : ''}
+              class="px-3 py-1.5 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 ${checked
+                ? 'bg-owcc-navy text-white border-owcc-navy shadow-xs'
+                : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-300'}"
+            >
+              <span>${checked ? '☑️' : '⬜'}</span>
+              <span>${escapeHtml(team)}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const noTeamsWarn = document.getElementById('staging-no-teams-warning');
+      if (noTeamsWarn) noTeamsWarn.classList.toggle('hidden', expectedTeams.length > 0);
+
+      // Compute readiness & conflicts
+      const { conflicts, duplicateKeys } = computeStagingDayConflicts(selectedStagingDate, expectedTeams);
+      const conflictsBanner = document.getElementById('staging-conflicts-banner');
+      const conflictsList = document.getElementById('staging-conflicts-list');
+      if (conflictsBanner && conflictsList) {
+        if (conflicts.length > 0) {
+          conflictsList.textContent = conflicts.map(c => `${c.playerName} appears in: ${c.teams.join(' & ')}`).join(' • ');
+          conflictsBanner.classList.remove('hidden');
+        } else {
+          conflictsBanner.classList.add('hidden');
+        }
+      }
+
+      const sheetsOnDate = (stagedWorkspace?.sheets || []).filter(s => String(s.matchDate) === selectedStagingDate);
+      let agreedCount = 0;
+      const incompleteOrMissing = [];
+      const awaitingAgreement = [];
+
+      const summaryPills = expectedTeams.map(teamName => {
+        const sheet = sheetsOnDate.find(s => String(s.team || '').toLowerCase() === teamName.toLowerCase());
+        if (!sheet) {
+          incompleteOrMissing.push(teamName);
+          return `<span class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 font-semibold">⬜ ${escapeHtml(teamName)}: Not drafted</span>`;
+        }
+        const filled = (sheet.players || []).filter(p => String(p?.name || '').trim()).length;
+        const hasOpp = Boolean(String(sheet.opposition || '').trim());
+        const hasCap = (sheet.players || []).some(p => String(p?.name || '').trim() && Boolean(p?.isCaptain));
+        const hasWk = (sheet.players || []).some(p => String(p?.name || '').trim() && Boolean(p?.isWicketKeeper));
+        if (sheet.captainApproved && filled >= 1 && hasOpp && hasCap && hasWk) {
+          agreedCount++;
+          const sizeTag = filled < 11 ? ` (${filled}/11)` : '';
+          return `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-bold">✅ ${escapeHtml(teamName)}: Agreed${escapeHtml(sizeTag)}</span>`;
+        }
+        if (!hasOpp || filled < 1 || !hasCap || !hasWk) {
+          const issues = [];
+          if (filled < 1) issues.push('no players');
+          if (!hasOpp) issues.push('no opp');
+          if (!hasCap) issues.push('no C');
+          if (!hasWk) issues.push('no WK');
+          incompleteOrMissing.push(`${teamName} (${issues.join(', ')})`);
+          return `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold">⏳ ${escapeHtml(teamName)}: ${escapeHtml(issues.join(' • ') || `${filled}/11`)}</span>`;
+        }
+        awaitingAgreement.push(teamName);
+        return `<span class="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 font-semibold">🟡 ${escapeHtml(teamName)}: Needs Agreement${filled < 11 ? ` (${filled}/11)` : ''}</span>`;
+      });
+
+      const progressPill = document.getElementById('staging-progress-pill');
+      if (progressPill) {
+        progressPill.textContent = `${agreedCount} / ${expectedTeams.length} Agreed`;
+      }
+      const summaryBar = document.getElementById('staging-day-summary-bar');
+      if (summaryBar) {
+        summaryBar.innerHTML = expectedTeams.length > 0
+          ? summaryPills.join('')
+          : '<span class="text-slate-400 italic">No playing teams selected for this date yet.</span>';
+      }
+
+      const canPublishDay = (
+        !stagingBusy &&
+        expectedTeams.length > 0 &&
+        agreedCount === expectedTeams.length &&
+        incompleteOrMissing.length === 0 &&
+        awaitingAgreement.length === 0 &&
+        conflicts.length === 0
+      );
+
+      const pubBtn = document.getElementById('staging-publish-day-btn');
+      const pubBtnLabel = document.getElementById('staging-publish-btn-label');
+      const pubHint = document.getElementById('staging-publish-hint');
+      if (pubBtn) pubBtn.disabled = !canPublishDay;
+      if (pubBtnLabel) {
+        pubBtnLabel.textContent = `Publish All ${expectedTeams.length || ''} Team${expectedTeams.length === 1 ? '' : 's'} for ${formatDisplayDate(selectedStagingDate)}`.replace(/\s+/g, ' ');
+      }
+      if (pubHint) {
+        if (expectedTeams.length === 0) {
+          pubHint.textContent = 'Tick which teams are playing above before teams can be agreed or published.';
+          pubHint.className = 'text-[11px] text-slate-300';
+        } else if (conflicts.length > 0) {
+          pubHint.textContent = 'Resolve duplicate player selections across squads before publishing.';
+          pubHint.className = 'text-[11px] text-rose-300 font-bold';
+        } else if (incompleteOrMissing.length > 0) {
+          pubHint.textContent = `Waiting on squads: ${incompleteOrMissing.join(', ')}`;
+          pubHint.className = 'text-[11px] text-amber-300 font-semibold';
+        } else if (awaitingAgreement.length > 0) {
+          pubHint.textContent = `Ready for Captain/Admin agreement: ${awaitingAgreement.join(', ')}`;
+          pubHint.className = 'text-[11px] text-sky-300 font-semibold';
+        } else {
+          pubHint.textContent = 'All teams agreed and verified — click to publish all squads together!';
+          pubHint.className = 'text-[11px] text-emerald-300 font-bold';
+        }
+      }
+
+      // Render team cards
+      const grid = document.getElementById('staging-cards-grid');
+      if (!grid) return;
+
+      const cardsHtml = [];
+      expectedTeams.forEach(teamName => {
+        const sheet = sheetsOnDate.find(s => String(s.team || '').toLowerCase() === teamName.toLowerCase());
+        if (!sheet) {
+          cardsHtml.push(`
+            <article class="bg-white rounded-3xl border-2 border-dashed border-slate-300 p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[240px]">
+              <div class="w-11 h-11 rounded-2xl bg-slate-100 flex items-center justify-center text-xl">📝</div>
+              <div>
+                <h3 class="font-heritage font-bold text-xl text-owcc-navy">${escapeHtml(teamName)}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Ticked as playing on ${escapeHtml(formatDisplayDate(selectedStagingDate))}, not yet drafted.</p>
+              </div>
+              <button
+                type="button"
+                data-team="${escapeHtml(teamName)}"
+                data-date="${escapeHtml(selectedStagingDate)}"
+                onclick="openDraftBuilderFor(this.dataset.team, this.dataset.date)"
+                class="px-4 py-2 rounded-xl bg-owcc-navy hover:bg-owcc-navylight text-white text-xs font-bold shadow-xs transition cursor-pointer"
+              >
+                ✏️ Draft ${escapeHtml(teamName)} Sheet
+              </button>
+            </article>
+          `);
+        } else {
+          cardsHtml.push(renderStagedTeamCardHtml(sheet, { isExpected: true, expectedTeams, duplicateKeys }));
+        }
+      });
+
+      // Also show any drafted sheets on this date not ticked in expectedTeams
+      sheetsOnDate
+        .filter(s => !expectedSet.has(String(s.team || '').trim().toLowerCase()))
+        .forEach(extraSheet => {
+          cardsHtml.push(renderStagedTeamCardHtml(extraSheet, { isExpected: false, expectedTeams, duplicateKeys }));
+        });
+
+      if (cardsHtml.length === 0) {
+        grid.innerHTML = `
+          <div class="xl:col-span-2 bg-white rounded-2xl border border-dashed border-slate-300 p-6 lg:p-12 text-center space-y-2">
+            <h3 class="compact-title text-owcc-navy">No teams drafted yet for ${escapeHtml(formatDisplayDate(selectedStagingDate))}</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              Tick the teams playing on this day, then draft each squad here.
+            </p>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = cardsHtml.join('');
+      }
+    }
+
+    function renderStagedTeamCardHtml(sheet, { isExpected, expectedTeams, duplicateKeys }) {
+      const players = Array.isArray(sheet.players) ? sheet.players : [];
+      const filledCount = players.filter(p => String(p?.name || '').trim()).length;
+      const hasOpp = Boolean(String(sheet.opposition || '').trim());
+      const hasCap = players.some(p => String(p?.name || '').trim() && Boolean(p?.isCaptain));
+      const hasWk = players.some(p => String(p?.name || '').trim() && Boolean(p?.isWicketKeeper));
+      const seenHere = new Set();
+      const sheetWithinDupes = new Set();
+      players.forEach(p => {
+        const k = normalizeClientPlayerKey(p?.name);
+        if (!k) return;
+        if (seenHere.has(k)) sheetWithinDupes.add(k);
+        seenHere.add(k);
+      });
+
+      const hasSheetConflicts = sheetWithinDupes.size > 0 || players.some(p => {
+        const k = normalizeClientPlayerKey(p?.name);
+        return k && duplicateKeys.has(k);
+      });
+
+      const canAgree = !stagingBusy && isExpected && filledCount >= 1 && hasOpp && hasCap && hasWk && !hasSheetConflicts;
+      let agreeBlockReason = '';
+      if (!isExpected) agreeBlockReason = 'Tick this team in Step 1 first';
+      else if (!hasOpp) agreeBlockReason = 'Enter opposition name first';
+      else if (filledCount < 1) agreeBlockReason = 'Enter at least one player first';
+      else if (!hasCap && !hasWk) agreeBlockReason = 'Select a Captain & Wicket Keeper via Edit XI first';
+      else if (!hasCap) agreeBlockReason = 'Select a Captain (©️ C) via Edit XI first';
+      else if (!hasWk) agreeBlockReason = 'Select a Wicket Keeper (🧤 WK) via Edit XI first';
+      else if (hasSheetConflicts) agreeBlockReason = 'Resolve duplicate player clash first';
+
+      const statusBadge = sheet.captainApproved
+        ? `<span class="px-2.5 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/50 text-emerald-100 text-[11px] font-black">✅ Agreed by ${escapeHtml(sheet.approvedBy || 'Captain')}</span>`
+        : (!isExpected
+          ? `<span class="px-2.5 py-1 rounded-full bg-slate-500/30 border border-slate-300/40 text-slate-200 text-[11px] font-bold">Not ticked as playing</span>`
+          : `<span class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[11px] font-bold">⏳ Pending Agreement (${filledCount}/11)</span>`);
+
+      const playersListHtml = Array.from({ length: 11 }, (_, idx) => {
+        const slotNum = idx + 1;
+        const p = players.find(item => Number(item?.slot) === slotNum) || players[idx] || {};
+        const name = String(p?.name || '').trim();
+        const key = normalizeClientPlayerKey(name);
+        const isClash = Boolean(key && (duplicateKeys.has(key) || sheetWithinDupes.has(key)));
+
+        return `
+          <li class="px-3 py-2 text-xs ${isClash ? 'bg-rose-50/70' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-5 h-5 rounded-md ${name ? 'bg-slate-200/80 text-owcc-navy' : 'bg-slate-100 text-slate-400'} font-bold text-[11px] flex items-center justify-center shrink-0">${slotNum}</span>
+                ${name
+                  ? `<div class="min-w-0">
+                      <div class="font-semibold ${isClash ? 'text-rose-800' : 'text-slate-900'} break-words">${escapeHtml(name)}</div>
+                      ${(() => {
+                        const rep = getPlayerAvailReplyForDate(name, sheet.matchDate);
+                        if (rep === 'available') return '<div class="text-[10px] font-bold text-emerald-700">Available</div>';
+                        if (rep === 'maybe') return '<div class="text-[10px] font-bold text-amber-700">Maybe</div>';
+                        if (rep === 'unavailable') return '<div class="text-[10px] font-bold text-rose-700">Unavailable</div>';
+                        return '';
+                      })()}
+                    </div>`
+                  : `<span class="italic text-slate-400">Open slot</span>`}
+                ${p?.isCaptain ? '<span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-900 text-[10px] font-black shrink-0">(C)</span>' : ''}
+                ${p?.isWicketKeeper ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 text-[10px] font-black shrink-0">(WK)</span>' : ''}
+                ${isClash ? '<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-black shrink-0">Clash</span>' : ''}
+              </div>
+              ${name ? `
+                <button
+                  type="button"
+                  data-sheet-id="${escapeHtml(sheet.id)}"
+                  data-slot="${slotNum}"
+                  onclick="removeStagedPlayerSlot(this.dataset.sheetId, Number(this.dataset.slot))"
+                  ${stagingBusy ? 'disabled' : ''}
+                  class="w-6 h-6 rounded-md border border-slate-200 hover:border-rose-300 bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 text-xs font-black flex items-center justify-center transition shrink-0 cursor-pointer disabled:opacity-40"
+                  title="Remove player"
+                  aria-label="Remove ${escapeHtml(name)}"
+                >
+                  ✕
+                </button>
+              ` : ''}
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      return `
+        <article class="bg-white rounded-3xl border ${sheet.captainApproved ? 'border-emerald-300' : 'border-slate-200'} shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r from-owcc-navy to-owcc-navylight text-white p-4 sm:p-5 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-black uppercase tracking-wider text-amber-300">Staged Draft • ${escapeHtml(sheet.venueType || 'Home - Main Pitch')}</div>
+                <h3 class="font-heritage font-bold text-xl leading-tight">${escapeHtml(sheet.team)} ${hasOpp ? `vs ${escapeHtml(sheet.opposition)}` : '<span class="text-amber-200 text-sm font-sans">(Opposition TBC)</span>'}</h3>
+              </div>
+              ${statusBadge}
+            </div>
+          </div>
+
+          <div class="p-4 flex-1">
+            <ol class="divide-y divide-slate-100 border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/40">
+              ${playersListHtml}
+            </ol>
+          </div>
+
+          <div class="px-4 py-3.5 bg-slate-50 border-t border-slate-100 space-y-2">
+            ${filledCount >= 1 && filledCount < 11 ? `<div class="text-[11px] font-semibold text-amber-800">⚠️ Short-handed squad (${filledCount}/11 players selected)</div>` : ''}
+            ${agreeBlockReason && !sheet.captainApproved ? `<div class="text-[11px] font-semibold text-amber-800">ℹ️ ${escapeHtml(agreeBlockReason)}</div>` : ''}
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-sheet-id="${escapeHtml(sheet.id)}" onclick="editStagedTeamSheet(this.dataset.sheetId)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-owcc-navy font-bold transition cursor-pointer">
+                  ✏️ Edit XI
+                </button>
+                <button type="button" data-sheet-id="${escapeHtml(sheet.id)}" onclick="deleteStagedTeamDraft(this.dataset.sheetId)" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold transition cursor-pointer">
+                  🗑️ Delete
+                </button>
+              </div>
+              ${sheet.captainApproved ? `
+                <button type="button" data-sheet-id="${escapeHtml(sheet.id)}" onclick="toggleStagedTeamApproval(this.dataset.sheetId, false)" ${stagingBusy ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-bold transition cursor-pointer">
+                  ↩️ Un-agree
+                </button>
+              ` : `
+                <button type="button" data-sheet-id="${escapeHtml(sheet.id)}" onclick="toggleStagedTeamApproval(this.dataset.sheetId, true)" ${canAgree ? '' : 'disabled'} class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold shadow-xs transition cursor-pointer">
+                  ✅ Agree &amp; Mark Ready
+                </button>
+              `}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    async function withdrawPublishedTeamSheet(sheetId) {
+      if (!window.OWFC_AUTH || !OWFC_AUTH.isCaptainOrAdmin()) {
+        showToast('🔒 Access restricted to Captains and Admins.', '🔒');
+        return;
+      }
+      const sheet = activeTeamSheets.find(s => String(s.id) === String(sheetId));
+      if (!sheet) return;
+
+      let confirmed = false;
+      const msg = `Withdraw the published team sheet for ${sheet.team} vs ${sheet.opposition}? It will be removed from the Members Area and Matchday Centre.`;
+      if (typeof window.showArchitectConfirm === 'function') {
+        confirmed = await window.showArchitectConfirm(msg, {
+          title: 'The Architect says...',
+          subtitle: 'Old Wilsonians FC • Withdraw Team Sheet',
+          okText: 'Yes, Withdraw',
+          cancelText: 'Keep Published',
+          danger: true
+        });
+      } else {
+        confirmed = confirm(msg);
+      }
+      if (!confirmed) return;
+
+      try {
+        const res = await OWFC_AUTH.deleteTeamSheet(sheet.id);
+        activeTeamSheets = Array.isArray(res?.teamSheets) ? res.teamSheets : activeTeamSheets.filter(s => s.id !== sheet.id);
+        renderPublishedTeamSheets();
+        if (window.refreshOwccTeamSheetsNav) window.refreshOwccTeamSheetsNav(true);
+        showToast(`Withdrew ${sheet.team} team sheet`, '🗑️');
+      } catch (err) {
+        showToast('⚠️ ' + (err.message || 'Could not withdraw team sheet'), '⚠️');
+      }
+    }
+
+    // --------------------------------------------------------
+    // 11-SLOT TEAM SHEET BUILDER & PUBLISH HANDLERS
+    // --------------------------------------------------------
+    function renderBlankTeamSlots() {
+      const container = document.getElementById('ts-slots-container');
+      if (!container) return;
+
+      let html = '';
+      for (let i = 1; i <= 11; i++) {
+        html += `
+          <div class="flex items-center gap-2 sm:gap-3 p-2 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white transition">
+            <span class="w-7 h-7 rounded-lg bg-owcc-navy text-white font-bold text-xs flex items-center justify-center shrink-0">${i}</span>
+            <input 
+              type="text" 
+              id="ts-player-${i}" 
+              list="owcc-players-datalist"
+              maxlength="80"
+              placeholder="Type player ${i} name..."
+              oninput="updateSheetBuilderSummary()"
+              class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none"
+            >
+            <button 
+              type="button" 
+              id="ts-cap-btn-${i}"
+              data-role="captain"
+              onclick="toggleSlotCaptain(${i})"
+              class="px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-500 text-xs font-bold transition shrink-0 cursor-pointer"
+              title="Mark as Captain"
+            >
+              ©️ C
+            </button>
+            <button 
+              type="button" 
+              id="ts-wk-btn-${i}"
+              data-role="wk"
+              onclick="toggleSlotWk(${i})"
+              class="px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 text-xs font-bold transition shrink-0 cursor-pointer"
+              title="Mark as Wicket Keeper"
+            >
+              🧤 WK
+            </button>
+            <button
+              type="button"
+              onclick="clearBuilderSlot(${i})"
+              class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-300 text-slate-400 hover:text-rose-600 text-xs font-black flex items-center justify-center transition shrink-0 cursor-pointer"
+              title="Remove player from slot ${i}"
+              aria-label="Remove player from slot ${i}"
+            >
+              ✕
+            </button>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+      refreshSlotMarkerButtons();
+      updateSheetBuilderSummary();
+    }
+
+    function clearBuilderSlot(slot) {
+      const input = document.getElementById(`ts-player-${slot}`);
+      if (input) input.value = '';
+      if (selectedCaptainSlot === slot) selectedCaptainSlot = null;
+      if (selectedWkSlot === slot) selectedWkSlot = null;
+      refreshSlotMarkerButtons();
+      updateSheetBuilderSummary();
+    }
+
+    function toggleSlotCaptain(slot) {
+      selectedCaptainSlot = (selectedCaptainSlot === slot) ? null : slot;
+      refreshSlotMarkerButtons();
+      updateSheetBuilderSummary();
+    }
+
+    function toggleSlotWk(slot) {
+      selectedWkSlot = (selectedWkSlot === slot) ? null : slot;
+      refreshSlotMarkerButtons();
+      updateSheetBuilderSummary();
+    }
+
+    function refreshSlotMarkerButtons() {
+      for (let i = 1; i <= 11; i++) {
+        const capBtn = document.getElementById(`ts-cap-btn-${i}`);
+        const wkBtn = document.getElementById(`ts-wk-btn-${i}`);
+        if (capBtn) {
+          if (selectedCaptainSlot === i) {
+            capBtn.className = 'px-2.5 py-2 rounded-lg border border-blue-400 bg-blue-600 text-white text-xs font-black shadow-xs transition shrink-0 cursor-pointer';
+          } else {
+            capBtn.className = 'px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 text-slate-500 text-xs font-bold transition shrink-0 cursor-pointer';
+          }
+        }
+        if (wkBtn) {
+          if (selectedWkSlot === i) {
+            wkBtn.className = 'px-2.5 py-2 rounded-lg border border-amber-500 bg-amber-400 text-slate-950 text-xs font-black shadow-xs transition shrink-0 cursor-pointer';
+          } else {
+            wkBtn.className = 'px-2.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-amber-50 text-slate-500 text-xs font-bold transition shrink-0 cursor-pointer';
+          }
+        }
+      }
+    }
+
+    function updateSheetBuilderSummary() {
+      const el = document.getElementById('ts-builder-summary');
+      if (!el) return;
+
+      let filled = 0;
+      for (let i = 1; i <= 11; i++) {
+        const val = document.getElementById(`ts-player-${i}`)?.value.trim();
+        if (val) filled++;
+      }
+
+      const capName = selectedCaptainSlot
+        ? (document.getElementById(`ts-player-${selectedCaptainSlot}`)?.value.trim() || `Slot ${selectedCaptainSlot}`)
+        : 'None';
+      const wkName = selectedWkSlot
+        ? (document.getElementById(`ts-player-${selectedWkSlot}`)?.value.trim() || `Slot ${selectedWkSlot}`)
+        : 'None';
+
+      el.textContent = `${filled}/11 players entered • Captain: ${capName} • WK: ${wkName}`;
+    }
+
+    function toggleAwayAddressField() {
+      const venue = document.querySelector('input[name="ts-venue"]:checked')?.value;
+      const group = document.getElementById('ts-away-address-group');
+      if (!group) return;
+      if (venue === 'Away') group.classList.remove('hidden');
+      else group.classList.add('hidden');
+    }
+
+    function updateMatchWeekHint() {
+      const hint = document.getElementById('ts-matchweek-hint');
+      const dateVal = document.getElementById('ts-match-date')?.value;
+      if (!hint || !dateVal) return;
+
+      const weekEnd = (window.OWFC_AUTH && typeof OWFC_AUTH.getMatchWeekEndSundayIso === 'function')
+        ? OWFC_AUTH.getMatchWeekEndSundayIso(dateVal)
+        : null;
+      if (!weekEnd) {
+        hint.textContent = '';
+        return;
+      }
+      hint.textContent = `Will remain visible until Sunday ${formatDisplayDate(weekEnd).replace(/^[A-Za-z]+,?\s*/, '')} (end of match week)`;
+    }
+
+    function resetTeamSheetForm() {
+      const modeEl = document.getElementById('ts-form-mode');
+      if (modeEl) modeEl.value = 'staged';
+      document.getElementById('ts-edit-id').value = '';
+      document.getElementById('ts-opposition').value = '';
+      document.getElementById('ts-match-date').value = selectedStagingDate || getUpcomingSaturdayIso();
+      document.getElementById('ts-away-address').value = '';
+      const mainRadio = document.querySelector('input[name="ts-venue"][value="Home - Main Pitch"]');
+      if (mainRadio) mainRadio.checked = true;
+      toggleAwayAddressField();
+      updateMatchWeekHint();
+
+      selectedCaptainSlot = null;
+      selectedWkSlot = null;
+      for (let i = 1; i <= 11; i++) {
+        const input = document.getElementById(`ts-player-${i}`);
+        if (input) input.value = '';
+      }
+      refreshSlotMarkerButtons();
+      updateSheetBuilderSummary();
+
+      const errEl = document.getElementById('ts-form-error');
+      const banner = document.getElementById('editing-sheet-banner');
+      if (errEl) errEl.classList.add('hidden');
+      if (banner) banner.classList.add('hidden');
+      updateFormModeUI(null);
+    }
+
+    async function handlePublishTeamSheet(e) {
+      e.preventDefault();
+      if (!window.OWFC_AUTH || !OWFC_AUTH.isCaptainOrAdmin()) {
+        showToast('🔒 Only Captains and Admins can manage team sheets.', '🔒');
+        return;
+      }
+
+      const errEl = document.getElementById('ts-form-error');
+      const submitBtn = document.getElementById('ts-submit-btn');
+      if (errEl) errEl.classList.add('hidden');
+
+      const mode = document.getElementById('ts-form-mode')?.value || 'staged';
+      const team = document.getElementById('ts-team').value.trim();
+      const opposition = document.getElementById('ts-opposition').value.trim();
+      const matchDate = document.getElementById('ts-match-date').value.trim();
+      const venueType = document.querySelector('input[name="ts-venue"]:checked')?.value || 'Home - Main Pitch';
+      const awayAddress = venueType === 'Away' ? document.getElementById('ts-away-address').value.trim() : '';
+      const editId = document.getElementById('ts-edit-id').value.trim();
+
+      if (mode === 'published' && !opposition) {
+        if (errEl) {
+          errEl.textContent = 'Opposition team name is required when updating a published team sheet.';
+          errEl.classList.remove('hidden');
+        }
+        document.getElementById('ts-opposition')?.focus();
+        return;
+      }
+
+      const players = [];
+      for (let i = 1; i <= 11; i++) {
+        const name = (document.getElementById(`ts-player-${i}`)?.value || '').trim();
+        players.push({
+          slot: i,
+          name,
+          isCaptain: Boolean(name && selectedCaptainSlot === i),
+          isWicketKeeper: Boolean(name && selectedWkSlot === i)
+        });
+      }
+
+      const hasCaptain = players.some(p => p.name && p.isCaptain);
+      const hasWk = players.some(p => p.name && p.isWicketKeeper);
+      if (mode === 'published' && (!hasCaptain || !hasWk)) {
+        if (errEl) {
+          if (!hasCaptain && !hasWk) {
+            errEl.textContent = 'Please select both a Captain (©️ C) and a Wicket Keeper (🧤 WK) on named player slots before saving.';
+          } else if (!hasCaptain) {
+            errEl.textContent = 'Please select a Captain (©️ C) on a named player slot before saving.';
+          } else {
+            errEl.textContent = 'Please select a Wicket Keeper (🧤 WK) on a named player slot before saving.';
+          }
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const filledCount = players.filter(p => p.name).length;
+      if (mode === 'published' && filledCount < 11) {
+        const proceedShort = await confirmShortSquadWithArchitect(
+          `Warning: You have only selected ${filledCount} of 11 players for ${team}. Are you sure you want to update this live team sheet with fewer than 11 players?`,
+          'Yes, Update (< 11)'
+        );
+        if (!proceedShort) return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = mode === 'published'
+          ? '<span>⏳</span> <span>Updating Published Sheet...</span>'
+          : '<span>⏳</span> <span>Saving to Staging Area...</span>';
+      }
+
+      try {
+        if (mode === 'published') {
+          const res = await OWFC_AUTH.publishTeamSheet({
+            id: editId || undefined,
+            team,
+            opposition,
+            matchDate,
+            venueType,
+            awayAddress,
+            players
+          });
+
+          tsFormDirty = false;
+          activeTeamSheets = Array.isArray(res?.teamSheets) ? res.teamSheets : activeTeamSheets;
+          resetTeamSheetForm();
+          closeTeamSheetEditor(true);
+          activeTeamFilter = 'All Teams';
+          setTeamFilter('All Teams');
+          renderPublishedTeamSheets();
+          if (window.refreshOwccTeamSheetsNav) window.refreshOwccTeamSheetsNav(true);
+          showToast(`💾 ${team} live team sheet updated (no push alert sent)`);
+          showCaptainView('teams');
+        } else {
+          const res = await OWFC_AUTH.saveStagedTeamSheet({
+            id: editId || undefined,
+            team,
+            opposition,
+            matchDate,
+            venueType,
+            awayAddress,
+            players
+          });
+
+          tsFormDirty = false;
+          if (res?.staged) {
+            stagedWorkspace = res.staged;
+          }
+          selectedStagingDate = matchDate || selectedStagingDate || getDefaultStagingDate();
+          resetTeamSheetForm();
+          closeTeamSheetEditor(true);
+          updateStagingBadge();
+          renderStagingArea();
+          showToast(`🗂️ Saved ${team} to Staging Area`, '🗂️');
+          document.getElementById('view-staging')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = '⚠️ ' + (err.message || 'Failed to save team sheet.');
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          updateFormModeUI(null);
+        }
+      }
+    }
+
+    // --------------------------------------------------------
+    // INITIALIZATION
+    // --------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      populatePlayersDatalist();
+      renderBlankTeamSlots();
+      resetTeamSheetForm();
+      updatePortalAccessUI();
+
+      if (window.OWFC_AUTH && OWFC_AUTH.currentUser) {
+        loadPublishedTeamSheets({ silent: true });
+        if (typeof OWFC_AUTH.isCaptainOrAdmin === 'function' && OWFC_AUTH.isCaptainOrAdmin()) {
+          loadStagedTeamSheets({ silent: true });
+        }
+      }
+
+      if (window.OWFC_AUTH) {
+        OWFC_AUTH.onAuthStateChange((user) => {
+          updatePortalAccessUI();
+          if (user) {
+            loadPublishedTeamSheets({ silent: true });
+            if (typeof OWFC_AUTH.isCaptainOrAdmin === 'function' && OWFC_AUTH.isCaptainOrAdmin()) {
+              loadStagedTeamSheets({ silent: true });
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

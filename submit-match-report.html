@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Submit Match Report | Old Wilsonians Football Club</title>
+  <meta name="description" content="Password-protected match report submission and editorial approval portal for Old Wilsonians Football Club captains, players, and scorers.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="preload" href="/vendor/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#site-header" blocking="render">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#3A3D44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="OWFC">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script src="matches-data.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            owcc: {
+              navy: '#3A3D44',
+              navydark: '#32353C',
+              navylight: '#4A4E57',
+              gold: '#F5C518',
+              goldhover: '#FDE047',
+              cream: '#EFEFEC',
+              slate: '#FFFFFF',
+              border: '#D6D6D0'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="/vendor/supabase.min.js"></script>
+  <script src="architect-dialog.js"></script>
+  <script src="pwa.js?v=20261227" defer></script>
+  <script src="supabase-client.js?v=20261227"></script>
+  <link rel="stylesheet" href="style.css?v=20261227">
+</head>
+<body class="bg-white text-owcc-navy min-h-screen flex flex-col font-sans">
+
+  <!-- TOP BAR -->
+
+  <!-- MAIN HEADER / NAV -->
+  <!-- SHARP TWO-TONE CLUB TRIM (Black Keyline Accent + OWFC Yellow Ribbon) -->
+  <div class="w-full">
+    <div class="h-1 w-full bg-[#111214]"></div>
+    <div class="h-1 w-full bg-[#F5C518]"></div>
+  </div>
+  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-1.5 lg:py-3.5 flex items-center justify-between">
+      
+      <!-- Brand Crest -->
+      <a href="/" class="flex items-center gap-2.5 lg:gap-3.5 group">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
+        <div>
+          <div class="font-heritage font-bold text-base lg:text-xl text-owcc-navy tracking-tight leading-tight whitespace-nowrap flex items-center gap-2">
+            <span>Old Wilsonians FC</span>
+          </div>
+          <div class="hidden lg:block text-xs text-slate-500">Hayes Hill, Bromley</div>
+        </div>
+      </a>
+
+      <!-- LOGGED IN PORTAL NAVIGATION (Responsive Desktop Nav + Mobile Burger Menu) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-owcc-navy">
+          <a href="availability.html" class="px-3 py-2 rounded-xl bg-slate-100 text-owcc-navy font-bold transition" title="Member Availability">
+            Availability
+          </a>
+
+          <a href="team-sheets.html" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition" title="Matchday Team Sheets">
+            Team Sheets
+          </a>
+
+          <!-- Match Centre Dropdown -->
+          <div class="relative group">
+            <button type="button" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
+              <span>Match Centre</span>
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="dropdown-menu absolute top-full right-0 w-64 pt-2 z-50">
+              <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1">
+                <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Calendar and team results</a>
+                <a href="matches.html#team-sheets" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Team sheets</a>
+                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Kent League Standings</a>
+                <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Player Stats</a>
+                <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Live match streaming</a>
+                <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">KCL Club Grounds Map</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- User Profile Chip & DB Tool (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">
+          <div id="user-session-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold">
+            <span id="badge-avatar-icon">👤</span>
+            <span id="badge-user-name" class="font-bold text-slate-900 max-w-[120px] truncate">Guest</span>
+            <span id="badge-user-role" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-200 text-amber-950 font-black">Player</span>
+          </div>
+
+          <button 
+            onclick="openSupabaseConfigModal()" 
+            class="hidden items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs transition border border-slate-200"
+            title="Supabase Database Settings"
+          >
+            <span>⚙️</span>
+          </button>
+        </div>
+
+        <!-- Mobile Burger Button -->
+        <button
+          type="button"
+          id="mobile-menu-toggle-btn"
+          onclick="toggleMobileMenu()"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden p-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] transition cursor-pointer"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Accordion -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-3 max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain shadow-2xl">
+      <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">Members Area</div>
+      <div class="grid grid-cols-1 gap-1.5 text-sm font-semibold text-[#111214]">
+        <a href="availability.html" class="py-2.5 px-3 rounded-xl bg-[#EFEFEC] border-l-4 border-[#F5C518] font-bold text-[#111214]">Availability</a>
+        <a href="team-sheets.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Team Sheets</a>
+        <a href="matches.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Match Centre</a>
+        <a href="kcl-clubs.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">KCL Club Grounds Map</a>
+        <a href="/?stay=home" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-zinc-600 transition border-t border-[#EFEFEC] mt-1 pt-2.5">← Club Homepage</a>
+      </div>
+      <button
+        type="button"
+        onclick="toggleMobileMenu(); handlePortalLogout();"
+        class="w-full py-2.5 px-4 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+      >
+        Log out
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="bg-owcc-cream border-b border-owcc-border py-12 px-4 sm:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-3xl sm:text-4xl font-bold text-owcc-navy">
+        Submit Match Report
+      </h1>
+      <p class="text-sm text-slate-600 mt-2 max-w-2xl mx-auto leading-relaxed">
+        Captains, team managers, and scorers can submit match commentaries, results, and milestones. All submissions are queued for editorial review and approval before publishing.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-8 py-10">
+
+    <!-- ======================================================== -->
+    <!-- ======================================================== -->
+    <!-- 1. MEMBERS AREA LOGIN GATE (Club Members Only)           -->
+    <!-- ======================================================== -->
+    <div id="auth-gate" class="bg-white border border-owcc-border p-6 sm:p-10 text-center max-w-lg mx-auto shadow-sm">
+      <div class="w-12 h-12 bg-owcc-navy text-amber-400 flex items-center justify-center mx-auto mb-3 font-bold text-xl">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+        <span>Members Area • Playing &amp; Non-Playing Members</span>
+      </div>
+
+      <h2 class="text-2xl font-bold text-owcc-navy mb-2">Club Member Login Required</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+        Submitting match reports is reserved for registered Old Wilsonians FC club members (playing &amp; non-playing members are welcome to sign up). Please log into your Members Area account to continue.
+      </p>
+
+      <!-- Session Expired Notification -->
+      <div id="gate-session-expired" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-300 p-3 mb-4 rounded text-left flex items-start gap-2.5">
+        <span class="text-base leading-none">⏱️</span>
+        <div>
+          <div class="font-bold">Session Timed Out</div>
+          <div class="text-[11px] text-amber-800 mt-0.5">Your session has expired. Please log into the Members Area again to continue.</div>
+        </div>
+      </div>
+
+      <!-- PRIMARY ACTION: Direct Link to Members Area Login / Sign Up -->
+      <div class="space-y-3">
+        <a 
+          href="availability.html?tab=signin&returnTo=submit-match-report.html" 
+          class="w-full py-3.5 px-4 bg-owcc-navy hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shadow-sm"
+        >
+          <span>Log In to Members Area →</span>
+        </a>
+        <a 
+          href="availability.html?tab=signup&returnTo=submit-match-report.html" 
+          class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-owcc-navy border border-slate-300 font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2"
+        >
+          <span>New Member? Sign Up →</span>
+        </a>
+        <p class="text-[11px] text-slate-500">
+          Takes you to the club login screen and redirects back here once authenticated.
+        </p>
+
+        <!-- Divider -->
+        <div class="relative my-6">
+          <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-slate-200"></div></div>
+          <div class="relative flex justify-center text-[10px] uppercase font-bold text-slate-400 bg-white px-3">
+            Or Sign In Directly Below
+          </div>
+        </div>
+
+        <!-- Quick Member Sign-In Form -->
+        <form id="direct-signin-form" onsubmit="handleDirectSignIn(event)" class="space-y-3 text-left">
+          <div>
+            <label for="direct-email" class="block text-xs font-bold uppercase text-slate-700 mb-1">Registered Club Email</label>
+            <input 
+              type="email" 
+              id="direct-email" 
+              placeholder="player@owfc.co.uk" 
+              required 
+              class="w-full px-3.5 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+          </div>
+          <div>
+            <label for="direct-password" class="block text-xs font-bold uppercase text-slate-700 mb-1">Password</label>
+            <input 
+              type="password" 
+              id="direct-password" 
+              placeholder="Enter your account password" 
+              required 
+              class="w-full px-3.5 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+          </div>
+          <div id="direct-signin-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 p-2.5"></div>
+          <button 
+            type="submit" 
+            class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+          >
+            Sign In as Member
+          </button>
+        </form>
+
+        <!-- Editor Passcode Option -->
+        <div class="pt-3 border-t border-slate-100 text-left">
+          <button type="button" onclick="toggleEditorPasscodeBox()" class="text-xs text-slate-500 hover:text-owcc-navy underline font-medium cursor-pointer">
+            🔑 Club Editor? Enter Approvals Passcode
+          </button>
+          <div id="editor-passcode-box" class="hidden mt-3 p-3 bg-slate-50 border border-slate-200 space-y-2">
+            <label for="gate-passcode" class="block text-[11px] font-bold uppercase text-slate-700">Editor Passcode</label>
+            <div class="flex gap-2">
+              <input 
+                type="password" 
+                id="gate-passcode" 
+                placeholder="Enter editor passcode" 
+                class="flex-1 px-3 py-1.5 border border-owcc-border text-xs text-owcc-navy focus:outline-none"
+              >
+              <button type="button" onclick="handleUnlockPasscode()" class="px-3 py-1.5 bg-owcc-navy hover:bg-slate-800 text-white font-bold text-xs cursor-pointer">
+                Unlock
+              </button>
+            </div>
+            <div id="gate-error" class="hidden text-xs text-rose-600">Incorrect editor passcode.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 2. UNLOCKED PORTAL (Tabs: Submit & Pending Approvals)    -->
+    <!-- ======================================================== -->
+    <div id="portal-content" class="hidden space-y-8">
+
+      <!-- Status Bar & Mode Switcher -->
+      <div class="bg-slate-50 border border-owcc-border p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="portal-role-badge" class="font-bold text-owcc-navy">Match Reporter Mode Active</span>
+          <span class="text-slate-400">•</span>
+          <span id="portal-user-badge" class="text-slate-700 font-semibold">Logged in via Members Area</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="availability.html" class="text-slate-600 hover:text-owcc-navy font-semibold underline text-xs">
+            Members Area
+          </a>
+          <button type="button" onclick="lockPortal()" class="text-slate-600 hover:text-rose-700 font-semibold underline text-xs cursor-pointer">
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex border-b border-owcc-border">
+        <button 
+          type="button" 
+          id="tab-btn-submit" 
+          onclick="switchTab('submit')" 
+          class="px-6 py-3 font-bold text-sm text-owcc-navy border-b-2 border-owcc-navy -mb-[1px] transition"
+        >
+          Submit New Report
+        </button>
+        <button 
+          type="button" 
+          id="tab-btn-approvals" 
+          onclick="switchTab('approvals')" 
+          class="hidden px-6 py-3 font-bold text-sm text-slate-500 hover:text-owcc-navy border-b-2 border-transparent -mb-[1px] transition flex items-center gap-2"
+        >
+          <span>Pending Approvals</span>
+          <span id="pending-count-pill" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-slate-950">0</span>
+        </button>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- TAB A: SUBMIT MATCH REPORT FORM                      -->
+      <!-- ==================================================== -->
+      <div id="tab-submit" class="space-y-8">
+
+        <!-- Submission Success Alert -->
+        <div id="submit-success-alert" class="hidden bg-emerald-50 border border-emerald-300 p-6 text-emerald-900">
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <div class="flex-1">
+              <h3 class="font-bold text-base text-emerald-950">Match Report Submitted Successfully!</h3>
+              <p class="text-xs sm:text-sm text-emerald-800 mt-1 leading-relaxed">
+                Thank you. Your match report has been queued with status <strong>Pending Editorial Approval</strong>. Once reviewed by the club editor, it will be published to the match reports archive.
+              </p>
+
+              <!-- Editorial Email Notification Banner -->
+              <div class="mt-4 p-3.5 bg-white border border-emerald-300 rounded text-xs text-emerald-950">
+                <div class="font-bold flex items-center gap-1.5 text-emerald-900">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  <span>Email Notification Sent to Editorial Team:</span>
+                </div>
+                <div class="mt-1.5 font-mono text-[11px] text-slate-700 space-y-0.5">
+                  <div>&bull; the.wizard@owfc.co.uk</div>
+                  <div>&bull; the.apprentice@owfc.co.uk</div>
+                  <div>&bull; the.architect@owfc.co.uk</div>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-slate-100 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+                  <span>Contains match summary and one-click link to admin approvals.</span>
+                  <a id="success-mailto-btn" href="#" class="text-emerald-800 hover:text-emerald-950 font-bold underline flex items-center gap-1">
+                    Open email preview / resend &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-3">
+                <button type="button" onclick="resetFormForNewReport()" class="px-4 py-2 bg-emerald-700 text-white font-bold text-xs hover:bg-emerald-800 transition">
+                  Submit Another Report
+                </button>
+                <button type="button" onclick="switchTab('approvals')" id="view-in-approvals-btn" class="px-4 py-2 border border-emerald-700 text-emerald-900 font-bold text-xs hover:bg-emerald-100 transition">
+                  Review in Approvals Tab →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="match-report-form" onsubmit="handleReportSubmit(event)" class="space-y-6">
+
+          <!-- Optional Match Fixture Picker -->
+          <div class="p-3.5 bg-slate-50 border border-owcc-border rounded-xl space-y-1.5">
+            <label for="report-match-picker" class="block text-xs font-bold uppercase text-owcc-navy">
+              Quick Fill from Fixture List (Optional)
+            </label>
+            <select id="report-match-picker" onchange="applySelectedMatchFixture(this.value)" class="w-full px-3 py-2 border border-owcc-border text-xs font-semibold text-owcc-navy bg-white">
+              <option value="">— Or type match details manually below —</option>
+            </select>
+          </div>
+
+          <!-- Heading -->
+          <div>
+            <label for="report-heading" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              Report Heading / Headline <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="report-heading" 
+              placeholder="e.g. 1st XI Secure Crucial 38-Run Victory over Bromley Common" 
+              required 
+              oninput="updatePreview()"
+              class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+          </div>
+
+          <!-- Grid: Team & Opposition -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="report-team" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Old Wilsonians Team <span class="text-rose-600">*</span>
+              </label>
+              <select 
+                id="report-team" 
+                required 
+                onchange="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy bg-white"
+              >
+                <option value="1st XI">1st XI (Kent League)</option>
+                <option value="2nd XI">2nd XI (Kent League)</option>
+                <option value="3rd XI">3rd XI (Kent Regional)</option>
+                <option value="4th XI">4th XI (Kent Regional)</option>
+                <option value="5th XI">5th XI</option>
+                <option value="Sunday League XI">Sunday League XI (KSDL)</option>
+                <option value="Sunday Friendly XI">Sunday Friendly XI</option>
+                <option value="Twenty20 / Midweek">Twenty20 / Midweek</option>
+                <option value="Colts Under 17">Colts Under 17</option>
+                <option value="Colts Under 15">Colts Under 15</option>
+                <option value="Colts Under 13">Colts Under 13</option>
+                <option value="Colts Under 11">Colts Under 11</option>
+                <option value="Girls & Ladies">Girls & Ladies</option>
+                <option value="Cricket Week XI">Cricket Week XI</option>
+                <option value="Other / Tour">Other / Tour</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="report-opposition" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Opposition Club
+              </label>
+              <input 
+                type="text" 
+                id="report-opposition" 
+                placeholder="e.g. Bromley Common CC" 
+                oninput="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+          </div>
+
+          <!-- Grid: Match Date, Season & Venue -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="report-date" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Match Date <span class="text-rose-600">*</span>
+              </label>
+              <input 
+                type="date" 
+                id="report-date" 
+                required 
+                onchange="handleDateChange()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+
+            <div>
+              <label for="report-season" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Season / Year <span class="text-rose-600">*</span>
+              </label>
+              <input 
+                type="number" 
+                id="report-season" 
+                placeholder="2026" 
+                min="1886" 
+                max="2030" 
+                required 
+                oninput="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+
+            <div>
+              <label for="report-venue" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Ground / Venue
+              </label>
+              <select 
+                id="report-venue" 
+                onchange="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy bg-white"
+              >
+                <option value="Hayes Hill (Home)">Hayes Hill (Home)</option>
+                <option value="Hawesdown (Home)">Hawesdown (Home)</option>
+                <option value="Away Ground">Away Ground</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Match Outcome Radio Selection (Win, Lose, Draw) -->
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+              Match Outcome <span class="text-rose-600">*</span>
+            </label>
+            <div class="grid grid-cols-3 gap-3">
+              <label id="outcome-card-win" class="cursor-pointer border-2 border-emerald-600 bg-emerald-50/80 p-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition select-none shadow-sm">
+                <input type="radio" name="report-outcome" value="win" onchange="handleOutcomeChange()" class="w-4 h-4 text-emerald-600 focus:ring-emerald-500">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-base">🏏</span>
+                  <span class="font-extrabold text-sm uppercase tracking-wider text-emerald-900">Win</span>
+                </div>
+              </label>
+
+              <label id="outcome-card-lose" class="cursor-pointer border-2 border-slate-300 hover:border-rose-400 bg-white p-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition select-none">
+                <input type="radio" name="report-outcome" value="lose" onchange="handleOutcomeChange()" class="w-4 h-4 text-rose-600 focus:ring-rose-500">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-base">❌</span>
+                  <span class="font-extrabold text-sm uppercase tracking-wider text-rose-900">Lose</span>
+                </div>
+              </label>
+
+              <label id="outcome-card-draw" class="cursor-pointer border-2 border-slate-300 hover:border-amber-400 bg-white p-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition select-none">
+                <input type="radio" name="report-outcome" value="draw" onchange="handleOutcomeChange()" class="w-4 h-4 text-amber-600 focus:ring-amber-500">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-base">🤝</span>
+                  <span class="font-extrabold text-sm uppercase tracking-wider text-amber-900">Draw</span>
+                </div>
+              </label>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1.5">
+              Sets headline color (<strong class="text-emerald-700">Green for Win</strong>, <strong class="text-rose-600">Red for Lose</strong>, <strong class="text-amber-600">Gold for Draw</strong>) and the wickets thumbnail on the homepage.
+            </p>
+          </div>
+
+          <!-- Result -->
+          <div>
+            <label for="report-result" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              Match Result Details <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="report-result" 
+              placeholder="e.g. Old Wilsonians won by 38 runs, or Lost by 4 wickets, or Match Drawn" 
+              required 
+              oninput="updatePreview()"
+              class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+          </div>
+
+          <!-- Quick Scores Line (Optional) -->
+          <div>
+            <label for="report-scores" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+              Scores Summary (Optional)
+            </label>
+            <input 
+              type="text" 
+              id="report-scores" 
+              placeholder="e.g. OWFC 224-7 (50 ov) | Bromley Common 186 all out (44.2 ov)" 
+              oninput="updatePreview()"
+              class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+            >
+          </div>
+
+          <!-- Commentary / Report -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="report-commentary" class="block text-xs font-bold uppercase text-slate-700">
+                Match Commentary / Write-Up <span class="text-rose-600">*</span>
+              </label>
+              <span id="word-count" class="text-[11px] text-slate-500 font-mono">0 words</span>
+            </div>
+            <textarea 
+              id="report-commentary" 
+              rows="10" 
+              required 
+              oninput="handleCommentaryInput()"
+              placeholder="Enter the full match commentary here. Paragraph breaks are preserved. Highlight individual heroics, bowling figures, milestone partnerships, and turning points..."
+              class="w-full px-4 py-3 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy leading-relaxed"
+            ></textarea>
+          </div>
+
+          <!-- Grid: Reporter Name & Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="report-author" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Reported By (Name / Role) <span class="text-rose-600">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="report-author" 
+                placeholder="e.g. Dan Simpson (1st XI Captain)" 
+                required 
+                oninput="updatePreview()"
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+
+            <div>
+              <label for="report-email" class="block text-xs font-bold uppercase text-slate-700 mb-1">
+                Reporter Email (Optional)
+              </label>
+              <input 
+                type="email" 
+                id="report-email" 
+                placeholder="e.g. captain@owfc.co.uk" 
+                class="w-full px-4 py-2.5 border border-owcc-border text-sm text-owcc-navy focus:outline-none focus:border-owcc-navy"
+              >
+            </div>
+          </div>
+
+          <!-- PRIMARY SUBMIT ACTION BAR (Directly below form inputs) -->
+          <div class="mt-8 p-6 bg-[#EFEFEC] border-2 border-[#111214] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div class="font-bold text-base text-[#111214]">Finished your report?</div>
+              <p class="text-xs text-slate-600 mt-0.5">Click submit to send your report to the club editor for review and publishing.</p>
+            </div>
+            <button 
+              type="submit" 
+              id="submit-btn" 
+              style="background-color: #111214 !important; color: #FFFFFF !important;"
+              class="w-full sm:w-auto px-8 py-4 bg-[#3A3D44] hover:bg-[#4A4E57] text-white font-bold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>Submit Match Report for Approval</span>
+            </button>
+          </div>
+
+          <!-- OPTIONAL LIVE PREVIEW TOGGLE (Collapsible so it does not block the submit button) -->
+          <div class="pt-6 border-t border-owcc-border">
+            <button 
+              type="button" 
+              onclick="togglePreviewBox()" 
+              class="text-xs font-bold text-[#111214] hover:text-amber-600 flex items-center gap-2 py-2 px-3 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition"
+            >
+              <span id="preview-toggle-icon">👁</span>
+              <span id="preview-toggle-text">Preview Formatted Article (Click to view preview)</span>
+            </button>
+
+            <div id="preview-wrapper" class="hidden mt-4 border border-owcc-border bg-slate-50 p-6 space-y-3">
+              <div class="flex items-center justify-between border-b border-owcc-border pb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Live Preview (How it will appear on the site once published)
+                </span>
+                <span class="text-[10px] font-mono px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300">
+                  Draft Preview
+                </span>
+              </div>
+
+              <div class="bg-white p-6 border border-owcc-border space-y-4">
+                <div class="flex flex-col sm:flex-row gap-5 items-start">
+                  <div class="w-full sm:w-44 shrink-0 aspect-[16/10] overflow-hidden bg-slate-100 border border-slate-300 relative">
+                    <img id="preview-stumps-img" src="images/stumps-win.svg" onerror="this.onerror=null;this.src='images/stumps-win.jpg'" alt="Stumps preview" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
+                      <span id="preview-team" class="font-bold text-owcc-navy">1st XI</span>
+                      <span>•</span>
+                      <span id="preview-date">Date not set</span>
+                      <span>•</span>
+                      <span id="preview-season" class="font-semibold">Season 2026</span>
+                      <span>•</span>
+                      <span id="preview-venue">Hayes Hill</span>
+                    </div>
+
+                    <h3 id="preview-heading" class="text-xl sm:text-2xl font-bold leading-snug transition-colors" style="color: #15803D !important;">
+                      Match Headline will appear here
+                    </h3>
+
+                    <div class="mt-2 flex items-center gap-2">
+                      <span id="preview-outcome-badge" class="text-[10px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300">
+                        WIN (Green)
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="preview-score-section" class="p-3 bg-emerald-50 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-colors">
+                  <div>
+                    <span class="text-slate-500 uppercase tracking-wide text-[10px] block font-bold">Result</span>
+                    <span id="preview-result" class="font-bold text-emerald-900 text-sm">Result will appear here</span>
+                  </div>
+                  <div id="preview-scores-box" class="sm:text-right hidden">
+                    <span class="text-slate-500 uppercase tracking-wide text-[10px] block font-bold">Scores</span>
+                    <span id="preview-scores" class="font-mono text-xs text-slate-700 font-semibold"></span>
+                  </div>
+                </div>
+
+                <div id="preview-commentary" class="text-sm text-slate-700 space-y-2 leading-relaxed">
+                  <p class="text-slate-400 italic">Commentary text will preview here as you type...</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
+                  <div>
+                    Reported by: <span id="preview-author" class="font-semibold text-slate-700">Author Name</span>
+                  </div>
+                  <div class="text-[11px] text-amber-700 font-semibold">
+                    Status: Pending Approval
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secondary Submit Button inside preview footer -->
+              <div class="pt-3 text-right">
+                <button 
+                  type="submit" 
+                  style="background-color: #111214 !important; color: #FFFFFF !important;"
+                  class="px-6 py-2.5 bg-[#3A3D44] hover:bg-[#4A4E57] text-white font-bold text-xs uppercase tracking-wider transition"
+                >
+                  Submit Match Report →
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- TAB B: PENDING APPROVALS (EDITOR / ADMIN)            -->
+      <!-- ==================================================== -->
+      <div id="tab-approvals" class="hidden space-y-6">
+
+        <div class="bg-amber-50 border border-amber-300 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-amber-950">
+          <div>
+            <div class="font-bold text-sm">Editorial Review & Approval Queue</div>
+            <div class="text-amber-800 mt-0.5">
+              Review submitted match reports below. Clicking <strong>Approve & Publish</strong> will instantly publish the report to the public website.
+            </div>
+          </div>
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <button 
+              type="button" 
+              onclick="loadPendingReports()" 
+              class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold transition flex items-center gap-1 cursor-pointer"
+            >
+              <span>↻ Refresh Queue</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pending Items Container -->
+        <div id="pending-items-list" class="space-y-6">
+          <div class="text-center py-12 text-slate-500 text-sm border border-owcc-border">
+            Loading pending match reports...
+          </div>
+        </div>
+        <div id="clear-all-pending-wrap" class="hidden text-right pt-1">
+          <button type="button" onclick="handleClearAllPendingReports()" class="text-[11px] text-rose-700 hover:underline font-semibold cursor-pointer">
+            Clear all <span id="clear-pending-count">0</span> pending reports
+          </button>
+        </div>
+
+        <!-- Published Match Reports (Admin Edit / Manage) -->
+        <div class="pt-8 border-t border-owcc-border space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-heritage font-bold text-xl text-owcc-navy flex items-center gap-2">
+                <span>Published Match Reports</span>
+                <span id="published-count-pill" class="px-2.5 py-0.5 bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold rounded-full">0</span>
+              </h3>
+              <p class="text-xs text-slate-500">Edit outcome (Win / Lose / Draw), headline, scores, or commentary on live match reports.</p>
+            </div>
+            <button type="button" onclick="loadPublishedReportsAdmin()" class="px-3 py-1.5 bg-[#111214] hover:bg-[#3A3D44] text-white border border-[#F5C518] text-xs font-bold transition cursor-pointer">
+              ↻ Refresh Published
+            </button>
+          </div>
+          <div id="published-items-list" class="space-y-4">
+            <div class="text-center py-8 text-slate-500 text-xs border border-owcc-border">Loading published match reports...</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ADMIN EDIT MATCH REPORT MODAL -->
+    <div id="edit-report-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white border border-owcc-border shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-5 my-auto max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b border-owcc-border pb-3">
+          <h3 class="font-heritage font-bold text-xl text-owcc-navy">Edit Match Report</h3>
+          <button type="button" onclick="closeEditReportModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer">✕</button>
+        </div>
+        <form onsubmit="handleSaveEditedReport(event)" class="space-y-4 text-xs">
+          <input type="hidden" id="edit-rep-id">
+          <div>
+            <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Headline</label>
+            <input type="text" id="edit-rep-heading" required class="w-full px-3 py-2 border border-slate-300 text-sm font-semibold">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Team</label>
+              <select id="edit-rep-team" class="w-full px-3 py-2 border border-slate-300 font-semibold">
+                <option value="1st XI">1st XI</option>
+                <option value="2nd XI">2nd XI</option>
+                <option value="3rd XI">3rd XI</option>
+                <option value="4th XI">4th XI</option>
+                <option value="5th XI">5th XI</option>
+                <option value="Sunday League XI">Sunday League XI</option>
+                <option value="Sunday Friendly XI">Sunday Friendly XI</option>
+                <option value="Twenty20 / Midweek">Twenty20 / Midweek</option>
+                <option value="Colts Under 17">Colts Under 17</option>
+                <option value="Colts Under 15">Colts Under 15</option>
+                <option value="Colts Under 13">Colts Under 13</option>
+                <option value="Colts Under 11">Colts Under 11</option>
+                <option value="Girls & Ladies">Girls &amp; Ladies</option>
+                <option value="Cricket Week XI">Cricket Week XI</option>
+                <option value="Other / Tour">Other / Tour</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Opposition</label>
+              <input type="text" id="edit-rep-opposition" class="w-full px-3 py-2 border border-slate-300">
+            </div>
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Outcome</label>
+              <select id="edit-rep-outcome" class="w-full px-3 py-2 border border-slate-300 font-bold">
+                <option value="win">Win</option>
+                <option value="lose">Lose</option>
+                <option value="draw">Draw / Tie</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Match Date</label>
+              <input type="date" id="edit-rep-date" required class="w-full px-3 py-2 border border-slate-300">
+            </div>
+            <div>
+              <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Venue</label>
+              <input type="text" id="edit-rep-venue" class="w-full px-3 py-2 border border-slate-300">
+            </div>
+          </div>
+          <div>
+            <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Result Summary</label>
+            <input type="text" id="edit-rep-result" required class="w-full px-3 py-2 border border-slate-300 font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Scores Summary</label>
+            <input type="text" id="edit-rep-scores" class="w-full px-3 py-2 border border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block font-bold uppercase tracking-wider text-slate-600 mb-1">Match Commentary</label>
+            <textarea id="edit-rep-commentary" rows="6" required class="w-full px-3 py-2 border border-slate-300 text-sm leading-relaxed"></textarea>
+          </div>
+          <div class="flex items-center justify-end gap-3 pt-2 border-t border-owcc-border">
+            <button type="button" onclick="closeEditReportModal()" class="px-4 py-2 border border-slate-300 text-slate-700 font-bold cursor-pointer">Cancel</button>
+            <button type="submit" id="edit-rep-save-btn" class="px-5 py-2 bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold cursor-pointer">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- STICKY ACTION BAR AT BOTTOM OF SCREEN -->
+    <div id="sticky-submit-bar" class="hidden fixed bottom-0 left-0 right-0 z-40 bg-[#3A3D44] text-white py-3.5 px-4 sm:px-8 border-t-2 border-[#F5C518] shadow-2xl flex items-center justify-between">
+      <div class="hidden sm:block">
+        <div class="font-bold text-xs text-amber-300">Ready to submit?</div>
+        <div class="text-[11px] text-slate-300">Ensure heading, date, result, and commentary are filled above.</div>
+      </div>
+      <button 
+        type="button" 
+        onclick="triggerFormSubmit()" 
+        style="background-color: #F5C518 !important; color: #111214 !important;"
+        class="w-full sm:w-auto px-8 py-3 bg-[#F5C518] hover:bg-amber-400 text-[#111214] font-extrabold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Submit Match Report for Approval</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#373A40] text-zinc-200 border-t-[3px] border-[#F5C518] py-12 px-4 sm:px-8 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
+        <div>
+          <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1886</div>
+          <div class="text-[11px] text-zinc-400 mt-1">Secondary ground: Hawesdown, West Wickham, BR2 7HN • Serving Bromley, Hayes, Beckenham & Orpington</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="/" class="text-white hover:text-[#F5C518] hover:underline transition">Home</a>
+        <a href="news.html" class="text-white hover:text-[#F5C518] hover:underline transition">Newsroom</a>
+        <a href="matches.html#matchday-finder" class="text-white hover:text-[#F5C518] hover:underline transition">Fixtures</a>
+        <a href="matches.html" class="text-white hover:text-[#F5C518] hover:underline transition">Match Centre</a>
+        <a href="venue-hire.html" class="text-white hover:text-[#F5C518] hover:underline transition">Clubhouse Hire</a>
+        <a href="faq.html" class="text-white hover:text-[#F5C518] hover:underline transition">FAQ</a>
+        <a href="social.html" class="text-white hover:text-[#F5C518] hover:underline transition">Social</a>
+        <a href="availability.html" class="text-white hover:text-[#F5C518] hover:underline transition">Availability</a>
+        <a href="men-of-the-hill.html" class="text-white hover:text-[#F5C518] hover:underline transition">Men of the Hill</a>
+        <a href="about.html" class="text-white hover:text-[#F5C518] hover:underline transition">About OWFC</a>
+        <a href="/privacy" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
+        <a href="legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
+        <a href="legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
+        <a href="https://oldwilsonians.play-cricket.com" target="_blank" class="text-[#F5C518] hover:underline transition">Play-Cricket ↗</a>
+      </div>
+
+      <div class="text-zinc-400">
+        &copy; 2026 Old Wilsonians Football Club.
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONTROLLER SCRIPT -->
+  <script>
+    const SESSION_KEY = 'owcc_reporter_auth_role';
+    const SESSION_TIME_KEY = 'owcc_reporter_auth_time';
+    const SESSION_TIMEOUT_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+    let currentRole = null; // 'contributor' | 'admin'
+    let sessionTimer = null;
+    let lastActivityTouch = 0;
+
+    function getStoredSession() {
+      const role = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+      const timeStr = sessionStorage.getItem(SESSION_TIME_KEY) || localStorage.getItem(SESSION_TIME_KEY);
+      if (!role || !timeStr) return null;
+      const time = parseInt(timeStr, 10);
+      const elapsed = Date.now() - time;
+      if (isNaN(time) || elapsed >= SESSION_TIMEOUT_MS) {
+        clearAuthSession();
+        return null;
+      }
+      return { role, remaining: SESSION_TIMEOUT_MS - elapsed };
+    }
+
+    function saveAuthSession(role) {
+      const now = Date.now().toString();
+      sessionStorage.setItem(SESSION_KEY, role);
+      sessionStorage.setItem(SESSION_TIME_KEY, now);
+      localStorage.setItem(SESSION_KEY, role);
+      localStorage.setItem(SESSION_TIME_KEY, now);
+    }
+
+    function clearAuthSession() {
+      sessionStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_TIME_KEY);
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(SESSION_TIME_KEY);
+    }
+
+    function startSessionTimer(remainingMs) {
+      if (sessionTimer) clearTimeout(sessionTimer);
+      const safeMs = Math.max(1000, Math.min(remainingMs, SESSION_TIMEOUT_MS));
+      sessionTimer = setTimeout(() => {
+        lockPortal(true);
+      }, safeMs);
+    }
+
+    function touchSession() {
+      if (!currentRole) return;
+      const now = Date.now();
+      if (now - lastActivityTouch > 60000) { // throttle to once per minute
+        lastActivityTouch = now;
+        saveAuthSession(currentRole);
+        startSessionTimer(SESSION_TIMEOUT_MS);
+      }
+    }
+    ['mousedown', 'keydown', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, touchSession, { passive: true });
+    });
+
+    // Initialize date picker to today
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('report-date');
+      const seasonInput = document.getElementById('report-season');
+      if (dateInput) {
+        dateInput.value = today;
+      }
+      if (seasonInput) {
+        seasonInput.value = new Date().getFullYear();
+      }
+
+      // Check URL parameters for direct approvals tab link
+      const urlParams = new URLSearchParams(window.location.search);
+      const wantsApprovals = urlParams.get('tab') === 'approvals' || window.location.hash.includes('approvals');
+
+      // 1. First priority: Check if user is logged into the Members Area (OWFC_AUTH)
+      if (window.OWFC_AUTH && window.OWFC_AUTH.currentUser) {
+        const role = window.OWFC_AUTH.isAdmin() ? 'admin' : 'contributor';
+        unlockUI(role);
+        if (wantsApprovals && role === 'admin') {
+          switchTab('approvals');
+        }
+      } else {
+        // 2. Check existing local session timer
+        const activeSession = getStoredSession();
+        if (activeSession && activeSession.role === 'admin') {
+          unlockUI('admin');
+          startSessionTimer(activeSession.remaining);
+          if (wantsApprovals) {
+            switchTab('approvals');
+          }
+        } else if (sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY)) {
+          lockPortal(true);
+        } else {
+          lockPortal(false);
+        }
+      }
+
+      // 3. Listen for Supabase / Members Area auth changes
+      if (window.OWFC_AUTH) {
+        const updateApprovalsTabVisibility = () => {
+          const btn = document.getElementById('tab-btn-approvals');
+          if (btn) btn.classList.toggle('hidden', !window.OWFC_AUTH.isCaptainOrAdmin?.());
+        };
+        updateApprovalsTabVisibility();
+        window.OWFC_AUTH.onAuthStateChange((user, profile) => {
+          updateApprovalsTabVisibility();
+          if (user) {
+            const role = window.OWFC_AUTH.isAdmin() ? 'admin' : 'contributor';
+            unlockUI(role);
+            if (wantsApprovals && window.OWFC_AUTH.isCaptainOrAdmin?.()) {
+              switchTab('approvals');
+            }
+          }
+        });
+      }
+
+      if (typeof populateReportMatchPicker === 'function') populateReportMatchPicker();
+      updatePreview();
+    });
+
+    function populateReportMatchPicker() {
+      const picker = document.getElementById('report-match-picker');
+      if (!picker || !Array.isArray(window.OWFC_MATCHES)) return;
+      const recent = window.OWFC_MATCHES
+        .filter(m => m && m.iso && m.season && parseInt(m.season, 10) >= 2025)
+        .sort((a, b) => String(b.iso).localeCompare(String(a.iso)))
+        .slice(0, 120);
+      picker.innerHTML = '<option value="">— Or type match details manually below —</option>' + recent.map(m => {
+        const opp = m.isHome ? (m.awayTeam || m.opp || '') : (m.homeTeam || m.opp || '');
+        const label = `${m.date || m.iso} • ${m.owTeam || ''} vs ${opp}`;
+        return `<option value="${escapeHtml(m.id)}">${escapeHtml(label)}</option>`;
+      }).join('');
+    }
+
+    function applySelectedMatchFixture(matchId) {
+      if (!matchId || !Array.isArray(window.OWFC_MATCHES)) return;
+      const fx = window.OWFC_MATCHES.find(m => String(m.id) === String(matchId));
+      if (!fx) return;
+      const teamEl = document.getElementById('report-team');
+      const oppEl = document.getElementById('report-opposition');
+      const dateEl = document.getElementById('report-date');
+      const seasonEl = document.getElementById('report-season');
+      const venueEl = document.getElementById('report-venue');
+      if (teamEl && fx.owTeam) {
+        const hasOpt = Array.from(teamEl.options).some(o => o.value === fx.owTeam);
+        if (hasOpt) teamEl.value = fx.owTeam;
+      }
+      if (oppEl) oppEl.value = fx.isHome ? (fx.awayTeam || fx.opp || '') : (fx.homeTeam || fx.opp || '');
+      if (dateEl && fx.iso) dateEl.value = fx.iso;
+      if (seasonEl && fx.season) seasonEl.value = fx.season;
+      if (venueEl) {
+        if (fx.isHome) {
+          venueEl.value = (fx.owTeam === '3rd XI' || fx.owTeam === '4th XI' || /hawesdown/i.test(String(fx.ground || '')))
+            ? 'Hawesdown'
+            : 'Hayes Hill';
+        } else {
+          venueEl.value = 'Away Ground';
+        }
+      }
+      if (typeof updatePreview === 'function') updatePreview();
+    }
+
+    function getSelectedOutcome() {
+      const radio = document.querySelector('input[name="report-outcome"]:checked');
+      return radio ? radio.value : '';
+    }
+
+    function handleOutcomeChange() {
+      const outcome = getSelectedOutcome();
+      const cardWin = document.getElementById('outcome-card-win');
+      const cardLose = document.getElementById('outcome-card-lose');
+      const cardDraw = document.getElementById('outcome-card-draw');
+
+      if (cardWin && cardLose && cardDraw) {
+        cardWin.className = 'cursor-pointer border-2 ' + (outcome === 'win' ? 'border-emerald-600 bg-emerald-50/80 shadow-sm' : 'border-slate-300 bg-white hover:border-emerald-300') + ' p-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition select-none';
+        cardLose.className = 'cursor-pointer border-2 ' + (outcome === 'lose' ? 'border-rose-600 bg-rose-50/80 shadow-sm' : 'border-slate-300 bg-white hover:border-rose-300') + ' p-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition select-none';
+        cardDraw.className = 'cursor-pointer border-2 ' + (outcome === 'draw' ? 'border-[#F5C518] bg-amber-50/80 shadow-sm' : 'border-slate-300 bg-white hover:border-amber-300') + ' p-3.5 flex flex-col sm:flex-row items-center justify-center gap-2 text-center transition select-none';
+      }
+
+      updatePreview();
+    }
+
+    function handleDateChange() {
+      const dateVal = document.getElementById('report-date').value;
+      if (dateVal) {
+        const year = dateVal.split('-')[0];
+        const seasonInput = document.getElementById('report-season');
+        if (seasonInput && year) {
+          seasonInput.value = year;
+        }
+      }
+      updatePreview();
+    }
+
+    function handleCommentaryInput() {
+      const val = document.getElementById('report-commentary').value || '';
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      document.getElementById('word-count').textContent = words + ' words';
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const heading = document.getElementById('report-heading').value || 'Match Headline will appear here';
+      const team = document.getElementById('report-team').value;
+      const dateVal = document.getElementById('report-date').value || 'Date not set';
+      const season = document.getElementById('report-season').value || '2026';
+      const venue = document.getElementById('report-venue').value;
+      const result = document.getElementById('report-result').value || 'Result will appear here';
+      const scores = document.getElementById('report-scores').value;
+      const author = document.getElementById('report-author').value || 'Author Name';
+      const commentary = document.getElementById('report-commentary').value;
+      const outcome = getSelectedOutcome();
+
+      const headingEl = document.getElementById('preview-heading');
+      const stumpsImg = document.getElementById('preview-stumps-img');
+      const outcomeBadge = document.getElementById('preview-outcome-badge');
+      const scoreSectionEl = document.getElementById('preview-score-section');
+      const resultEl = document.getElementById('preview-result');
+
+      if (headingEl) {
+        headingEl.textContent = heading;
+        if (outcome === 'win') {
+          headingEl.style.color = '#15803D';
+          if (stumpsImg) stumpsImg.src = 'images/stumps-win.svg';
+          if (outcomeBadge) {
+            outcomeBadge.textContent = 'WIN (Green)';
+            outcomeBadge.className = 'text-[10px] font-bold px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300';
+          }
+          if (scoreSectionEl) {
+            scoreSectionEl.className = 'p-3 bg-emerald-50 border border-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-colors';
+          }
+          if (resultEl) {
+            resultEl.className = 'font-bold text-emerald-900 text-sm';
+          }
+        } else if (outcome === 'lose') {
+          headingEl.style.color = '#DC2626';
+          if (stumpsImg) stumpsImg.src = 'images/stumps-lose.svg';
+          if (outcomeBadge) {
+            outcomeBadge.textContent = 'LOSE (Red)';
+            outcomeBadge.className = 'text-[10px] font-bold px-2 py-0.5 bg-rose-100 text-rose-800 border border-rose-300';
+          }
+          if (scoreSectionEl) {
+            scoreSectionEl.className = 'p-3 bg-rose-50 border border-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-colors';
+          }
+          if (resultEl) {
+            resultEl.className = 'font-bold text-rose-900 text-sm';
+          }
+        } else {
+          headingEl.style.color = '#F5C518';
+          if (stumpsImg) stumpsImg.src = 'images/stumps-draw.svg';
+          if (outcomeBadge) {
+            outcomeBadge.textContent = 'DRAW (Gold)';
+            outcomeBadge.className = 'text-[10px] font-bold px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300';
+          }
+          if (scoreSectionEl) {
+            scoreSectionEl.className = 'p-3 bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs transition-colors';
+          }
+          if (resultEl) {
+            resultEl.className = 'font-bold text-amber-900 text-sm';
+          }
+        }
+      }
+
+      document.getElementById('preview-team').textContent = team;
+      document.getElementById('preview-date').textContent = dateVal;
+      document.getElementById('preview-season').textContent = 'Season ' + season;
+      document.getElementById('preview-venue').textContent = venue;
+      document.getElementById('preview-result').textContent = result;
+      document.getElementById('preview-author').textContent = author;
+
+      const scoresBox = document.getElementById('preview-scores-box');
+      if (scores && scores.trim()) {
+        scoresBox.classList.remove('hidden');
+        document.getElementById('preview-scores').textContent = scores.trim();
+      } else {
+        scoresBox.classList.add('hidden');
+      }
+
+      const commentaryContainer = document.getElementById('preview-commentary');
+      if (commentary && commentary.trim()) {
+        commentaryContainer.innerHTML = commentary
+          .split(/\n+/)
+          .filter(p => p.trim())
+          .map(p => `<p>${escapeHtml(p.trim())}</p>`)
+          .join('');
+      } else {
+        commentaryContainer.innerHTML = '<p class="text-slate-400 italic">Commentary text will preview here as you type...</p>';
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function togglePreviewBox() {
+      const wrapper = document.getElementById('preview-wrapper');
+      const text = document.getElementById('preview-toggle-text');
+      const icon = document.getElementById('preview-toggle-icon');
+      if (wrapper.classList.contains('hidden')) {
+        wrapper.classList.remove('hidden');
+        text.textContent = 'Hide Formatted Preview';
+        icon.textContent = '▲';
+      } else {
+        wrapper.classList.add('hidden');
+        text.textContent = 'Preview Formatted Article (Click to view preview)';
+        icon.textContent = '👁';
+      }
+    }
+
+    function triggerFormSubmit() {
+      const form = document.getElementById('match-report-form');
+      if (!form) return;
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    }
+
+    // Direct Sign-In as Registered Club Member
+    async function handleDirectSignIn(e) {
+      e.preventDefault();
+      const email = (document.getElementById('direct-email').value || '').trim();
+      const password = (document.getElementById('direct-password').value || '').trim();
+      const errBox = document.getElementById('direct-signin-error');
+      if (errBox) errBox.classList.add('hidden');
+
+      try {
+        if (!window.OWFC_AUTH) throw new Error('Authentication service unavailable.');
+        await window.OWFC_AUTH.signIn(email, password);
+        const role = window.OWFC_AUTH.isAdmin() ? 'admin' : 'contributor';
+        unlockUI(role);
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = '⚠️ ' + (err.message || 'Invalid email or password.');
+          errBox.classList.remove('hidden');
+        }
+      }
+    }
+
+    function toggleEditorPasscodeBox() {
+      const box = document.getElementById('editor-passcode-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function handleUnlockPasscode() {
+      const errorEl = document.getElementById('gate-error');
+      if (errorEl) {
+        errorEl.textContent = 'Passcode login has been disabled for security. Please sign in with your club Supabase account.';
+        errorEl.classList.remove('hidden');
+      }
+    }
+
+    function unlockUI(role) {
+      currentRole = role;
+      saveAuthSession(role);
+      startSessionTimer(SESSION_TIMEOUT_MS);
+
+      const expiredEl = document.getElementById('gate-session-expired');
+      if (expiredEl) expiredEl.classList.add('hidden');
+
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.getElementById('portal-content').classList.remove('hidden');
+      
+      const stickyBar = document.getElementById('sticky-submit-bar');
+      if (stickyBar) stickyBar.classList.remove('hidden');
+
+      const roleBadge = document.getElementById('portal-role-badge');
+      const userBadge = document.getElementById('portal-user-badge');
+
+      if (window.OWFC_AUTH && window.OWFC_AUTH.currentUser) {
+        const userName = window.OWFC_AUTH.getUserName();
+        const userEmail = window.OWFC_AUTH.currentUser.email || '';
+        if (userBadge) {
+          userBadge.textContent = `${userName} (${userEmail || 'Club Member'})`;
+        }
+        const authorInput = document.getElementById('report-author');
+        const emailInput = document.getElementById('report-email');
+        if (authorInput && !authorInput.value) {
+          authorInput.value = userName;
+        }
+        if (emailInput && !emailInput.value && userEmail) {
+          emailInput.value = userEmail;
+        }
+      }
+
+      if (role === 'admin') {
+        roleBadge.textContent = '⭐ Editor & Approvals Mode Active';
+        roleBadge.className = 'font-bold text-amber-600';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'approvals' || window.location.hash.includes('approvals')) {
+          switchTab('approvals');
+        }
+      } else {
+        roleBadge.textContent = '🟢 Match Reporter Mode Active';
+        roleBadge.className = 'font-bold text-owcc-navy';
+      }
+
+      loadPendingReports();
+      updatePreview();
+    }
+
+    function lockPortal(isExpired = false) {
+      if (sessionTimer) {
+        clearTimeout(sessionTimer);
+        sessionTimer = null;
+      }
+      clearAuthSession();
+      currentRole = null;
+      if (window.OWFC_AUTH && window.OWFC_AUTH.currentUser && !isExpired) {
+        window.OWFC_AUTH.signOut();
+      }
+      document.getElementById('portal-content').classList.add('hidden');
+      document.getElementById('auth-gate').classList.remove('hidden');
+      const passIn = document.getElementById('gate-passcode');
+      if (passIn) passIn.value = '';
+      const gateErr = document.getElementById('gate-error');
+      if (gateErr) gateErr.classList.add('hidden');
+      
+      const expiredEl = document.getElementById('gate-session-expired');
+      if (expiredEl) {
+        if (isExpired) {
+          expiredEl.classList.remove('hidden');
+        } else {
+          expiredEl.classList.add('hidden');
+        }
+      }
+
+      const stickyBar = document.getElementById('sticky-submit-bar');
+      if (stickyBar) stickyBar.classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      const tabSubmit = document.getElementById('tab-submit');
+      const tabApprovals = document.getElementById('tab-approvals');
+      const btnSubmit = document.getElementById('tab-btn-submit');
+      const btnApprovals = document.getElementById('tab-btn-approvals');
+      const stickyBar = document.getElementById('sticky-submit-bar');
+
+      if (tab === 'submit') {
+        tabSubmit.classList.remove('hidden');
+        tabApprovals.classList.add('hidden');
+        btnSubmit.className = 'px-6 py-3 font-bold text-sm text-owcc-navy border-b-2 border-owcc-navy -mb-[1px] transition';
+        btnApprovals.className = 'px-6 py-3 font-bold text-sm text-slate-500 hover:text-owcc-navy border-b-2 border-transparent -mb-[1px] transition flex items-center gap-2';
+        if (stickyBar) stickyBar.classList.remove('hidden');
+      } else {
+        tabSubmit.classList.add('hidden');
+        tabApprovals.classList.remove('hidden');
+        btnApprovals.className = 'px-6 py-3 font-bold text-sm text-owcc-navy border-b-2 border-owcc-navy -mb-[1px] transition flex items-center gap-2';
+        btnSubmit.className = 'px-6 py-3 font-bold text-sm text-slate-500 hover:text-owcc-navy border-b-2 border-transparent -mb-[1px] transition';
+        if (stickyBar) stickyBar.classList.add('hidden');
+        loadPendingReports();
+      }
+    }
+
+    // Submit Report
+    async function handleReportSubmit(e) {
+      e.preventDefault();
+      const chosenOutcome = getSelectedOutcome();
+      if (!chosenOutcome) {
+        showSubmitReportError('Please select the match outcome (Win, Lose, or Draw) before submitting.');
+        return;
+      }
+      const submitBtn = document.getElementById('submit-btn');
+      const originalText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Submitting report...</span>';
+
+      const reportData = {
+        heading: document.getElementById('report-heading').value,
+        team: document.getElementById('report-team').value,
+        opposition: document.getElementById('report-opposition').value,
+        match_date: document.getElementById('report-date').value,
+        season: document.getElementById('report-season').value,
+        venue: document.getElementById('report-venue').value,
+        outcome: chosenOutcome,
+        result: document.getElementById('report-result').value,
+        scores_summary: document.getElementById('report-scores').value,
+        commentary: document.getElementById('report-commentary').value,
+        author_name: document.getElementById('report-author').value,
+        author_email: document.getElementById('report-email').value
+      };
+
+      try {
+        if (!window.OWFC_AUTH) {
+          throw new Error('Supabase client service unavailable.');
+        }
+
+        const res = await window.OWFC_AUTH.submitMatchReport(reportData);
+
+        // Dispatch automated serverless email notification to editorial team
+        try {
+          const notifyToken = await window.OWFC_AUTH?.getAccessToken?.().catch(() => null);
+          const notifyHeaders = { 'Content-Type': 'application/json' };
+          if (notifyToken) notifyHeaders['Authorization'] = `Bearer ${notifyToken}`;
+          const notifyRes = await fetch('/api/notify-match-report', {
+            method: 'POST',
+            headers: notifyHeaders,
+            body: JSON.stringify({
+              ...reportData,
+              report_id: res.id || ''
+            })
+          });
+          if (notifyRes.ok) {
+            const notifyData = await notifyRes.json();
+            console.log('Notification dispatch response:', notifyData);
+          }
+        } catch (netErr) {
+          console.warn('Background notification error:', netErr);
+        }
+
+        // Populate manual email preview / mailto link
+        const mailtoBtn = document.getElementById('success-mailto-btn');
+        if (mailtoBtn) {
+          const recs = 'the.wizard@owfc.co.uk,the.apprentice@owfc.co.uk,the.architect@owfc.co.uk';
+          const sub = encodeURIComponent(`[OWFC Match Report] New Submission: ${reportData.team} vs ${reportData.opposition || 'Match'} (${reportData.result})`);
+          const adminUrl = `${window.location.origin}/submit-match-report.html?tab=approvals`;
+          const body = encodeURIComponent(
+            `A new match report has been submitted to the OWFC website:\n\n` +
+            `Headline: ${reportData.heading}\n` +
+            `Team: ${reportData.team}\n` +
+            `Opposition: ${reportData.opposition || 'N/A'}\n` +
+            `Date: ${reportData.match_date} (Season ${reportData.season})\n` +
+            `Venue: ${reportData.venue}\n` +
+            `Result: ${reportData.result}\n` +
+            `Scores: ${reportData.scores_summary || 'N/A'}\n` +
+            `Submitted by: ${reportData.author_name} ${reportData.author_email ? '(' + reportData.author_email + ')' : ''}\n\n` +
+            `Commentary:\n${reportData.commentary}\n\n` +
+            `---\n` +
+            `Review and approve this report in the admin portal:\n${adminUrl}`
+          );
+          mailtoBtn.href = `mailto:${recs}?subject=${sub}&body=${body}`;
+        }
+
+        document.getElementById('submit-success-alert').classList.remove('hidden');
+        document.getElementById('match-report-form').classList.add('hidden');
+        
+        const stickyBar = document.getElementById('sticky-submit-bar');
+        if (stickyBar) stickyBar.classList.add('hidden');
+
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+
+        try { localStorage.removeItem('owcc_draft_match_report'); } catch (e) {}
+        const errAlert = document.getElementById('submit-error-alert');
+        if (errAlert) errAlert.classList.add('hidden');
+
+        // Refresh pending count
+        loadPendingReports();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        showSubmitReportError(err?.message || 'Could not submit match report. Your text is still here.');
+      }
+    }
+
+    function showSubmitReportError(message) {
+      const form = document.getElementById('match-report-form');
+      if (!form) { alert(message); return; }
+      let box = document.getElementById('submit-error-alert');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'submit-error-alert';
+        box.className = 'mb-4 p-4 bg-rose-50 border border-rose-300 text-rose-900 rounded-xl space-y-3 text-xs';
+        form.parentNode.insertBefore(box, form);
+      }
+      box.innerHTML = `
+        <div class="font-bold text-sm">⚠️ Not submitted — your report is still on screen</div>
+        <p class="text-rose-800">${escapeHtml(message)}</p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="document.getElementById('match-report-form').requestSubmit()" class="px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold cursor-pointer">Try again</button>
+          <button type="button" onclick="copyReportTextFallback(this)" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-900 font-bold hover:bg-rose-100 cursor-pointer">Copy text</button>
+        </div>
+      `;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function copyReportTextFallback(btn) {
+      const h = document.getElementById('report-heading')?.value || '';
+      const r = document.getElementById('report-result')?.value || '';
+      const c = document.getElementById('report-commentary')?.value || '';
+      const txt = [h, r, c].filter(Boolean).join('\n\n');
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (btn) btn.textContent = '✓ Copied';
+        }).catch(() => {});
+      }
+    }
+
+    function resetFormForNewReport() {
+      document.getElementById('match-report-form').reset();
+      document.getElementById('submit-success-alert').classList.add('hidden');
+      document.getElementById('match-report-form').classList.remove('hidden');
+      
+      const stickyBar = document.getElementById('sticky-submit-bar');
+      if (stickyBar) stickyBar.classList.remove('hidden');
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('report-date').value = today;
+      document.getElementById('report-season').value = new Date().getFullYear();
+      updatePreview();
+    }
+
+    // Load Pending Reports for Approvals
+    async function loadPendingReports() {
+      const container = document.getElementById('pending-items-list');
+      const countPill = document.getElementById('pending-count-pill');
+
+      try {
+        if (!window.OWFC_AUTH) return;
+        const pending = await window.OWFC_AUTH.getPendingMatchReports();
+        countPill.textContent = pending.length;
+        const clearWrap = document.getElementById('clear-all-pending-wrap');
+        const clearCnt = document.getElementById('clear-pending-count');
+        if (clearCnt) clearCnt.textContent = pending.length;
+        if (clearWrap) clearWrap.classList.toggle('hidden', !(pending.length > 0 && window.OWFC_AUTH.isAdmin?.()));
+
+        if (pending.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 text-slate-500 border border-owcc-border bg-slate-50 p-8">
+              <svg class="w-10 h-10 mx-auto text-slate-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <div class="font-bold text-owcc-navy">No pending match reports!</div>
+              <p class="text-xs text-slate-500 mt-1">All submissions have been reviewed and published.</p>
+            </div>
+          `;
+          await loadPublishedReportsAdmin();
+          return;
+        }
+
+        container.innerHTML = pending.map(rep => {
+          const outcome = (rep.outcome || (window.OWFC_AUTH ? window.OWFC_AUTH.inferOutcome(rep.result) : 'win')).toLowerCase();
+          const headlineColor = outcome === 'win' ? '#15803D' : (outcome === 'lose' ? '#DC2626' : '#F5C518');
+          const outcomeBadgeClass = outcome === 'win' 
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300' 
+            : (outcome === 'lose' ? 'bg-rose-100 text-rose-900 border-rose-300' : 'bg-amber-100 text-amber-900 border-amber-300');
+          const scoreBoxClass = outcome === 'win'
+            ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+            : (outcome === 'lose' ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-amber-50 border-amber-300 text-amber-900');
+          const outcomeLabel = outcome.toUpperCase();
+
+          return `
+          <div class="border border-owcc-border bg-white p-6 space-y-4" id="pending-card-${rep.id}">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-owcc-border pb-3">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 bg-owcc-navy text-white font-bold text-[11px]">${escapeHtml(rep.team)}</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-slate-600 font-semibold">${escapeHtml(rep.match_date)}</span>
+                <span class="text-slate-500">•</span>
+                <span class="text-slate-500">Season ${rep.season}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-[10px] font-extrabold border ${outcomeBadgeClass}">
+                  ${outcomeLabel}
+                </span>
+                <span class="px-2 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                  Pending Approval
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 items-start">
+              <div class="w-full sm:w-36 shrink-0 aspect-[16/10] overflow-hidden bg-slate-100 border border-slate-300 relative">
+                <img src="images/stumps-${outcome}.svg" onerror="this.onerror=null;this.src='images/stumps-${outcome}.jpg'" alt="Stumps" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-xl font-bold leading-snug" style="color: ${headlineColor} !important;">
+                  ${escapeHtml(rep.heading)}
+                </h3>
+                ${rep.opposition ? `<div class="text-xs text-slate-500 mt-0.5">vs ${escapeHtml(rep.opposition)} • Venue: ${escapeHtml(rep.venue || 'Hayes Hill')}</div>` : ''}
+              </div>
+            </div>
+
+            <div class="p-3 border text-xs flex flex-wrap items-center justify-between gap-2 ${scoreBoxClass}">
+              <div>
+                <span class="text-slate-500 text-[10px] uppercase block font-bold">Result</span>
+                <span class="font-bold text-sm">${escapeHtml(rep.result)}</span>
+              </div>
+              ${rep.scores_summary ? `
+                <div class="text-right">
+                  <span class="text-slate-500 text-[10px] uppercase block font-bold">Scores</span>
+                  <span class="font-mono font-semibold">${escapeHtml(rep.scores_summary)}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed bg-slate-50 p-4 border border-slate-200">
+              <div class="text-[10px] uppercase font-bold text-slate-400 mb-1">Commentary / Story:</div>
+              ${rep.commentary.split(/\n+/).filter(p => p.trim()).map(p => `<p>${escapeHtml(p.trim())}</p>`).join('')}
+            </div>
+
+            <div class="pt-3 border-t border-owcc-border flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div class="text-slate-500">
+                Submitted by: <strong class="text-slate-800">${escapeHtml(rep.author_name)}</strong>
+                ${rep.author_email ? ` (${escapeHtml(rep.author_email)})` : ''}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button 
+                  type="button" 
+                  onclick="openEditReportModal('${rep.id}')" 
+                  class="px-3 py-2 bg-[#111214] hover:bg-[#3A3D44] text-white border border-[#F5C518] font-bold text-xs transition cursor-pointer"
+                >
+                  ✏️ Edit
+                </button>
+                <button 
+                  type="button" 
+                  onclick="handleApproveReport('${rep.id}')" 
+                  class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition flex items-center gap-1 cursor-pointer"
+                >
+                  <span>✓ Approve & Publish</span>
+                </button>
+                <button 
+                  type="button" 
+                  onclick="handleRejectReport('${rep.id}')" 
+                  class="px-3 py-2 border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-xs transition cursor-pointer"
+                >
+                  ✕ Reject
+                </button>
+                <button 
+                  type="button" 
+                  onclick="handleDeleteReport('${rep.id}')" 
+                  class="px-3 py-2 text-rose-600 hover:text-rose-800 font-bold text-xs transition cursor-pointer"
+                  title="Permanently Delete"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        }).join('');
+
+      } catch (err) {
+        container.innerHTML = `<div class="text-rose-600 text-xs p-4">Error loading reports: ${err.message}</div>`;
+      }
+      await loadPublishedReportsAdmin();
+    }
+
+    let adminReportsCache = {};
+
+    async function loadPublishedReportsAdmin() {
+      const container = document.getElementById('published-items-list');
+      const countPill = document.getElementById('published-count-pill');
+      if (!container || !window.OWFC_AUTH) return;
+      try {
+        const [pending, published] = await Promise.all([
+          window.OWFC_AUTH.getPendingMatchReports().catch(() => []),
+          window.OWFC_AUTH.getPublishedMatchReports().catch(() => [])
+        ]);
+        adminReportsCache = {};
+        [...pending, ...published].forEach(r => { if (r && r.id) adminReportsCache[String(r.id)] = r; });
+
+        if (countPill) countPill.textContent = published.length;
+        if (published.length === 0) {
+          container.innerHTML = `<div class="text-center py-8 text-slate-500 text-xs border border-owcc-border bg-slate-50">No published match reports yet.</div>`;
+          return;
+        }
+        container.innerHTML = published.map(rep => {
+          const outcome = (rep.outcome || window.OWFC_AUTH.inferOutcome(rep.result, rep.opposition, rep.heading)).toLowerCase();
+          const badgeCls = outcome === 'win'
+            ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+            : (outcome === 'lose' ? 'bg-rose-100 text-rose-900 border-rose-300' : 'bg-amber-100 text-amber-900 border-amber-300');
+          return `
+            <div class="border border-owcc-border bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" id="published-card-${rep.id}">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="px-2 py-0.5 bg-owcc-navy text-white font-bold text-[11px]">${escapeHtml(rep.team)}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-extrabold border ${badgeCls}">${outcome.toUpperCase()}</span>
+                  <span class="text-slate-500">${escapeHtml(rep.match_date)}</span>
+                </div>
+                <div class="font-bold text-sm text-owcc-navy truncate">${escapeHtml(rep.heading)}</div>
+                <div class="text-xs text-slate-600 truncate">${escapeHtml(rep.result)}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="openEditReportModal('${rep.id}')" class="px-3 py-1.5 bg-[#111214] hover:bg-[#3A3D44] text-white border border-[#F5C518] text-xs font-bold cursor-pointer">✏️ Edit</button>
+                <button type="button" onclick="handleDeletePublishedReport('${rep.id}')" class="px-3 py-1.5 text-rose-600 hover:text-rose-800 text-xs font-bold cursor-pointer">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = `<div class="text-rose-600 text-xs p-4">Error loading published reports: ${err.message}</div>`;
+      }
+    }
+
+    function openEditReportModal(reportId) {
+      const rep = adminReportsCache[String(reportId)];
+      if (!rep) return;
+      document.getElementById('edit-rep-id').value = rep.id;
+      document.getElementById('edit-rep-heading').value = rep.heading || '';
+      document.getElementById('edit-rep-team').value = rep.team || '1st XI';
+      document.getElementById('edit-rep-opposition').value = rep.opposition || '';
+      document.getElementById('edit-rep-outcome').value = (rep.outcome || 'win').toLowerCase();
+      document.getElementById('edit-rep-date').value = rep.match_date || '';
+      document.getElementById('edit-rep-venue').value = rep.venue || '';
+      document.getElementById('edit-rep-result').value = rep.result || '';
+      document.getElementById('edit-rep-scores').value = rep.scores_summary || '';
+      document.getElementById('edit-rep-commentary').value = rep.commentary || '';
+      document.getElementById('edit-report-modal').classList.remove('hidden');
+    }
+
+    function closeEditReportModal() {
+      document.getElementById('edit-report-modal').classList.add('hidden');
+    }
+
+    async function handleSaveEditedReport(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-rep-id').value;
+      const btn = document.getElementById('edit-rep-save-btn');
+      const orig = btn.textContent;
+      btn.textContent = 'Saving...';
+      btn.disabled = true;
+      try {
+        await window.OWFC_AUTH.updateMatchReport(id, {
+          heading: document.getElementById('edit-rep-heading').value,
+          team: document.getElementById('edit-rep-team').value,
+          opposition: document.getElementById('edit-rep-opposition').value,
+          outcome: document.getElementById('edit-rep-outcome').value,
+          match_date: document.getElementById('edit-rep-date').value,
+          venue: document.getElementById('edit-rep-venue').value,
+          result: document.getElementById('edit-rep-result').value,
+          scores_summary: document.getElementById('edit-rep-scores').value,
+          commentary: document.getElementById('edit-rep-commentary').value
+        });
+        closeEditReportModal();
+        await loadPendingReports();
+      } catch (err) {
+        alert('Error updating match report: ' + err.message);
+      } finally {
+        btn.textContent = orig;
+        btn.disabled = false;
+      }
+    }
+
+    async function handleDeletePublishedReport(reportId) {
+      if (!confirm('Permanently delete this published match report?')) return;
+      try {
+        await window.OWFC_AUTH.deleteMatchReport(reportId);
+        await loadPublishedReportsAdmin();
+      } catch (err) {
+        alert('Error deleting match report: ' + err.message);
+      }
+    }
+
+    async function handleApproveReport(reportId) {
+      if (!confirm('Approve and publish this match report to the public website?')) return;
+      try {
+        const cardEl = document.getElementById('pending-card-' + reportId);
+        if (cardEl) cardEl.remove();
+        await window.OWFC_AUTH.approveMatchReport(reportId);
+        alert('Report approved and published successfully!');
+        await loadPendingReports();
+      } catch (err) {
+        alert('Error approving report: ' + err.message);
+        loadPendingReports();
+      }
+    }
+
+    async function handleRejectReport(reportId) {
+      if (!confirm('Reject this match report?')) return;
+      try {
+        const cardEl = document.getElementById('pending-card-' + reportId);
+        if (cardEl) cardEl.remove();
+        await window.OWFC_AUTH.rejectMatchReport(reportId);
+        loadPendingReports();
+      } catch (err) {
+        alert('Error rejecting report: ' + err.message);
+        loadPendingReports();
+      }
+    }
+
+    async function handleDeleteReport(reportId) {
+      if (!confirm('Permanently delete this submission? This cannot be undone.')) return;
+      try {
+        const cardEl = document.getElementById('pending-card-' + reportId);
+        if (cardEl) cardEl.remove();
+        await window.OWFC_AUTH.deleteMatchReport(reportId);
+        loadPendingReports();
+      } catch (err) {
+        alert('Error deleting report: ' + err.message);
+        loadPendingReports();
+      }
+    }
+
+    async function handleClearAllPendingReports() {
+      const cnt = document.getElementById('clear-pending-count')?.textContent || 'all';
+      if (!confirm(`Are you sure you want to permanently delete all ${cnt} pending match report(s)?`)) return;
+      try {
+        await window.OWFC_AUTH.clearAllPendingReports();
+        alert('All pending match reports have been cleared.');
+        await loadPendingReports();
+      } catch (err) {
+        alert('Error clearing pending reports: ' + err.message);
+      }
+    }
+
+    (function initMatchReportDraftAutosave() {
+      const DRAFT_KEY = 'owcc_draft_match_report';
+      const fieldIds = ['report-heading', 'report-team', 'report-opposition', 'report-date', 'report-venue', 'report-result', 'report-scores', 'report-commentary'];
+      function saveDraft() {
+        try {
+          const data = { outcome: getSelectedOutcome() };
+          let hasAny = false;
+          for (const id of fieldIds) {
+            const el = document.getElementById(id);
+            if (el) {
+              data[id] = el.value;
+              if (id === 'report-heading' || id === 'report-commentary') {
+                if (String(el.value || '').trim()) hasAny = true;
+              }
+            }
+          }
+          if (hasAny) localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+          else localStorage.removeItem(DRAFT_KEY);
+        } catch (e) {}
+      }
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (raw) {
+            const data = JSON.parse(raw);
+            for (const id of fieldIds) {
+              const el = document.getElementById(id);
+              if (el && data[id] !== undefined && data[id] !== '') el.value = data[id];
+            }
+            if (data.outcome) {
+              const r = document.querySelector(`input[name="report-outcome"][value="${data.outcome}"]`);
+              if (r) r.checked = true;
+            }
+            if (typeof updatePreview === 'function') updatePreview();
+          }
+        } catch (e) {}
+        const form = document.getElementById('match-report-form');
+        if (form) {
+          form.addEventListener('input', saveDraft);
+          form.addEventListener('change', saveDraft);
+        }
+      });
+    })();
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-toggle-btn');
+      if (!menu) return;
+      const opening = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      if (btn) btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    }
+  </script>
+</body>
+</html>

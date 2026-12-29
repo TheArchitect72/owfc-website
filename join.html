@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <!-- Google Analytics gated by Cookie Consent -->
+  <script src="/cookie-consent.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Join OWFC • New Member Registration | Old Wilsonians FC</title>
+  <meta name="description" content="Join Old Wilsonians FC in Hayes, Bromley. Register to play Saturday Kent League cricket, Sunday friendlies, Women &amp; Girls, or junior colts.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#3A3D44">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="OWFC">
+  <meta name="mobile-web-app-capable" content="yes">
+  
+  <!-- Supabase JS CDN & OWFC Auth Client -->
+  <script src="/vendor/supabase.min.js"></script>
+  <script src="supabase-client.js?v=20261227"></script>
+  <script src="architect-dialog.js"></script>
+  <script src="pwa.js?v=20261227" defer></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            owcc: {
+              navy: '#3A3D44',
+              navylight: '#4A4E57',
+              navydark: '#32353C',
+              gold: '#F5C518',
+              goldlight: '#FDE047',
+              golddark: '#9A6E00'
+            }
+          },
+          fontFamily: {
+            heritage: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Outfit"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=20261227">
+
+  <style>
+    body { font-family: 'Outfit', system-ui, sans-serif; }
+    .font-heritage { font-family: 'Playfair Display', Georgia, serif; }
+    .dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      pointer-events: none;
+    }
+    .group:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .group:not(:hover) .dropdown-menu {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateY(6px) !important;
+    }
+    /* Skill Pill Checkboxes */
+    .skill-checkbox:checked + label {
+      background-color: #111214;
+      color: #ffffff;
+      border-color: #F5C518;
+      box-shadow: 0 4px 12px rgba(52, 55, 62, 0.25);
+    }
+    .skill-checkbox:checked + label .check-icon {
+      display: inline-flex;
+    }
+  </style>
+  <link rel="canonical" href="https://owfc.co.uk/join">
+  <meta property="og:url" content="https://owfc.co.uk/join">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Old Wilsonians Football Club">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Join OWFC • Prospective New Member Registration | Old Wilsonians Football Club">
+  <meta property="og:description" content="Join Old Wilsonians Football Club. Register your interest to play Saturday Kent League cricket, Sunday friendlies, or junior colts at our private Hayes Hill ground.">
+  <meta property="og:url" content="https://owfc.co.uk/join">
+  <meta property="og:image" content="https://owfc.co.uk/images/owcc-ground-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Join OWFC • Prospective New Member Registration | Old Wilsonians Football Club">
+  <meta name="twitter:description" content="Join Old Wilsonians Football Club. Register your interest to play Saturday Kent League cricket, Sunday friendlies, or junior colts at our private Hayes Hill ground.">
+  <meta name="twitter:image" content="https://owfc.co.uk/images/owcc-ground-og.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Join OWFC \u2022 Prospective New Member Registration | Old Wilsonians Football Club",
+  "description": "Join Old Wilsonians Football Club. Register your interest to play Saturday Kent League cricket, Sunday friendlies, or junior colts at our private Hayes Hill ground.",
+  "url": "https://owfc.co.uk/join",
+  "isPartOf": {
+    "@id": "https://owfc.co.uk/#website",
+    "@type": "WebSite",
+    "name": "Old Wilsonians Football Club",
+    "url": "https://owfc.co.uk/"
+  },
+  "about": {
+    "@id": "https://owfc.co.uk/#organization",
+    "@type": "SportsClub",
+    "name": "Old Wilsonians Football Club",
+    "url": "https://owfc.co.uk/"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://owfc.co.uk/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Join OWFC",
+        "item": "https://owfc.co.uk/join"
+      }
+    ]
+  }
+}
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ======================================================== -->
+  <!-- TOP ANNOUNCEMENT BAR                                     -->
+  <!-- ======================================================== -->
+
+  <!-- ======================================================== -->
+  <!-- HEADER & NAVIGATION                                      -->
+  <!-- ======================================================== -->
+  <!-- MAIN HEADER / NAVIGATION -->
+  <!-- SHARP TWO-TONE CLUB TRIM (Black Keyline Accent + OWFC Yellow Ribbon) -->
+  <div class="w-full">
+    <div class="h-1 w-full bg-[#111214]"></div>
+    <div class="h-1 w-full bg-[#F5C518]"></div>
+  </div>
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D6D6D0] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-1.5 lg:py-3.5 flex items-center justify-between gap-4">
+      <!-- Crest & Brand (Links Home) -->
+      <a href="/" title="Old Wilsonians FC Home" class="flex items-center gap-2.5 lg:gap-3.5 group shrink-0">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
+        <div>
+          <div class="font-heritage font-bold text-base lg:text-xl text-[#111214] tracking-tight leading-tight whitespace-nowrap group-hover:text-[#3A3D44] transition">
+            Old Wilsonians FC
+          </div>
+          <div class="hidden lg:block text-xs text-zinc-500 font-medium">Hayes Hill, Bromley</div>
+        </div>
+      </a>
+
+      <!-- DESKTOP NAVIGATION (Uniform colours, no icons, no Home link) -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-[#111214]">
+        <!-- 0. Home -->
+        <a href="/" class="px-3 py-2 rounded-xl text-[#111214] transition inline-flex items-center whitespace-nowrap hover:bg-[#EFEFEC]">Home</a>
+
+        <!-- 1. Latest news -->
+        <div class="relative group">
+          <button type="button" class="px-3 py-2 rounded-xl text-[#111214] transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#EFEFEC]">
+            <span>Latest news</span>
+            <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 w-56 pt-2 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-[#111214]/15 p-2 space-y-1">
+              <a href="news.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Club news &amp; articles</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Match centre -->
+        <div class="relative group">
+          <button type="button" class="px-3 py-2 rounded-xl text-[#111214] transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#EFEFEC]">
+            <span>Match centre</span>
+            <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 w-64 pt-2 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-[#111214]/15 p-2 space-y-1">
+              <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Calendar and team results</a>
+              <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Kent League Standings</a>
+              <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Player Stats</a>
+              <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Live match streaming</a>
+              <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">KCL Club Grounds Map</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Batting challenge -->
+        <!-- 4. Men of the Hill -->
+        <a href="men-of-the-hill.html" class="px-3 py-2 rounded-xl text-[#111214] transition whitespace-nowrap hover:bg-[#EFEFEC]">Men of the Hill</a>
+
+        <!-- 5. About OWFC -->
+        <div class="relative group">
+          <button type="button" class="px-3 py-2 rounded-xl text-[#111214] transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#EFEFEC]">
+            <span>About OWFC</span>
+            <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu absolute top-full left-0 w-60 pt-2 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-[#111214]/15 p-2 space-y-1">
+              <a href="join.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Join OWFC (New Members)</a>
+              <a href="fees.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Membership Fees</a>
+              <a href="about.html#club-history" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">History</a>
+              <a href="sponsorship.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Sponsorship</a>
+              <a href="venue-hire.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Clubhouse hire</a>
+              <a href="faq.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">FAQ &amp; Club Guide</a>
+              <a href="social.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Social Channels</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Members area -->
+        <div class="relative group">
+          <button type="button" class="px-3 py-2 rounded-xl text-[#111214] transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#EFEFEC]">
+            <span>Members area</span>
+            <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu absolute top-full right-0 w-64 pt-2 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-[#111214]/15 p-2.5 space-y-1">
+              <div class="px-1.5 pt-0.5 pb-1.5">
+                <div class="text-[11px] text-zinc-500 font-medium mb-2">Playing &amp; non-playing members welcome</div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <a href="availability.html?tab=signin" class="px-3 py-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] text-xs font-bold text-center transition">Log in</a>
+                  <a href="availability.html?tab=signup" class="px-3 py-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] text-xs font-bold text-center transition">Sign up</a>
+                </div>
+              </div>
+              <div class="border-t border-[#D6D6D0] my-1"></div>
+              <a href="availability.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Availability calendar</a>
+              <a href="team-sheets.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Team sheets</a>
+              </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <div class="lg:hidden flex items-center">
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="p-2 rounded-xl bg-[#EFEFEC] border border-[#D6D6D0] text-[#111214] hover:bg-[#FEF9C3] transition"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Accordion -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-4 max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain shadow-2xl">
+      <!-- Members Area Box -->
+      <div class="p-3.5 rounded-2xl bg-[#EFEFEC] border border-[#D6D6D0] space-y-2.5">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#111214]">Members Area</div>
+          <p class="text-[11px] text-zinc-600 mt-0.5">All playing &amp; non-playing club members welcome</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="availability.html?tab=signin" class="py-2 px-3 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] text-xs font-bold text-center transition">Log in</a>
+          <a href="availability.html?tab=signup" class="py-2 px-3 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] text-xs font-bold text-center transition">Sign up</a>
+        </div>
+        <div class="pt-2 border-t border-[#D6D6D0] grid grid-cols-1 gap-1 text-xs font-semibold text-[#111214]">
+          <a href="availability.html" class="py-1.5 px-2 rounded-lg hover:bg-white transition">Availability calendar</a>
+          <a href="team-sheets.html" class="py-1.5 px-2 rounded-lg hover:bg-white transition">Team sheets</a>
+          </div>
+      </div>
+
+      <a href="/" class="block py-2 text-sm font-bold text-[#111214] hover:text-[#9A6E00] transition">Home</a>
+
+      <div class="space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">Latest news</div>
+        <div class="pl-3 space-y-1 border-l-2 border-[#D6D6D0]">
+          <a href="news.html" class="block py-1.5 text-sm font-medium text-[#111214]">Club news &amp; articles</a>
+        </div>
+      </div>
+
+      <div class="space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">Match centre</div>
+        <div class="pl-3 space-y-1 border-l-2 border-[#D6D6D0]">
+          <a href="matches.html#matchday-finder" class="block py-1.5 text-sm font-medium text-[#111214]">Calendar and team results</a>
+          <a href="matches.html#league-table-section" class="block py-1.5 text-sm font-medium text-[#111214]">Kent League Standings</a>
+          <a href="stats.html" class="block py-1.5 text-sm font-medium text-[#111214]">Player Stats</a>
+          <a href="streaming.html" class="block py-1.5 text-sm font-medium text-[#111214]">Live match streaming</a>
+          <a href="kcl-clubs.html" class="block py-1.5 text-sm font-medium text-[#111214]">KCL Club Grounds Map</a>
+        </div>
+      </div>
+
+      <div class="space-y-1 border-t border-[#D6D6D0] pt-2">
+        <a href="men-of-the-hill.html" class="block py-2 text-sm font-semibold text-[#111214]">Men of the Hill</a>
+      </div>
+
+      <div class="space-y-1">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">About OWFC</div>
+        <div class="pl-3 space-y-1 border-l-2 border-[#D6D6D0]">
+          <a href="join.html" class="block py-1.5 text-sm font-medium text-[#111214]">Join OWFC (New Members)</a>
+          <a href="fees.html" class="block py-1.5 text-sm font-medium text-[#111214]">Membership Fees</a>
+              <a href="fees.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Membership Fees</a>
+          <a href="about.html#club-history" class="block py-1.5 text-sm font-medium text-[#111214]">History</a>
+          <a href="sponsorship.html" class="block py-1.5 text-sm font-medium text-[#111214]">Sponsorship</a>
+          <a href="venue-hire.html" class="block py-1.5 text-sm font-medium text-[#111214]">Clubhouse hire</a>
+          <a href="faq.html" class="block py-1.5 text-sm font-medium text-[#111214]">FAQ &amp; Club Guide</a>
+          <a href="social.html" class="block py-1.5 text-sm font-medium text-[#111214]">Social Channels</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- PAGE HERO WITH WARM WELCOME MESSAGE                      -->
+  <!-- ======================================================== -->
+  <section class="relative bg-gradient-to-r from-owcc-navy via-slate-900 to-owcc-navy text-white py-14 md:py-20 px-4 sm:px-8 border-b border-owcc-navydark overflow-hidden">
+    <!-- Subtle Grass Texture Overlay -->
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F5C518_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto relative z-10 space-y-4 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-black uppercase tracking-wider">
+        <span>🏏 Welcome to Old Wilsonians' Cricket Club</span>
+      </div>
+
+      <h1 class="font-heritage text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+        Play Cricket with Us at <span class="text-amber-400">Hayes Hill</span>
+      </h1>
+
+      <p class="text-slate-300 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed font-normal">
+        Founded in 1886 and set in picturesque private grounds in Hayes, Bromley, Old Wilsonians fields <strong>5 Saturday League XIs</strong> in the Kent Cricket League, Sunday friendly teams, Women & Girls cricket, and a 200+ player Junior Colts Academy (U9–U17).
+      </p>
+
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-amber-200">
+        <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
+          <span>🌾</span> <span>2 Natural Turf Match Grounds</span>
+        </span>
+        <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
+          <span>🏟️</span> <span>Modern 3-Lane Net Facility</span>
+        </span>
+        <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-full border border-white/15">
+          <span>🍻</span> <span>Vibrant Licensed Clubhouse Bar</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- MAIN REGISTRATION FORM SECTION                           -->
+  <!-- ======================================================== -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-8 py-12 flex-1 w-full space-y-10">
+
+    <!-- Form Container Card -->
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-xl relative overflow-hidden">
+      
+      <!-- Top Card Header & Welcome Intro -->
+      <div class="border-b border-slate-100 pb-6 space-y-2">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="font-heritage font-bold text-2xl sm:text-3xl text-owcc-navy">
+            Prospective Member Registration Form
+          </h2>
+          <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-300">
+            Season 2026/27
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Please complete your details below. Whether you are an experienced cricketer looking for 1st XI league competition, returning after time away, or brand new to the game, our team captains and membership secretary will be delighted to connect with you and invite you to our nets and social sessions.
+        </p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="new-member-form" onsubmit="handleMemberSubmit(event)" class="mt-8 space-y-6">
+
+        <!-- 1. Name & Email (Required) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="member-name" class="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+              Full Name <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="member-name" 
+              name="name" 
+              required 
+              placeholder="e.g. Jack Hobbs" 
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-slate-50/50 focus:bg-white"
+            >
+          </div>
+
+          <div>
+            <label for="member-email" class="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+              Email Address <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="email" 
+              id="member-email" 
+              name="email" 
+              required 
+              placeholder="e.g. jack.hobbs@example.com" 
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-slate-50/50 focus:bg-white"
+            >
+          </div>
+        </div>
+
+        <!-- 2. Phone (Optional) & Date of Birth (Required) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="member-phone" class="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+              Contact Telephone / WhatsApp <span class="text-slate-400 font-normal">(Optional)</span>
+            </label>
+            <input 
+              type="tel" 
+              id="member-phone" 
+              name="phone" 
+              placeholder="e.g. 07123 456789" 
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-slate-50/50 focus:bg-white"
+            >
+          </div>
+
+          <div>
+            <label for="member-dob" class="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+              Date of Birth <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="date" 
+              id="member-dob" 
+              name="dateOfBirth" 
+              required 
+              min="1920-01-01"
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-slate-50/50 focus:bg-white"
+            >
+          </div>
+        </div>
+
+        <!-- 3. Country of Birth (Required) & Conditional UK Residency Duration -->
+        <div class="space-y-4">
+          <div>
+            <label for="member-country-of-birth" class="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+              Country of Birth <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="member-country-of-birth" 
+              name="countryOfBirth" 
+              list="country-of-birth-list"
+              required 
+              oninput="handleCountryOfBirthChange()"
+              onchange="handleCountryOfBirthChange()"
+              placeholder="e.g. United Kingdom, Australia, India, South Africa..." 
+              class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-slate-50/50 focus:bg-white"
+            >
+            <datalist id="country-of-birth-list">
+              <option value="United Kingdom"></option>
+              <option value="England"></option>
+              <option value="Scotland"></option>
+              <option value="Wales"></option>
+              <option value="Northern Ireland"></option>
+              <option value="Australia"></option>
+              <option value="India"></option>
+              <option value="South Africa"></option>
+              <option value="Pakistan"></option>
+              <option value="New Zealand"></option>
+              <option value="Sri Lanka"></option>
+              <option value="Bangladesh"></option>
+              <option value="West Indies"></option>
+              <option value="Zimbabwe"></option>
+              <option value="Ireland"></option>
+              <option value="Afghanistan"></option>
+              <option value="United States"></option>
+              <option value="Canada"></option>
+            </datalist>
+          </div>
+
+          <div id="uk-residency-container" class="hidden p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <label for="member-uk-residency" class="block text-xs font-black uppercase tracking-wider text-amber-950">
+              How long have you lived in the UK? <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="member-uk-residency" 
+              name="ukResidencyDuration" 
+              placeholder="e.g. 3 years, 6 months, Arrived April 2024" 
+              class="w-full px-4 py-3 rounded-2xl border border-amber-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-white"
+            >
+            <p class="text-[11px] text-amber-900">Required for Kent Cricket League player registration checks when born outside the UK.</p>
+          </div>
+        </div>
+
+        <!-- 4. Current Club Registration Status (Yes / No + Conditional Club Name) -->
+        <div class="space-y-3">
+          <label class="block text-xs font-black uppercase tracking-wider text-slate-700">
+            Are you currently registered to play for another club? <span class="text-rose-600">*</span>
+          </label>
+          <div class="grid grid-cols-2 gap-3 max-w-md">
+            <div>
+              <input type="radio" id="reg-other-no" name="registeredOtherClub" value="No" required onchange="handleRegisteredClubChange()" class="sr-only skill-checkbox">
+              <label for="reg-other-no" class="flex items-center justify-center gap-2 p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition select-none">
+                <span>No</span>
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="reg-other-yes" name="registeredOtherClub" value="Yes" required onchange="handleRegisteredClubChange()" class="sr-only skill-checkbox">
+              <label for="reg-other-yes" class="flex items-center justify-center gap-2 p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition select-none">
+                <span>Yes</span>
+              </label>
+            </div>
+          </div>
+          <p id="registered-club-err" class="hidden text-xs font-bold text-rose-600">Please select Yes or No.</p>
+
+          <div id="registered-club-name-container" class="hidden p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <label for="member-registered-club" class="block text-xs font-black uppercase tracking-wider text-amber-950">
+              Which club are you registered with? <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="member-registered-club" 
+              name="registeredClubName" 
+              placeholder="e.g. Bromley CC, Hayes CC, Beckenham CC..." 
+              class="w-full px-4 py-3 rounded-2xl border border-amber-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-white"
+            >
+          </div>
+        </div>
+
+        <!-- 4. Skills & Playing Roles (Multiple Options) -->
+        <div class="space-y-2 pt-2">
+          <label class="block text-xs font-black uppercase tracking-wider text-slate-700">
+            Playing Skills & Roles
+            <span class="text-slate-400 font-normal lowercase">(select all that apply — or choose Social member / support roles below)</span>
+          </label>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
+            
+            <!-- Skill 1: Bowler -->
+            <div>
+              <input type="checkbox" id="skill-bowler" name="skills" value="Bowler" class="hidden skill-checkbox">
+              <label for="skill-bowler" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+                <span class="text-xl mb-1">🎯</span>
+                <span>Bowler</span>
+              </label>
+            </div>
+
+            <!-- Skill 2: Batter -->
+            <div>
+              <input type="checkbox" id="skill-batter" name="skills" value="Batter" class="hidden skill-checkbox">
+              <label for="skill-batter" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+                <span class="text-xl mb-1">🏏</span>
+                <span>Batter</span>
+              </label>
+            </div>
+
+            <!-- Skill 3: Fielder -->
+            <div>
+              <input type="checkbox" id="skill-fielder" name="skills" value="Fielder" class="hidden skill-checkbox">
+              <label for="skill-fielder" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+                <span class="text-xl mb-1">⚡</span>
+                <span>Fielder</span>
+              </label>
+            </div>
+
+            <!-- Skill 4: Wicket Keeper -->
+            <div>
+              <input type="checkbox" id="skill-wk" name="skills" value="Wicket Keeper" class="hidden skill-checkbox">
+              <label for="skill-wk" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none">
+                <span class="text-xl mb-1">🧤</span>
+                <span>Wicket Keeper</span>
+              </label>
+            </div>
+
+            <!-- Skill 5: New to Cricket -->
+            <div>
+              <input type="checkbox" id="skill-new" name="skills" value="New to Cricket" class="hidden skill-checkbox">
+              <label for="skill-new" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[76px] select-none col-span-2 sm:col-span-1">
+                <span class="text-xl mb-1">🌱</span>
+                <span>New to Cricket</span>
+              </label>
+            </div>
+
+          </div>
+          <p id="skill-validation-err" class="hidden text-xs font-bold text-rose-600 mt-1">Please select at least one playing role or club support option below.</p>
+        </div>
+
+        <!-- 4b. Social Membership & Club Support Offers -->
+        <div class="space-y-2.5 pt-2">
+          <label class="block text-xs font-black uppercase tracking-wider text-slate-700">
+            Social Membership &amp; How You Can Help the Club
+            <span class="text-slate-400 font-normal lowercase">(select all that apply)</span>
+          </label>
+          <p class="text-xs text-slate-500">
+            Even if you are joining primarily as a social member or parent, let us know any skills or time you would like to offer OWFC:
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+            <div>
+              <input type="checkbox" id="offer-social" name="clubOffers" value="Social member" class="hidden skill-checkbox">
+              <label for="offer-social" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
+                <span class="text-lg mb-1">🤝</span>
+                <span>Social member</span>
+              </label>
+            </div>
+            <div>
+              <input type="checkbox" id="offer-umpire" name="clubOffers" value="Umpire" class="hidden skill-checkbox">
+              <label for="offer-umpire" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
+                <span class="text-lg mb-1">☝️</span>
+                <span>Umpire</span>
+              </label>
+            </div>
+            <div>
+              <input type="checkbox" id="offer-scorer" name="clubOffers" value="Scorer" class="hidden skill-checkbox">
+              <label for="offer-scorer" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
+                <span class="text-lg mb-1">📒</span>
+                <span>Scorer</span>
+              </label>
+            </div>
+            <div>
+              <input type="checkbox" id="offer-coaching" name="clubOffers" value="Coaching" class="hidden skill-checkbox">
+              <label for="offer-coaching" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
+                <span class="text-lg mb-1">📋</span>
+                <span>Coaching</span>
+              </label>
+            </div>
+            <div>
+              <input type="checkbox" id="offer-maintenance" name="clubOffers" value="General maintenance" class="hidden skill-checkbox">
+              <label for="offer-maintenance" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
+                <span class="text-lg mb-1">🛠️</span>
+                <span>General maintenance</span>
+              </label>
+            </div>
+            <div>
+              <input type="checkbox" id="offer-other" name="clubOffers" value="Other" onchange="handleOtherOfferChange()" class="hidden skill-checkbox">
+              <label for="offer-other" class="flex flex-col items-center justify-center p-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-bold cursor-pointer hover:bg-slate-100 transition text-center min-h-[70px] select-none">
+                <span class="text-lg mb-1">✨</span>
+                <span>Other</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="club-offer-other-container" class="hidden p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1.5">
+            <label for="member-offer-other" class="block text-xs font-black uppercase tracking-wider text-amber-950">
+              Please describe how else you can support the club <span class="text-rose-600">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="member-offer-other" 
+              name="clubOffersOther" 
+              placeholder="e.g. Bar help, groundsmanship, fundraising, sponsorship, photography, committee..." 
+              class="w-full px-4 py-3 rounded-2xl border border-amber-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-white"
+            >
+          </div>
+        </div>
+
+        <!-- 5. Preferred Playing Format -->
+        <div class="pt-2">
+          <label for="member-format" class="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+            Preferred Playing Format / Level
+          </label>
+          <select 
+            id="member-format" 
+            name="preferredFormat" 
+            class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-slate-50/50 focus:bg-white font-medium"
+          >
+            <option value="Saturday League Cricket (Kent Cricket League 1st to 5th XIs)">Saturday League Cricket (Kent Cricket League 1st to 5th XIs)</option>
+            <option value="Sunday Friendly Cricket (Relaxed social & development matches)">Sunday Friendly Cricket (Relaxed social & development matches)</option>
+            <option value="Both Saturday League & Sunday Friendly">Both Saturday League & Sunday Friendly</option>
+            <option value="Women & Girls Cricket (Softball & Hardball)">Women & Girls Cricket (Softball & Hardball)</option>
+            <option value="Junior Colts Cricket (Ages U9 to U17)">Junior Colts Cricket (Ages U9 to U17)</option>
+            <option value="Social Member / Occasional Cricket">Social Member / Occasional Cricket</option>
+          </select>
+        </div>
+
+        <!-- 6. Additional Notes / Comments -->
+        <div>
+          <label for="member-notes" class="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+            Tell Us About Yourself / Additional Notes <span class="text-slate-400 font-normal">(Optional)</span>
+          </label>
+          <textarea 
+            id="member-notes" 
+            name="notes" 
+            rows="3" 
+            placeholder="e.g. Right-arm medium pacer, played in school/university, available most Saturdays, looking to attend winter nets..." 
+            class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-slate-50/50 focus:bg-white"
+          ></textarea>
+        </div>
+
+        <!-- Submission Status Notice -->
+        <!-- Bot honeypot (hidden from human visitors) -->
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+          <label for="member-website-hp">Website</label>
+          <input type="text" id="member-website-hp" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div id="owcc-join-turnstile" class="pt-1"></div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 space-y-1">
+          <p class="font-bold text-owcc-navy">
+            💷 Membership Fees &amp; Payment
+          </p>
+          <p>
+            No membership payment is due until membership is confirmed, and details on how to pay will be advised at the time.
+            <a href="fees.html" target="_blank" rel="noopener noreferrer" class="text-owcc-navy font-bold underline hover:text-amber-700 ml-1">View 2026–2027 Membership Fees ↗</a>
+          </p>
+        </div>
+
+        <div id="form-error-banner" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">
+          There was an error submitting your form. Please check the fields and try again.
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-slate-500 flex items-center gap-1.5">
+            <span>🔒</span>
+            <span>Stored securely • See our <a href="/privacy" class="text-blue-700 underline font-semibold">Privacy Notice</a> for how we handle your data.</span>
+          </div>
+
+          <button 
+            type="submit" 
+            id="submit-btn" 
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+          >
+            <span id="submit-btn-text">Submit Membership Inquiry</span>
+            <span id="submit-btn-spinner" class="hidden animate-spin">⏳</span>
+          </button>
+        </div>
+
+      </form>
+
+      <!-- SUCCESS CONFIRMATION STATE (Hidden initially) -->
+      <div id="success-state" class="hidden text-center py-12 px-4 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+          ✓
+        </div>
+        <h3 class="font-heritage font-bold text-2xl sm:text-3xl text-owcc-navy">
+          Welcome to the Club!
+        </h3>
+        <p class="text-slate-600 text-sm max-w-lg mx-auto leading-relaxed">
+          Thank you for registering your interest in Old Wilsonians Football Club. Your details have been securely recorded, and a notification has been dispatched to our club membership desk (<span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-slate-800 font-bold">the.architect@owfc.co.uk</span>).
+        </p>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 max-w-md mx-auto text-xs text-amber-950 text-left space-y-1">
+          <div class="font-black">What happens next:</div>
+          <p>One of our team captains or committee officers will be in touch shortly with information regarding nets, training schedules, and fixture availability.</p>
+        </div>
+        <div class="pt-4 flex items-center justify-center gap-3">
+          <a href="/" class="px-5 py-2.5 rounded-xl bg-owcc-navy text-white text-xs font-bold hover:bg-owcc-navylight transition">
+            Return to Homepage
+          </a>
+          <button onclick="resetRegistrationForm()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+            Submit Another Inquiry
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- SECURE ADMIN EXPORT MODAL                                -->
+  <!-- (Strictly locked behind admin login credentials / PIN)   -->
+  <!-- ======================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col space-y-4">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs uppercase font-extrabold tracking-wider text-amber-700">Membership Administration</span>
+            <span class="text-[10px] bg-slate-900 text-white font-bold px-2 py-0.5 rounded-full">SECURE ACCESS</span>
+          </div>
+          <h3 class="font-heritage font-bold text-xl text-owcc-navy">
+            Prospective Member Database & Export
+          </h3>
+        </div>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Admin Auth Screen (Supabase Admin Login Required) -->
+      <div id="admin-auth-screen" class="py-8 text-center max-w-sm mx-auto space-y-3">
+        <span class="text-3xl">🔒</span>
+        <h4 class="font-bold text-base text-slate-900">Admin Authentication Required</h4>
+        <p class="text-xs text-slate-500">Sign in with your Club Admin account on the Members Portal to view prospective member inquiries.</p>
+        <div class="pt-2">
+          <a href="/availability" class="inline-block px-4 py-2 rounded-xl bg-owcc-navy text-white text-xs font-bold hover:bg-owcc-navylight transition">Go to Admin Login</a>
+        </div>
+        <p id="admin-auth-err" class="hidden text-xs text-rose-600 font-bold mt-1">Admin login required.</p>
+      </div>
+
+      <!-- Authenticated Records View & Export Screen (Hidden by default) -->
+      <div id="admin-records-screen" class="hidden flex-1 overflow-hidden flex flex-col space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <p class="text-xs text-slate-500">
+            Prospective member inquiries &amp; club support offers securely retrieved from Supabase:
+          </p>
+          <div class="flex items-center flex-wrap gap-2">
+            <select 
+              id="admin-join-offer-filter" 
+              onchange="renderAdminApplicationsTable()" 
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 bg-white focus:ring-2 focus:ring-amber-500 outline-none"
+            >
+              <option value="all">Filter: All Applicants</option>
+              <option value="any_offer">With Any Club Offer</option>
+              <option value="Social member">Social member</option>
+              <option value="Umpire">Umpire</option>
+              <option value="Scorer">Scorer</option>
+              <option value="Coaching">Coaching</option>
+              <option value="General maintenance">General maintenance</option>
+              <option value="Other">Other</option>
+            </select>
+            <button 
+              id="admin-export-csv-btn" 
+              onclick="downloadAdminCsv()" 
+              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5"
+            >
+              <span>📥</span> <span>Export to CSV</span>
+            </button>
+            <button 
+              onclick="loadAdminApplications()" 
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1"
+            >
+              <span>🔄</span> <span>Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-y-auto flex-1 border border-slate-100 rounded-2xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-bold sticky top-0 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">Date</th>
+                <th class="py-2.5 px-3">Applicant &amp; DOB</th>
+                <th class="py-2.5 px-3">Email &amp; Phone</th>
+                <th class="py-2.5 px-3">Country of Birth &amp; UK Time</th>
+                <th class="py-2.5 px-3">Other Club Reg.</th>
+                <th class="py-2.5 px-3">Skills &amp; Club Offers</th>
+              </tr>
+            </thead>
+            <tbody id="admin-applications-body" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="6" class="py-6 text-center text-slate-400">Loading records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- FOOTER                                                   -->
+  <!-- ======================================================== -->
+  <footer class="bg-[#373A40] text-zinc-200 border-t-[3px] border-[#F5C518] py-12 px-4 sm:px-8 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
+        <div>
+          <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1886</div>
+          <div class="text-[11px] text-zinc-400 mt-1">Secondary ground: Hawesdown, West Wickham, BR2 7HN • Serving Bromley, Hayes, Beckenham & Orpington</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="/" class="text-white hover:text-[#F5C518] hover:underline transition">Home</a>
+        <a href="news.html" class="text-white hover:text-[#F5C518] hover:underline transition">Newsroom</a>
+        <a href="matches.html#matchday-finder" class="text-white hover:text-[#F5C518] hover:underline transition">Fixtures</a>
+        <a href="matches.html" class="text-white hover:text-[#F5C518] hover:underline transition">Match Centre</a>
+        <a href="venue-hire.html" class="text-white hover:text-[#F5C518] hover:underline transition">Clubhouse Hire</a>
+        <a href="faq.html" class="text-white hover:text-[#F5C518] hover:underline transition">FAQ</a>
+        <a href="social.html" class="text-white hover:text-[#F5C518] hover:underline transition">Social</a>
+        <a href="availability.html" class="text-white hover:text-[#F5C518] hover:underline transition">Availability</a>
+        <a href="men-of-the-hill.html" class="text-white hover:text-[#F5C518] hover:underline transition">Men of the Hill</a>
+        <a href="about.html" class="text-white hover:text-[#F5C518] hover:underline transition">About OWFC</a>
+        <a href="/privacy" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
+        <a href="legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
+        <a href="legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
+        <a href="https://oldwilsonians.play-cricket.com" target="_blank" class="text-[#F5C518] hover:underline transition">Play-Cricket ↗</a>
+      </div>
+
+      <div class="text-zinc-400">
+        &copy; 2026 Old Wilsonians Football Club.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT LOGIC                                         -->
+  <!-- ======================================================== -->
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function isUkCountry(value) {
+      const normalized = String(value || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[.,]/g, ' ')
+        .replace(/\s+/g, ' ');
+      if (!normalized) return false;
+      return [
+        'uk',
+        'u k',
+        'united kingdom',
+        'great britain',
+        'gb',
+        'britain',
+        'england',
+        'scotland',
+        'wales',
+        'northern ireland',
+        'united kingdom of great britain and northern ireland'
+      ].includes(normalized);
+    }
+
+    function handleCountryOfBirthChange() {
+      const countryInput = document.getElementById('member-country-of-birth');
+      const ukBox = document.getElementById('uk-residency-container');
+      const ukInput = document.getElementById('member-uk-residency');
+      if (!countryInput || !ukBox || !ukInput) return;
+
+      const countryVal = countryInput.value.trim();
+      const needsUkDuration = Boolean(countryVal && !isUkCountry(countryVal));
+      ukBox.classList.toggle('hidden', !needsUkDuration);
+      ukInput.required = needsUkDuration;
+    }
+
+    function handleRegisteredClubChange() {
+      const selected = document.querySelector('input[name="registeredOtherClub"]:checked')?.value || '';
+      const clubBox = document.getElementById('registered-club-name-container');
+      const clubInput = document.getElementById('member-registered-club');
+      const regErr = document.getElementById('registered-club-err');
+      if (regErr && selected) regErr.classList.add('hidden');
+      if (!clubBox || !clubInput) return;
+
+      const isYes = selected === 'Yes';
+      clubBox.classList.toggle('hidden', !isYes);
+      clubInput.required = isYes;
+      if (!isYes) clubInput.value = '';
+    }
+
+    function handleOtherOfferChange() {
+      const otherCb = document.getElementById('offer-other');
+      const otherBox = document.getElementById('club-offer-other-container');
+      const otherInput = document.getElementById('member-offer-other');
+      if (!otherCb || !otherBox || !otherInput) return;
+
+      const isChecked = Boolean(otherCb.checked);
+      otherBox.classList.toggle('hidden', !isChecked);
+      otherInput.required = isChecked;
+      if (!isChecked) otherInput.value = '';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const dobInput = document.getElementById('member-dob');
+      if (dobInput) {
+        try {
+          dobInput.max = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+        } catch (e) {
+          dobInput.max = new Date().toISOString().split('T')[0];
+        }
+      }
+      handleCountryOfBirthChange();
+      handleRegisteredClubChange();
+      handleOtherOfferChange();
+    });
+
+    // ----------------------------------------------------
+    // FORM SUBMISSION HANDLER
+    // ----------------------------------------------------
+    async function handleMemberSubmit(e) {
+      e.preventDefault();
+
+      const form = document.getElementById('new-member-form');
+      const errBanner = document.getElementById('form-error-banner');
+      const skillErr = document.getElementById('skill-validation-err');
+      const regErr = document.getElementById('registered-club-err');
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('submit-btn-text');
+      const btnSpinner = document.getElementById('submit-btn-spinner');
+
+      const name = document.getElementById('member-name').value.trim();
+      const email = document.getElementById('member-email').value.trim();
+      const phone = document.getElementById('member-phone').value.trim();
+      const dateOfBirth = document.getElementById('member-dob').value.trim();
+      const countryOfBirth = document.getElementById('member-country-of-birth').value.trim();
+      const bornInUk = isUkCountry(countryOfBirth);
+      const ukResidencyDuration = bornInUk ? '' : (document.getElementById('member-uk-residency')?.value || '').trim();
+      const registeredOtherClub = document.querySelector('input[name="registeredOtherClub"]:checked')?.value || '';
+      const registeredClubName = registeredOtherClub === 'Yes'
+        ? (document.getElementById('member-registered-club')?.value || '').trim()
+        : '';
+
+      if (!bornInUk && !ukResidencyDuration) {
+        handleCountryOfBirthChange();
+        document.getElementById('member-uk-residency')?.focus();
+        return;
+      }
+
+      if (!registeredOtherClub) {
+        if (regErr) regErr.classList.remove('hidden');
+        document.getElementById('reg-other-no')?.focus();
+        return;
+      }
+      if (regErr) regErr.classList.add('hidden');
+
+      if (registeredOtherClub === 'Yes' && !registeredClubName) {
+        handleRegisteredClubChange();
+        document.getElementById('member-registered-club')?.focus();
+        return;
+      }
+
+      // Check skills and club offers selection
+      const selectedSkills = Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(cb => cb.value);
+      const selectedClubOffers = Array.from(document.querySelectorAll('input[name="clubOffers"]:checked')).map(cb => cb.value);
+      const clubOffersOther = selectedClubOffers.includes('Other')
+        ? (document.getElementById('member-offer-other')?.value || '').trim()
+        : '';
+
+      if (selectedSkills.length === 0 && selectedClubOffers.length === 0) {
+        if (skillErr) skillErr.classList.remove('hidden');
+        return;
+      }
+      if (skillErr) skillErr.classList.add('hidden');
+
+      if (selectedClubOffers.includes('Other') && !clubOffersOther) {
+        handleOtherOfferChange();
+        document.getElementById('member-offer-other')?.focus();
+        return;
+      }
+
+      const preferredFormat = document.getElementById('member-format').value;
+      const notes = document.getElementById('member-notes').value.trim();
+
+      const payload = {
+        name,
+        email,
+        phone,
+        dateOfBirth,
+        countryOfBirth,
+        ukResidencyDuration,
+        registeredOtherClub,
+        registeredClubName,
+        skills: selectedSkills,
+        clubOffers: selectedClubOffers,
+        clubOffersOther,
+        preferredFormat,
+        notes
+      };
+
+      // Loading state
+      btnText.textContent = 'Submitting Application...';
+      btnSpinner.classList.remove('hidden');
+      submitBtn.disabled = true;
+      if (errBanner) errBanner.classList.add('hidden');
+
+      try {
+        const hpEl = document.getElementById('member-website-hp');
+        const tsEl = document.querySelector('input[name="cf-turnstile-response"]');
+        payload.website = hpEl ? hpEl.value : '';
+        if (tsEl && tsEl.value) payload.turnstileToken = tsEl.value;
+        const response = await fetch('/api/join-cricket', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          // Hide form, show success state
+          form.classList.add('hidden');
+          document.getElementById('success-state').classList.remove('hidden');
+          window.scrollTo({ top: 200, behavior: 'smooth' });
+        } else {
+          throw new Error(result.error || 'Server rejected application.');
+        }
+      } catch (err) {
+        console.error('Submission error:', err);
+        if (errBanner) {
+          errBanner.textContent = `Error submitting form: ${err.message}. Please check connection or try again.`;
+          errBanner.classList.remove('hidden');
+        }
+      } finally {
+        btnText.textContent = 'Submit Membership Inquiry';
+        btnSpinner.classList.add('hidden');
+        submitBtn.disabled = false;
+      }
+    }
+
+    function resetRegistrationForm() {
+      const form = document.getElementById('new-member-form');
+      form.reset();
+      const ukInput = document.getElementById('member-uk-residency');
+      const clubInput = document.getElementById('member-registered-club');
+      const offerOtherInput = document.getElementById('member-offer-other');
+      if (ukInput) ukInput.value = '';
+      if (clubInput) clubInput.value = '';
+      if (offerOtherInput) offerOtherInput.value = '';
+      handleCountryOfBirthChange();
+      handleRegisteredClubChange();
+      handleOtherOfferChange();
+      document.getElementById('form-error-banner')?.classList.add('hidden');
+      document.getElementById('skill-validation-err')?.classList.add('hidden');
+      document.getElementById('registered-club-err')?.classList.add('hidden');
+      form.classList.remove('hidden');
+      document.getElementById('success-state').classList.add('hidden');
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------
+    // SECURE ADMIN ACCESS (Strictly for Authorized Admins)
+    // ----------------------------------------------------
+    let currentAdminKey = null;
+
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      const authScreen = document.getElementById('admin-auth-screen');
+      const recordsScreen = document.getElementById('admin-records-screen');
+
+      // Check if user is already authenticated as admin via OWFC_AUTH
+      let isAlreadyAdmin = false;
+      try {
+        if (window.OWFC_AUTH?.isAdmin && window.OWFC_AUTH.isAdmin()) {
+          isAlreadyAdmin = true;
+        }
+      } catch(e) {}
+
+      if (isAlreadyAdmin) {
+        authScreen.classList.add('hidden');
+        recordsScreen.classList.remove('hidden');
+        loadAdminApplications();
+      } else {
+        authScreen.classList.remove('hidden');
+        recordsScreen.classList.add('hidden');
+        const errEl = document.getElementById('admin-auth-err');
+        if (errEl) errEl.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    // The Admin page links here with ?admin=enquiries to open the enquiries list
+    window.addEventListener('DOMContentLoaded', () => {
+      if (new URLSearchParams(window.location.search).get('admin') !== 'enquiries' || !window.OWFC_AUTH) return;
+      let opened = false;
+      window.OWFC_AUTH.onAuthStateChange(() => {
+        if (opened || !window.OWFC_AUTH.isAdmin()) return;
+        opened = true;
+        openAdminModal();
+      });
+    });
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    async function verifyAdminAndLoad() {
+      const errEl = document.getElementById('admin-auth-err');
+      if (errEl) {
+        errEl.textContent = 'Please sign in with your Club Admin Supabase account.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    let cachedJoinApplications = [];
+
+    async function loadAdminApplications() {
+      const token = await window.OWFC_AUTH?.getAccessToken?.().catch(() => null);
+      if (!token) return;
+      const tbody = document.getElementById('admin-applications-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">Securely loading member records...</td></tr>';
+
+      try {
+        const reqHeaders = { 'Authorization': `Bearer ${token}` };
+        const resp = await fetch('/api/join-cricket?format=json', {
+          headers: reqHeaders,
+          cache: 'no-store'
+        });
+        if (!resp.ok) throw new Error('Unauthorized or session expired');
+
+        const data = await resp.json();
+        cachedJoinApplications = Array.isArray(data.applications) ? data.applications : [];
+        renderAdminApplicationsTable();
+      } catch (e) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-4 text-center text-rose-500">
+              Could not load records. (${escapeHtml(e.message)})
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function renderAdminApplicationsTable() {
+      const tbody = document.getElementById('admin-applications-body');
+      if (!tbody) return;
+
+      const filterVal = document.getElementById('admin-join-offer-filter')?.value || 'all';
+      const filtered = (cachedJoinApplications || []).filter(app => {
+        const offersList = Array.isArray(app.clubOffers) ? app.clubOffers : [];
+        if (filterVal === 'all') return true;
+        if (filterVal === 'any_offer') return offersList.length > 0 || Boolean(app.clubOffersOther);
+        return offersList.includes(filterVal);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-6 text-center text-slate-400">
+              No prospective member inquiries match the selected filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(app => {
+        const dateStr = (app.submittedAt || '').split('T')[0] || 'Recent';
+        const skillsList = Array.isArray(app.skills) ? app.skills : [];
+        const offersList = Array.isArray(app.clubOffers) ? app.clubOffers : [];
+        const dobHtml = app.dateOfBirth
+          ? `<div class="text-[10px] text-slate-500 mt-0.5">DOB: ${escapeHtml(app.dateOfBirth)}</div>`
+          : '';
+        const countryVal = app.countryOfBirth || app.nationality || 'N/A';
+        const ukTimeHtml = app.ukResidencyDuration
+          ? `<div class="text-[10px] text-amber-800 font-semibold mt-0.5">Lived in UK: ${escapeHtml(app.ukResidencyDuration)}</div>`
+          : '';
+        const regStatus = app.registeredOtherClub || '';
+        const regClub = app.registeredClubName || app.lastClub || '';
+        let regHtml = '<span class="text-slate-400">N/A</span>';
+        if (regStatus === 'Yes') {
+          regHtml = `<span class="inline-block px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px] mr-1">Yes</span><span class="font-medium text-slate-800">${escapeHtml(regClub || 'Club not stated')}</span>`;
+        } else if (regStatus === 'No') {
+          regHtml = '<span class="inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">No</span>';
+        } else if (regClub) {
+          regHtml = `<span class="text-slate-700 font-medium">${escapeHtml(regClub)}</span>`;
+        }
+
+        const skillsBadgesHtml = skillsList.map(s =>
+          `<span class="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded text-[10px] font-bold">${escapeHtml(s)}</span>`
+        ).join('');
+        const offersBadgesHtml = offersList.map(o =>
+          `<span class="bg-slate-100 text-owcc-navy border border-slate-300 px-1.5 py-0.5 rounded text-[10px] font-bold">${escapeHtml(o)}</span>`
+        ).join('');
+        const otherOfferHtml = app.clubOffersOther
+          ? `<div class="text-[10px] text-owcc-navy font-semibold mt-1">Other: ${escapeHtml(app.clubOffersOther)}</div>`
+          : '';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">${escapeHtml(dateStr)}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-bold text-slate-900">${escapeHtml(app.name)}</div>
+              ${dobHtml}
+            </td>
+            <td class="py-2.5 px-3">
+              <a href="mailto:${escapeHtml(app.email)}" class="text-amber-800 hover:underline font-medium">${escapeHtml(app.email)}</a>
+              ${app.phone ? `<div class="text-[10px] text-slate-500">${escapeHtml(app.phone)}</div>` : ''}
+            </td>
+            <td class="py-2.5 px-3 text-slate-700">
+              <div>${escapeHtml(countryVal)}</div>
+              ${ukTimeHtml}
+            </td>
+            <td class="py-2.5 px-3 text-slate-700">${regHtml}</td>
+            <td class="py-2.5 px-3">
+              <div class="flex flex-wrap gap-1">
+                ${skillsBadgesHtml}
+                ${offersBadgesHtml}
+              </div>
+              ${otherOfferHtml}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function downloadAdminCsv() {
+      const token = await window.OWFC_AUTH?.getAccessToken?.().catch(() => null);
+      if (!token) {
+        alert('Please sign in with your Club Admin account first.');
+        return;
+      }
+      try {
+        const resp = await fetch('/api/join-cricket?format=csv', {
+          headers: { 'Authorization': `Bearer ${token}` },
+          cache: 'no-store'
+        });
+        if (!resp.ok) {
+          alert(`Export failed (${resp.status}).`);
+          return;
+        }
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'owcc-new-members-export.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        alert('Could not download CSV export.');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
