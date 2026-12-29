@@ -10,7 +10,10 @@
       "category": "Senior",
       "division": "SAL Senior Division 3",
       "divisionSeason": "282853528",
-      "lrcodes": { "table": "846051959", "fixturesResults": "139080826" },
+      "lrcodes": {
+        "fixturesResults": "846051959",
+        "table": "139080826"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=282853528"
     },
     {
@@ -19,7 +22,10 @@
       "category": "Senior",
       "division": "SAL South Division 5",
       "divisionSeason": "950626496",
-      "lrcodes": { "table": "426977737", "fixturesResults": "737413977" },
+      "lrcodes": {
+        "fixturesResults": "426977737",
+        "table": "737413977"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=950626496"
     },
     {
@@ -28,7 +34,10 @@
       "category": "Senior",
       "division": "SAL South Division 7",
       "divisionSeason": "960822434",
-      "lrcodes": { "table": "835211105", "fixturesResults": "75394356" },
+      "lrcodes": {
+        "fixturesResults": "835211105",
+        "table": "75394356"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=960822434"
     },
     {
@@ -37,7 +46,10 @@
       "category": "Senior",
       "division": "SAL South Division 9",
       "divisionSeason": "486077606",
-      "lrcodes": { "table": "198591130", "fixturesResults": "35641927" },
+      "lrcodes": {
+        "fixturesResults": "198591130",
+        "table": "35641927"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=486077606"
     },
     {
@@ -46,7 +58,10 @@
       "category": "Senior",
       "division": "SAL South Division 11",
       "divisionSeason": "964182765",
-      "lrcodes": { "table": "939180320", "fixturesResults": "250260993" },
+      "lrcodes": {
+        "fixturesResults": "939180320",
+        "table": "250260993"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=964182765"
     },
     {
@@ -55,7 +70,10 @@
       "category": "Senior",
       "division": "SAL South Division 14",
       "divisionSeason": "275969832",
-      "lrcodes": { "table": "913232153", "fixturesResults": "974404102" },
+      "lrcodes": {
+        "fixturesResults": "913232153",
+        "table": "974404102"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=275969832"
     },
     {
@@ -64,7 +82,10 @@
       "category": "Senior",
       "division": "SAL South Division 15",
       "divisionSeason": "490783046",
-      "lrcodes": { "table": "947747270", "fixturesResults": "642739310" },
+      "lrcodes": {
+        "fixturesResults": "947747270",
+        "table": "642739310"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=490783046"
     },
     {
@@ -73,7 +94,10 @@
       "category": "Veterans",
       "division": "SAL Vets South Division",
       "divisionSeason": "355825078",
-      "lrcodes": { "table": "646328303", "fixturesResults": "943548391" },
+      "lrcodes": {
+        "fixturesResults": "646328303",
+        "table": "943548391"
+      },
       "fulltimeUrl": "https://fulltime.thefa.com/index.html?divisionseason=355825078"
     }
   ],

@@ -64,12 +64,15 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="widgets-grid">
       <section class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-5 overflow-x-auto">
-        <h3 class="text-lg font-bold text-[#111214] mb-3">League Table</h3>
-        <div id="table-widget" class="text-sm"></div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-[#111214]">Fixtures &amp; Results</h3>
+          <span class="text-xs text-zinc-500 font-medium">Latest at top</span>
+        </div>
+        <div id="fixtures-widget" class="text-sm"></div>
       </section>
       <section class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-5 overflow-x-auto">
-        <h3 class="text-lg font-bold text-[#111214] mb-3">Fixtures &amp; Results</h3>
-        <div id="fixtures-widget" class="text-sm"></div>
+        <h3 class="text-lg font-bold text-[#111214] mb-3">League Table</h3>
+        <div id="table-widget" class="text-sm"></div>
       </section>
     </div>
   </main>
@@ -98,6 +101,41 @@
       if (data.season) {
         document.getElementById('season-meta').textContent = `${data.league} — ${data.season}`;
       }
+
+      function parseRowDate(text) {
+        const m1 = text.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+        if (m1) {
+          const y = m1[3].length === 2 ? 2000 + Number(m1[3]) : Number(m1[3]);
+          return new Date(y, Number(m1[2]) - 1, Number(m1[1])).getTime();
+        }
+        const m2 = text.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{2,4})/i);
+        if (m2) {
+          const months = { jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11 };
+          const y = m2[3].length === 2 ? 2000 + Number(m2[3]) : Number(m2[3]);
+          return new Date(y, months[m2[2].toLowerCase().slice(0,3)], Number(m2[1])).getTime();
+        }
+        return null;
+      }
+
+      function sortFixturesLatestFirst(container) {
+        const tables = container.querySelectorAll('table');
+        tables.forEach(tbl => {
+          const parent = tbl.tBodies[0] || tbl;
+          const rows = Array.from(parent.querySelectorAll('tr'));
+          const dataRows = rows.filter(r => !r.querySelector('th'));
+          if (dataRows.length < 2) return;
+          const withDates = dataRows.map((r, idx) => ({ r, idx, ts: parseRowDate(r.textContent) }));
+          if (withDates.some(x => x.ts !== null)) {
+            withDates.sort((a, b) => (b.ts ?? -1) - (a.ts ?? -1) || a.idx - b.idx);
+          } else {
+            withDates.reverse();
+          }
+          withDates.forEach(x => parent.appendChild(x.r));
+        });
+      }
+
+      new MutationObserver(() => sortFixturesLatestFirst(fixBox))
+        .observe(fixBox, { childList: true, subtree: true });
 
       // Load FA Full-Time widgets sequentially so window.lrcode is never overwritten mid-load
       function loadWidgetSequential(steps, idx) {
