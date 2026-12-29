@@ -46,38 +46,54 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6" id="summary-grid"></div>
 
-    <div class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-4 mb-6 flex flex-wrap gap-3">
-      <input id="search-input" type="search" placeholder="Search player name..." class="flex-1 min-w-[220px] px-3.5 py-2 rounded-xl border border-[#D6D6D0] text-sm focus:outline-none focus:ring-2 focus:ring-[#F5C518]" />
-      <select id="team-filter" class="px-3.5 py-2 rounded-xl border border-[#D6D6D0] bg-white text-sm">
-        <option value="ALL">All Teams (Total)</option>
-        <option value="1st">1st XI</option>
-        <option value="2nd">2nd XI</option>
-        <option value="3rd">3rd XI</option>
-        <option value="4th">4th XI</option>
-        <option value="5th">5th XI</option>
-        <option value="6th">6th XI</option>
-        <option value="7th">7th XI</option>
-        <option value="8th">8th XI</option>
-        <option value="9th">9th XI</option>
-        <option value="10th">10th XI</option>
-        <option value="Vets">Veterans</option>
-        <option value="Pre69">Pre-1969</option>
-      </select>
-      <select id="sort-by" class="px-3.5 py-2 rounded-xl border border-[#D6D6D0] bg-white text-sm">
-        <option value="apps">Sort by Appearances</option>
-        <option value="goals">Sort by Goals</option>
-      </select>
+    <div class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-4 mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="text-xs font-bold uppercase text-zinc-500">Team</label>
+        <select id="team-filter" class="px-3.5 py-2 rounded-xl border border-[#D6D6D0] bg-white text-sm font-semibold">
+          <option value="ALL">All Teams (Total)</option>
+          <option value="1st">1st XI</option>
+          <option value="2nd">2nd XI</option>
+          <option value="3rd">3rd XI</option>
+          <option value="4th">4th XI</option>
+          <option value="5th">5th XI</option>
+          <option value="6th">6th XI</option>
+          <option value="7th">7th XI</option>
+          <option value="8th">8th XI</option>
+          <option value="9th">9th XI</option>
+          <option value="10th">10th XI</option>
+          <option value="Vets">Veterans</option>
+          <option value="Pre69">Pre-1969</option>
+        </select>
+      </div>
+      <button id="reset-btn" type="button" class="px-3.5 py-2 rounded-xl border border-[#D6D6D0] text-xs font-semibold hover:bg-[#EFEFEC] cursor-pointer">
+        Reset Column Filters
+      </button>
     </div>
 
     <div class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm overflow-x-auto">
       <table class="w-full text-sm">
-        <thead class="bg-[#EFEFEC] text-zinc-600 text-xs uppercase">
+        <thead class="bg-[#EFEFEC] text-zinc-700 text-xs uppercase select-none">
           <tr>
-            <th class="px-4 py-3 text-left">#</th>
-            <th class="px-4 py-3 text-left">Player</th>
-            <th class="px-4 py-3 text-right">Appearances</th>
-            <th class="px-4 py-3 text-right">Goals</th>
-            <th class="px-4 py-3 text-right">Goals / Game</th>
+            <th class="px-4 py-3 text-left w-12">#</th>
+            <th class="px-4 py-3 text-left cursor-pointer hover:text-[#111214]" data-sort="name">Player <span class="sort-ind" data-for="name"></span></th>
+            <th class="px-4 py-3 text-right cursor-pointer hover:text-[#111214]" data-sort="apps">Appearances <span class="sort-ind" data-for="apps">▼</span></th>
+            <th class="px-4 py-3 text-right cursor-pointer hover:text-[#111214]" data-sort="goals">Goals <span class="sort-ind" data-for="goals"></span></th>
+            <th class="px-4 py-3 text-right cursor-pointer hover:text-[#111214]" data-sort="gpg">Goals / Game <span class="sort-ind" data-for="gpg"></span></th>
+          </tr>
+          <tr class="bg-white border-b border-[#D6D6D0] normal-case">
+            <th class="px-4 py-2"></th>
+            <th class="px-4 py-2">
+              <input id="filter-name" type="search" placeholder="Filter name..." class="w-full min-w-[150px] px-2.5 py-1.5 rounded-lg border border-[#D6D6D0] text-xs font-normal focus:outline-none focus:ring-2 focus:ring-[#F5C518]" />
+            </th>
+            <th class="px-4 py-2 text-right">
+              <input id="filter-apps" type="number" min="0" placeholder="Min apps" class="w-24 px-2.5 py-1.5 rounded-lg border border-[#D6D6D0] text-xs font-normal text-right focus:outline-none focus:ring-2 focus:ring-[#F5C518]" />
+            </th>
+            <th class="px-4 py-2 text-right">
+              <input id="filter-goals" type="number" min="0" placeholder="Min goals" class="w-24 px-2.5 py-1.5 rounded-lg border border-[#D6D6D0] text-xs font-normal text-right focus:outline-none focus:ring-2 focus:ring-[#F5C518]" />
+            </th>
+            <th class="px-4 py-2 text-right">
+              <input id="filter-gpg" type="number" min="0" step="0.1" placeholder="Min G/G" class="w-24 px-2.5 py-1.5 rounded-lg border border-[#D6D6D0] text-xs font-normal text-right focus:outline-none focus:ring-2 focus:ring-[#F5C518]" />
+            </th>
           </tr>
         </thead>
         <tbody id="stats-tbody" class="divide-y divide-zinc-100"></tbody>
@@ -110,42 +126,92 @@
         <div class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm p-5"><div class="text-xs text-zinc-500 font-semibold uppercase">Record Goalscorer</div><div class="text-2xl font-bold text-[#9A6E00] mt-1">${topGoals ? topGoals.goals.toLocaleString() : '-'}</div><div class="text-xs text-zinc-600 mt-0.5">${topGoals ? topGoals.name : ''}</div></div>
       `;
 
-      const searchEl = document.getElementById('search-input');
       const teamEl = document.getElementById('team-filter');
-      const sortEl = document.getElementById('sort-by');
+      const nameEl = document.getElementById('filter-name');
+      const appsEl = document.getElementById('filter-apps');
+      const goalsEl = document.getElementById('filter-goals');
+      const gpgEl = document.getElementById('filter-gpg');
       const tbody = document.getElementById('stats-tbody');
       const note = document.getElementById('count-note');
 
+      let sortKey = 'apps';
+      let sortDir = -1; // -1 desc, 1 asc
+
+      function updateSortIndicators() {
+        document.querySelectorAll('.sort-ind').forEach(el => {
+          el.textContent = el.dataset.for === sortKey ? (sortDir === -1 ? '▼' : '▲') : '';
+        });
+      }
+
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (sortKey === key) {
+            sortDir *= -1;
+          } else {
+            sortKey = key;
+            sortDir = key === 'name' ? 1 : -1;
+          }
+          updateSortIndicators();
+          render();
+        });
+      });
+
       function render() {
-        const q = searchEl.value.trim().toLowerCase();
         const team = teamEl.value;
-        const sort = sortEl.value;
+        const q = nameEl.value.trim().toLowerCase();
+        const minApps = appsEl.value !== '' ? Number(appsEl.value) : 0;
+        const minGoals = goalsEl.value !== '' ? Number(goalsEl.value) : 0;
+        const minGpg = gpgEl.value !== '' ? Number(gpgEl.value) : 0;
 
         const rows = players
-          .map(p => ({
-            name: p.name,
-            apps: team === 'ALL' ? p.apps : (p.teams[team]?.[0] || 0),
-            goals: team === 'ALL' ? p.goals : (p.teams[team]?.[1] || 0)
-          }))
-          .filter(r => (r.apps > 0 || r.goals > 0) && (!q || r.name.toLowerCase().includes(q)))
-          .sort((a, b) => sort === 'goals' ? (b.goals - a.goals || b.apps - a.apps) : (b.apps - a.apps || b.goals - a.goals));
+          .map(p => {
+            const apps = team === 'ALL' ? p.apps : (p.teams[team]?.[0] || 0);
+            const goals = team === 'ALL' ? p.goals : (p.teams[team]?.[1] || 0);
+            const gpg = apps ? goals / apps : 0;
+            return { name: p.name, apps, goals, gpg };
+          })
+          .filter(r =>
+            (r.apps > 0 || r.goals > 0) &&
+            (!q || r.name.toLowerCase().includes(q)) &&
+            r.apps >= minApps &&
+            r.goals >= minGoals &&
+            r.gpg >= minGpg
+          )
+          .sort((a, b) => {
+            if (sortKey === 'name') return sortDir * a.name.localeCompare(b.name);
+            return sortDir * (a[sortKey] - b[sortKey]) || (b.apps - a.apps);
+          });
 
-        const shown = rows.slice(0, 100);
+        const shown = rows.slice(0, 150);
         tbody.innerHTML = shown.map((r, i) => `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-2.5 text-zinc-500">${i + 1}</td>
             <td class="px-4 py-2.5 font-semibold text-[#111214]">${r.name}</td>
             <td class="px-4 py-2.5 text-right font-bold tabular-nums">${r.apps.toLocaleString()}</td>
             <td class="px-4 py-2.5 text-right tabular-nums">${r.goals.toLocaleString()}</td>
-            <td class="px-4 py-2.5 text-right text-zinc-600 tabular-nums">${r.apps ? (r.goals / r.apps).toFixed(2) : '0.00'}</td>
+            <td class="px-4 py-2.5 text-right text-zinc-600 tabular-nums">${r.gpg.toFixed(2)}</td>
           </tr>
         `).join('');
-        note.textContent = `Showing top ${shown.length} of ${rows.length.toLocaleString()} matching players.`;
+        note.textContent = `Showing ${shown.length} of ${rows.length.toLocaleString()} matching players.`;
       }
 
-      searchEl.addEventListener('input', render);
-      teamEl.addEventListener('change', render);
-      sortEl.addEventListener('change', render);
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        teamEl.value = 'ALL';
+        nameEl.value = '';
+        appsEl.value = '';
+        goalsEl.value = '';
+        gpgEl.value = '';
+        sortKey = 'apps';
+        sortDir = -1;
+        updateSortIndicators();
+        render();
+      });
+
+      [teamEl, nameEl, appsEl, goalsEl, gpgEl].forEach(el => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
       render();
     })();
   </script>
