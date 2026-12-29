@@ -224,6 +224,23 @@ export async function onRequest(context) {
           );
         }
 
+        // Prevent removing any admin account from the members list
+        if (UUID_REGEX.test(userId) && supa.serviceKey) {
+          const profRes = await fetch(
+            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=id,role`,
+            { headers: getDbHeaders(supa) }
+          );
+          if (profRes.ok) {
+            const profRows = await profRes.json();
+            if (Array.isArray(profRows) && profRows[0]?.role === 'admin') {
+              return new Response(
+                JSON.stringify({ error: 'Admin accounts cannot be removed from the members list.' }),
+                { status: 403, headers }
+              );
+            }
+          }
+        }
+
         if (!deletedIds.includes(userId)) {
           deletedIds.push(userId);
         }

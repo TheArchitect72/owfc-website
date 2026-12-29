@@ -3054,7 +3054,7 @@
                 >
                   Save
                 </button>
-                ${!isCurrent ? `
+                ${(!isCurrent && p.role !== 'admin') ? `
                   <button 
                     data-member-id="${escapeHtml(p.id)}"
                     data-member-name="${escapeHtml(p.full_name || p.email || 'Member')}"
@@ -3109,9 +3109,10 @@
                   <button type="button" data-member-id="${escapeHtml(p.id)}" data-next-approved="${isPending ? 'true' : 'false'}" onclick="toggleMemberApproval(this.dataset.memberId, this.dataset.nextApproved === 'true')" class="px-3 py-1.5 rounded-xl ${isPending ? 'bg-emerald-600 text-white' : 'bg-amber-50 text-amber-800 border border-amber-200'} font-bold cursor-pointer">
                     ${isPending ? 'Approve' : 'Revoke'}
                   </button>
+                  ${p.role !== 'admin' ? `
                   <button type="button" data-member-id="${escapeHtml(p.id)}" data-member-name="${escapeHtml(p.full_name || p.email || 'Member')}" onclick="confirmDeleteMemberAccount(this.dataset.memberId, this.dataset.memberName)" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold cursor-pointer">
                     Delete
-                  </button>
+                  </button>` : ''}
                 </div>
               ` : ''}
             </div>
