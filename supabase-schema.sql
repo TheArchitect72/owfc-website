@@ -227,10 +227,10 @@ begin
   
   -- Only exact allowlisted club owner emails receive automatic admin on signup
   if lower(coalesce(new.email, '')) in (
-    'nick.herbert@owcc.co.uk',
+    'nick.herbert@owfc.co.uk',
     'nickherbert72@gmail.com',
-    'the.architect@owcc.co.uk',
-    'the_architect@owcc.co.uk'
+    'the.architect@owfc.co.uk',
+    'the_architect@owfc.co.uk'
   ) then
     v_role := 'admin';
   elsif v_meta_role = 'social' or lower(v_team) like '%social%' or lower(v_team) like '%non-playing%' then

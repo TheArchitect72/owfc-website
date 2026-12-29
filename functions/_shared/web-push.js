@@ -6,7 +6,7 @@ import { verifyRoleRequest } from './auth.js';
 
 const DEFAULT_SUPABASE_URL = '';
 const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9';
-const DEFAULT_VAPID_SUBJECT = 'mailto:the.architect@owcc.co.uk';
+const DEFAULT_VAPID_SUBJECT = 'mailto:the.architect@owfc.co.uk';
 
 export const CONFIG_HEADING = '__owcc_push_subscriptions__';
 export const LOG_HEADING = '__owcc_push_log__';
@@ -348,7 +348,7 @@ export async function saveConfigRow(supa, dataArray, existingRow, heading = CONF
       scores_summary: meta.scoresSummary || 'PWA Web Push Subscriptions Sync',
       commentary: serialized,
       author_name: 'OWCC System',
-      author_email: 'system@owcc.co.uk',
+      author_email: 'system@owfc.co.uk',
       status: 'pending'
     })
   });

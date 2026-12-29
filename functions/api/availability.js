@@ -157,7 +157,7 @@ export async function onRequest(context) {
         scores_summary: 'Squad Availability Sync',
         commentary: serialized,
         author_name: 'OWCC System',
-        author_email: 'system@owcc.co.uk',
+        author_email: 'system@owfc.co.uk',
         status: 'pending'
       })
     });

@@ -918,7 +918,7 @@
           scores_summary: scoresSummary,
           commentary: serialized,
           author_name: 'OWCC System',
-          author_email: 'system@owcc.co.uk',
+          author_email: 'system@owfc.co.uk',
           status: 'pending'
         })
       });
@@ -1941,7 +1941,7 @@
           scores_summary: 'Squad Availability Sync',
           commentary: serialized,
           author_name: 'OWCC System',
-          author_email: 'system@owcc.co.uk',
+          author_email: 'system@owfc.co.uk',
           status: 'pending'
         })
       });

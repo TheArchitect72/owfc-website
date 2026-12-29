@@ -3,12 +3,12 @@
 
 export const ADMIN_EMAIL_ALLOWLIST = new Set([
   'nick.herbert@owfc.co.uk',
-  'nick.herbert@owcc.co.uk',
+  'nick.herbert@owfc.co.uk',
   'nickherbert72@gmail.com',
   'the.architect@owfc.co.uk',
   'the_architect@owfc.co.uk',
-  'the.architect@owcc.co.uk',
-  'the_architect@owcc.co.uk'
+  'the.architect@owfc.co.uk',
+  'the_architect@owfc.co.uk'
 ]);
 
 export const ALLOWED_ORIGINS = new Set([

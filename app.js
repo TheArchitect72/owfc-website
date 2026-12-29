@@ -36,7 +36,7 @@ const SOCIAL_POSTS = [
     date: '3 days ago',
     avatar: 'OW',
     image: 'images/venue/owcc-hall-dining-tables.jpg',
-    caption: 'Annual Club Dinner & Awards Evening tickets now open. Join us in the Wilsonian Pavilion for a three-course dinner, guest speaker, player awards, and evening DJ. Book your table via the bar or email chairman@owcc.co.uk.',
+    caption: 'Annual Club Dinner & Awards Evening tickets now open. Join us in the Wilsonian Pavilion for a three-course dinner, guest speaker, player awards, and evening DJ. Book your table via the bar or email chairman@owfc.co.uk.',
     likes: 76,
     comments: 22,
     url: 'https://www.facebook.com/oldwilsonians'

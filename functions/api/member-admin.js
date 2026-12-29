@@ -123,7 +123,7 @@ export async function onRequest(context) {
         scores_summary: 'Deleted Member Profiles Sync',
         commentary: serialized,
         author_name: 'OWCC System',
-        author_email: 'system@owcc.co.uk',
+        author_email: 'system@owfc.co.uk',
         status: 'pending'
       })
     });
@@ -218,7 +218,7 @@ export async function onRequest(context) {
 
       const PROTECTED_OWNER_EMAILS = new Set([
         'nickherbert72@gmail.com',
-        'the.architect@owcc.co.uk',
+        'the.architect@owfc.co.uk',
         'the.architect@owfc.co.uk'
       ]);
 
@@ -433,7 +433,7 @@ export async function onRequest(context) {
                 'Content-Type': 'application/json'
               },
               body: JSON.stringify({
-                from: 'OWCC Members Portal <noreply@owcc.co.uk>',
+                from: 'OWFC Members Portal <noreply@owfc.co.uk>',
                 to: [profile.email],
                 subject: 'Your Old Wilsonians CC Members Account is Approved',
                 html: `
@@ -451,7 +451,7 @@ export async function onRequest(context) {
                         <a href="${portalUrl}" style="display:inline-block;padding:12px 22px;background:#3A3D44;color:#F5C518;text-decoration:none;font-weight:700;border-radius:10px;border:2px solid #F5C518;">Sign In to Members Area →</a>
                       </p>
                       <p style="font-size:12px;color:#64748b;margin-bottom:0;">
-                        If you have any questions about membership or subscriptions, please reply or contact <a href="mailto:membership@owcc.co.uk" style="color:#3A3D44;font-weight:600;">membership@owcc.co.uk</a>.
+                        If you have any questions about membership or subscriptions, please reply or contact <a href="mailto:membership@owfc.co.uk" style="color:#3A3D44;font-weight:600;">membership@owfc.co.uk</a>.
                       </p>
                     </div>
                   </div>

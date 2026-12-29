@@ -1,5 +1,5 @@
 // Cloudflare Pages Serverless Function for Prospective New Member Registration
-// Securely stores applicant records in Supabase and sends email notifications to the.architect@owcc.co.uk
+// Securely stores applicant records in Supabase and sends email notifications to the.architect@owfc.co.uk
 // IMPORTANT: GET requests are strictly locked behind admin authentication to protect applicant privacy.
 
 import { verifyRoleRequest, getSupaConfig, getDbHeaders, getCorsOrigin } from '../_shared/auth.js';
@@ -10,7 +10,7 @@ export async function onRequest(context) {
   const supa = getSupaConfig(env);
   const SUPABASE_URL = supa.url;
   const SUPABASE_ANON_KEY = supa.dbKey;
-  const NOTIFICATION_EMAIL = env.MEMBERSHIP_NOTIFICATION_EMAIL || 'the.architect@owcc.co.uk';
+  const NOTIFICATION_EMAIL = env.MEMBERSHIP_NOTIFICATION_EMAIL || 'the.architect@owfc.co.uk';
   const CONFIG_HEADING = '__owcc_new_member__';
 
   const headers = {
@@ -344,8 +344,8 @@ export async function onRequest(context) {
         console.warn('Supabase insertion warning:', errText);
       }
 
-      // 2. Dispatch Email Notification to the.architect@owcc.co.uk
-      const emailSubject = `[OWCC Membership] New Prospective Member Inquiry: ${cleanName} (${skillsString || clubOffersDisplay || 'Cricket'})`;
+      // 2. Dispatch Email Notification to the.architect@owfc.co.uk
+      const emailSubject = `[OWFC Membership] New Prospective Member Inquiry: ${cleanName} (${skillsString || clubOffersDisplay || 'Cricket'})`;
       
       const emailHtml = `
         <!DOCTYPE html>
@@ -412,7 +412,7 @@ export async function onRequest(context) {
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              from: 'OWCC Membership <membership@owcc.co.uk>',
+              from: 'OWFC Membership <membership@owfc.co.uk>',
               to: [NOTIFICATION_EMAIL],
               subject: emailSubject,
               html: emailHtml
@@ -429,7 +429,7 @@ export async function onRequest(context) {
 
       if (!createdRecord && !emailSent) {
         return new Response(JSON.stringify({
-          error: 'Could not save your application or send notification right now. Please try again or email secretary@owcc.co.uk.'
+          error: 'Could not save your application or send notification right now. Please try again or email secretary@owfc.co.uk.'
         }), { status: 500, headers });
       }
 

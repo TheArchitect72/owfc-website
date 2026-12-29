@@ -238,7 +238,7 @@ ${approvalUrl}
           },
           body: JSON.stringify({
             personalizations: [{ to: recipients.map(email => ({ email })) }],
-            from: { email: env.SENDGRID_FROM || 'reports@owcc.co.uk', name: 'OWCC Match Centre' },
+            from: { email: env.SENDGRID_FROM || 'reports@owfc.co.uk', name: 'OWFC Match Centre' },
             subject: subject,
             content: [
               { type: 'text/plain', value: emailText },

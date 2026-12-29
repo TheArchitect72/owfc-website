@@ -85,7 +85,7 @@ export async function onRequest(context) {
         scores_summary: 'Admin Signup Notification Deduplication',
         commentary: serialized,
         author_name: 'OWCC System',
-        author_email: 'system@owcc.co.uk',
+        author_email: 'system@owfc.co.uk',
         status: 'pending'
       })
     });
@@ -135,10 +135,8 @@ export async function onRequest(context) {
 
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const recipients = [
-      'the.architect@owcc.co.uk',
-      'the.wizard@owcc.co.uk',
-      'the.apprentice@owcc.co.uk'
-    ];
+      'the.architect@owfc.co.uk'
+                ];
     const reqUrl = new URL(request.url);
     const adminUrl = `${reqUrl.origin}/availability?tab=members`;
 
@@ -151,7 +149,7 @@ export async function onRequest(context) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          from: 'OWCC Members Portal <noreply@owcc.co.uk>',
+          from: 'OWFC Members Portal <noreply@owfc.co.uk>',
           to: recipients,
           subject: `[OWCC] New Member Awaiting Approval: ${profile.full_name || profile.email}`,
           html: `
@@ -160,7 +158,7 @@ export async function onRequest(context) {
                 <h2 style="margin:0;font-size:18px;">New Member Registration Awaiting Approval</h2>
               </div>
               <div style="padding:20px;font-size:14px;color:#111214;line-height:1.5;">
-                <p>A new user has registered for the OWCC Members Portal and is currently <strong>pending approval</strong>:</p>
+                <p>A new user has registered for the OWFC Members Portal and is currently <strong>pending approval</strong>:</p>
                 <ul>
                   <li><strong>Name:</strong> ${esc(profile.full_name || '—')}</li>
                   <li><strong>Email:</strong> ${esc(profile.email || '—')}</li>
