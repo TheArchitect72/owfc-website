@@ -6,21 +6,21 @@
 (function(root) {
   'use strict';
 
-  // Default configuration (populated with live OWCC Supabase project)
+  // Default configuration (populate with your OWFC Supabase project URL & anon key)
   const DEFAULT_CONFIG = {
-    url: 'https://wszkaxqvqmatekycznga.supabase.co',
-    anonKey: 'sb_publishable_Xe1ad1Bs2v7TAmGC_ZAaxA_8Fq8Bkp9'
+    url: '',
+    anonKey: ''
   };
 
   // Local storage keys
-  const STORAGE_KEY_CONFIG = 'owcc_supabase_config';
-  const STORAGE_KEY_LOCAL_USER = 'owcc_local_active_user';
-  const STORAGE_KEY_LOCAL_TEAMS = 'owcc_local_fantasy_teams';
-  const STORAGE_KEY_LOCAL_AVAIL = 'owcc_local_availability';
-  const STORAGE_KEY_LOCAL_REPORTS = 'owcc_local_match_reports';
-  const STORAGE_KEY_LOCAL_NEWS = 'owcc_local_news_articles';
-  const STORAGE_KEY_AUTH_TIME = 'owcc_auth_session_time';
-  const STORAGE_KEY_CACHED_PROFILE = 'owcc_cached_profile';
+  const STORAGE_KEY_CONFIG = 'owfc_supabase_config';
+  const STORAGE_KEY_LOCAL_USER = 'owfc_local_active_user';
+  const STORAGE_KEY_LOCAL_TEAMS = 'owfc_local_fantasy_teams';
+  const STORAGE_KEY_LOCAL_AVAIL = 'owfc_local_availability';
+  const STORAGE_KEY_LOCAL_REPORTS = 'owfc_local_match_reports';
+  const STORAGE_KEY_LOCAL_NEWS = 'owfc_local_news_articles';
+  const STORAGE_KEY_AUTH_TIME = 'owfc_auth_session_time';
+  const STORAGE_KEY_CACHED_PROFILE = 'owfc_cached_profile';
   const AUTH_SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 days persistent PWA session
 
   // Demo / Fallback Mock Users for instant testing before Supabase project is plugged in
