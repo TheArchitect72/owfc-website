@@ -90,18 +90,57 @@ UNIFIED_HEADER = """<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-m
     </div>
   </header>"""
 
+UNIFIED_FOOTER = """<footer class="bg-[#373A40] text-zinc-200 border-t-[3px] border-[#F5C518] py-12 px-4 sm:px-8 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <img src="/logo.png" alt="Old Wilsonians Football Club Crest" class="h-11 w-auto object-contain shrink-0 drop-shadow-sm">
+        <div>
+          <div class="font-bold text-white text-sm">Old Wilsonians Football Club</div>
+          <div class="text-zinc-300">Hayes Hill, Hayes, Bromley, Kent BR2 7HN • Founded 1888</div>
+          <div class="text-[11px] text-zinc-400 mt-1">Southern Amateur League • Amateur Football Alliance • Hayes, Bromley &amp; Beckenham</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="/" class="text-white hover:text-[#F5C518] hover:underline transition">Home</a>
+        <a href="/news.html" class="text-white hover:text-[#F5C518] hover:underline transition">Newsroom</a>
+        <a href="/fixtures.html" class="text-white hover:text-[#F5C518] hover:underline transition">Fixtures &amp; Tables</a>
+        <a href="/stats.html" class="text-white hover:text-[#F5C518] hover:underline transition">Historic Stats</a>
+        <a href="/venue-hire.html" class="text-white hover:text-[#F5C518] hover:underline transition">Clubhouse Hire</a>
+        <a href="/faq.html" class="text-white hover:text-[#F5C518] hover:underline transition">FAQ</a>
+        <a href="/social.html" class="text-white hover:text-[#F5C518] hover:underline transition">Social</a>
+        <a href="/availability.html" class="text-white hover:text-[#F5C518] hover:underline transition">Availability</a>
+        <a href="/team-sheets.html" class="text-white hover:text-[#F5C518] hover:underline transition">Team Sheets</a>
+        <a href="/about.html" class="text-white hover:text-[#F5C518] hover:underline transition">About OWFC</a>
+        <a href="/privacy.html" class="text-white hover:text-[#F5C518] hover:underline transition">Privacy</a>
+        <a href="/legside-websites.html" class="text-white hover:text-[#F5C518] hover:underline transition">LegSide Websites</a>
+        <a href="/legside-websites.html#copyright" class="text-white hover:text-[#F5C518] hover:underline transition">Copyright</a>
+        <a href="https://www.southernamateurleague.co.uk/old-wilsonians.html" target="_blank" rel="noopener" class="text-[#F5C518] hover:underline transition">SAL ↗</a>
+      </div>
+
+      <div class="text-zinc-400">
+        &copy; 2026 Old Wilsonians Football Club.
+      </div>
+    </div>
+  </footer>"""
+
 
 def main():
     updated = 0
+    tag = '<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />'
     for p in sorted(ROOT.glob("*.html")):
         txt = p.read_text(encoding="utf-8", errors="ignore")
         if "<header" not in txt:
             continue
         new_txt = re.sub(r"<header\b[^>]*>.*?</header>", UNIFIED_HEADER, txt, count=1, flags=re.S)
+        if "<footer" in new_txt:
+            new_txt = re.sub(r"<footer\b[^>]*>.*?</footer>", UNIFIED_FOOTER, new_txt, count=1, flags=re.S)
+        if 'name="robots"' not in new_txt and "<head>" in new_txt:
+            new_txt = new_txt.replace("<head>", "<head>\n  " + tag, 1)
         if new_txt != txt:
             p.write_text(new_txt, encoding="utf-8")
             updated += 1
-            print("Synced header:", p.name)
+            print("Synced header & footer:", p.name)
     print(f"Total updated: {updated}")
 
 
