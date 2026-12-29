@@ -1235,11 +1235,6 @@
         syncAvailabilityFromCloud({ silent: true });
         syncRosterFromCloud({ silent: true });
       } else {
-        const requestedTabNow = (urlParams.get('tab') || '').toLowerCase();
-        if (window.OWFC_AUTH && OWFC_AUTH.sessionReady === false && requestedTabNow !== 'signin' && requestedTabNow !== 'signup') {
-          if (overlay) overlay.classList.add('hidden');
-          return;
-        }
         if (overlay) overlay.classList.remove('hidden');
         const easyBar = document.getElementById('easy-mode-top-bar');
         const easySec = document.getElementById('view-simple-mode');
