@@ -171,6 +171,11 @@
         return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
 
+      function safeImgUrl(u) {
+        const s = String(u || '').trim();
+        return (/^https?:\/\//i.test(s) || (s.startsWith('/') && !s.startsWith('//'))) ? s : '';
+      }
+
       function render() {
         const list = currentCat === 'all'
           ? allItems
@@ -188,9 +193,11 @@
             </div>`;
           return;
         }
-        grid.innerHTML = list.map(a => `
+        grid.innerHTML = list.map(a => {
+          const img = safeImgUrl(a.image_url);
+          return `
           <article class="bg-white rounded-2xl border border-[#D6D6D0] shadow-sm overflow-hidden flex flex-col justify-between">
-            ${a.image_url ? `<img src="${esc(a.image_url)}" alt="${esc(a.heading || 'Article')}" class="w-full h-44 object-cover" />` : ''}
+            ${img ? `<img src="${esc(img)}" alt="${esc(a.heading || 'Article')}" class="w-full h-44 object-cover" />` : ''}
             <div class="p-6 flex-1 flex flex-col justify-between">
               <div>
                 <span class="inline-block text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-[#EFEFEC] text-[#111214] mb-3">${esc(a.category || 'Club News')}</span>
@@ -202,7 +209,8 @@
                 <span>${(a.article_date || a.created_at) ? esc(new Date(a.article_date || a.created_at).toLocaleDateString('en-GB')) : ''}</span>
               </div>
             </div>
-          </article>`).join('');
+          </article>`;
+        }).join('');
       }
 
       filtersEl.addEventListener('click', (e) => {
