@@ -123,16 +123,30 @@
         if (!tables.length) return;
         tables.forEach(tbl => {
           const parent = tbl.tBodies[0] || tbl;
-          const rows = Array.from(parent.querySelectorAll('tr'));
-          const dataRows = rows.filter(r => !r.querySelector('th'));
-          if (dataRows.length < 2) return;
-          const withDates = dataRows.map((r, idx) => ({ r, idx, ts: parseRowDate(r.textContent) }));
-          if (withDates.some(x => x.ts !== null)) {
-            withDates.sort((a, b) => (b.ts ?? -1) - (a.ts ?? -1) || a.idx - b.idx);
+          const rows = Array.from(parent.querySelectorAll('tr')).filter(r => !r.querySelector('th'));
+          if (rows.length < 2) return;
+
+          // Group each date-header row with its following match row(s)
+          const groups = [];
+          let current = null;
+          rows.forEach(r => {
+            const ts = parseRowDate(r.textContent);
+            if (ts !== null) {
+              current = { ts, idx: groups.length, rows: [r] };
+              groups.push(current);
+            } else if (current) {
+              current.rows.push(r);
+            } else {
+              groups.push({ ts: -1, idx: groups.length, rows: [r] });
+            }
+          });
+
+          if (groups.some(g => g.ts !== -1)) {
+            groups.sort((a, b) => b.ts - a.ts || a.idx - b.idx);
           } else {
-            withDates.reverse();
+            groups.reverse();
           }
-          withDates.forEach(x => parent.appendChild(x.r));
+          groups.forEach(g => g.rows.forEach(r => parent.appendChild(r)));
         });
         container.dataset.sorted = '1';
       }
