@@ -77,99 +77,75 @@
     <div class="h-1 w-full bg-[#111214]"></div>
     <div class="h-1 w-full bg-[#F5C518]"></div>
   </div>
-  <header id="site-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-1.5 lg:py-3.5 flex items-center justify-between">
-      
-      <!-- Brand Crest -->
-      <a href="/" class="flex items-center gap-2.5 lg:gap-3.5 group">
-        <img src="logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#D6D6D0] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2 lg:py-3.5 flex items-center justify-between gap-4">
+      <a href="/index.html" title="Old Wilsonians FC Home" class="flex items-center gap-2.5 lg:gap-3.5 group shrink-0">
+        <img src="/logo.png" alt="Old Wilsonians Football Club Crest" class="h-9 lg:h-12 w-auto object-contain group-hover:scale-105 transition drop-shadow-sm">
         <div>
-          <div class="font-heritage font-bold text-base lg:text-xl text-owcc-navy tracking-tight leading-tight whitespace-nowrap flex items-center gap-2">
-            <span>Old Wilsonians FC</span>
+          <div class="font-heritage font-bold text-base lg:text-xl text-[#111214] tracking-tight leading-tight whitespace-nowrap group-hover:text-[#3A3D44] transition">
+            Old Wilsonians FC
           </div>
-          <div class="hidden lg:block text-xs text-slate-500">Hayes Hill, Bromley</div>
+          <div class="hidden lg:block text-xs text-zinc-500 font-medium">Hayes Hill, Bromley • Est. 1888</div>
         </div>
       </a>
 
-      <!-- LOGGED IN PORTAL NAVIGATION (Responsive Desktop Nav + Mobile Burger Menu) -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <nav class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-owcc-navy">
-          <a href="availability.html" class="px-3 py-2 rounded-xl bg-slate-100 text-owcc-navy font-bold transition" title="Member Availability">
-            Availability
-          </a>
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-[#111214]">
+        <a href="/index.html" class="px-3 py-2 rounded-xl text-[#111214] transition whitespace-nowrap hover:bg-[#EFEFEC]">Home</a>
+        <a href="/fixtures.html" class="px-3 py-2 rounded-xl text-[#111214] transition whitespace-nowrap hover:bg-[#EFEFEC]">Fixtures &amp; Tables</a>
+        <a href="/stats.html" class="px-3 py-2 rounded-xl text-[#111214] transition whitespace-nowrap hover:bg-[#EFEFEC]">Historic Stats</a>
+        <a href="/news.html" class="px-3 py-2 rounded-xl text-[#111214] transition whitespace-nowrap hover:bg-[#EFEFEC]">News</a>
 
-          <a href="team-sheets.html" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition" title="Matchday Team Sheets">
-            Team Sheets
-          </a>
-
-          <!-- Match Centre Dropdown -->
-          <div class="relative group">
-            <button type="button" class="px-3 py-2 rounded-xl text-owcc-navy hover:bg-slate-100 transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
-              <span>Match Centre</span>
-              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div class="dropdown-menu absolute top-full right-0 w-64 pt-2 z-50">
-              <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1">
-                <a href="matches.html#matchday-finder" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Calendar and team results</a>
-                <a href="matches.html#team-sheets" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Team sheets</a>
-                <a href="matches.html#league-table-section" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Southern Amateur League Standings</a>
-                <a href="stats.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Player Stats</a>
-                <a href="streaming.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">Live match streaming</a>
-                <a href="kcl-clubs.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-slate-100 text-xs font-semibold text-owcc-navy transition">KCL Club Grounds Map</a>
-              </div>
+        <div class="relative group">
+          <button type="button" class="px-3 py-2 rounded-xl text-[#111214] transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#EFEFEC]">
+            <span>About</span>
+            <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu hidden group-hover:block absolute top-full left-0 w-52 pt-2 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-[#111214]/15 p-2 space-y-1">
+              <a href="/about.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">About OWFC</a>
+              <a href="/fees.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Membership &amp; Match Fees</a>
+              <a href="/faq.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">FAQ</a>
+              <a href="/venue-hire.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Clubhouse &amp; Venue Hire</a>
+              <a href="/sponsorship.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Sponsorship</a>
             </div>
           </div>
-        </nav>
-
-        <!-- User Profile Chip & DB Tool (Desktop) -->
-        <div class="hidden lg:flex items-center gap-2 border-l border-slate-200 pl-3">
-          <div id="user-session-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold">
-            <span id="badge-avatar-icon">👤</span>
-            <span id="badge-user-name" class="font-bold text-slate-900 max-w-[120px] truncate">Guest</span>
-            <span id="badge-user-role" class="px-1.5 py-0.5 rounded text-[10px] bg-amber-200 text-amber-950 font-black">Player</span>
-          </div>
-
-          <button 
-            onclick="openSupabaseConfigModal()" 
-            class="hidden items-center gap-1 px-2 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold text-xs transition border border-slate-200"
-            title="Supabase Database Settings"
-          >
-            <span>⚙️</span>
-          </button>
         </div>
 
-        <!-- Mobile Burger Button -->
-        <button
-          type="button"
-          id="mobile-menu-toggle-btn"
-          onclick="toggleMobileMenu()"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Toggle navigation menu"
-          class="lg:hidden p-2 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] transition cursor-pointer"
-        >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
+        <div class="relative group">
+          <button type="button" class="px-3 py-2 rounded-xl text-[#111214] transition inline-flex items-center gap-1 whitespace-nowrap cursor-pointer hover:bg-[#EFEFEC]">
+            <span>Members</span>
+            <svg class="w-3.5 h-3.5 text-zinc-500 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu hidden group-hover:block absolute top-full right-0 w-56 pt-2 z-50">
+            <div class="bg-white rounded-2xl shadow-xl border border-[#111214]/15 p-2 space-y-1">
+              <a href="/availability.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Player Availability</a>
+              <a href="/team-sheets.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Weekend Team Sheets</a>
+              <a href="/submit-match-report.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Submit Match Report</a>
+              <a href="/submit-news.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Post Club Article</a>
+              <a href="/admin.html" class="flex items-center px-3 py-2 rounded-xl hover:bg-[#EFEFEC] text-xs font-semibold text-[#111214] hover:text-[#9A6E00] transition">Admin Hub</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/join.html" class="ml-1 px-4 py-2 rounded-xl bg-[#F5C518] text-[#111214] hover:bg-[#FDE047] transition whitespace-nowrap">Join OWFC</a>
+      </nav>
+
+      <button type="button" aria-label="Open menu" onclick="document.getElementById('owfc-mobile-menu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-xl border border-[#D6D6D0] text-[#111214] hover:bg-[#EFEFEC] cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
     </div>
 
-    <!-- Mobile Menu Accordion -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-3 max-h-[calc(100vh-80px)] overflow-y-auto overscroll-contain shadow-2xl">
-      <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 px-1">Members Area</div>
-      <div class="grid grid-cols-1 gap-1.5 text-sm font-semibold text-[#111214]">
-        <a href="availability.html" class="py-2.5 px-3 rounded-xl bg-[#EFEFEC] border-l-4 border-[#F5C518] font-bold text-[#111214]">Availability</a>
-        <a href="team-sheets.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Team Sheets</a>
-        <a href="matches.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">Match Centre</a>
-        <a href="kcl-clubs.html" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-[#111214] transition">KCL Club Grounds Map</a>
-        <a href="/?stay=home" class="py-2.5 px-3 rounded-xl hover:bg-[#EFEFEC] text-zinc-600 transition border-t border-[#EFEFEC] mt-1 pt-2.5">← Club Homepage</a>
-      </div>
-      <button
-        type="button"
-        onclick="toggleMobileMenu(); handlePortalLogout();"
-        class="w-full py-2.5 px-4 rounded-xl bg-[#111214] hover:bg-[#3A3D44] text-white border-2 border-[#F5C518] font-bold text-xs uppercase tracking-wider transition cursor-pointer"
-      >
-        Log out
-      </button>
+    <div id="owfc-mobile-menu" class="hidden lg:hidden border-t border-[#D6D6D0] bg-white px-4 py-4 space-y-2 max-h-[80vh] overflow-y-auto shadow-xl">
+      <a href="/index.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">Home</a>
+      <a href="/fixtures.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">Fixtures &amp; Tables</a>
+      <a href="/stats.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">Historic Stats</a>
+      <a href="/news.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">News</a>
+      <a href="/availability.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">Player Availability</a>
+      <a href="/team-sheets.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">Weekend Team Sheets</a>
+      <a href="/about.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">About OWFC</a>
+      <a href="/fees.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">Fees</a>
+      <a href="/venue-hire.html" class="block px-3 py-2 rounded-xl text-sm font-semibold text-[#111214] hover:bg-[#EFEFEC]">Venue Hire</a>
+      <a href="/join.html" class="block px-3 py-2 rounded-xl text-sm font-bold bg-[#F5C518] text-[#111214] text-center">Join OWFC</a>
     </div>
   </header>
 
