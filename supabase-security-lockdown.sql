@@ -279,3 +279,31 @@ end $$;
 drop trigger if exists profiles_identity_guard on public.profiles;
 create trigger profiles_identity_guard before insert or update on public.profiles
   for each row execute function public.guard_profile_identity();
+
+-- ====================================================================
+-- PROTECT PRIMARY OWNER ADMIN ACCOUNT FROM ROLE CHANGE OR DELETION
+-- ====================================================================
+create or replace function public.protect_primary_owner_profile()
+returns trigger
+language plpgsql
+security definer
+as $$
+declare
+  protected_emails text[] := array['the.architect@owcc.co.uk', 'the.architect@owfc.co.uk'];
+begin
+  if lower(coalesce(old.email, '')) = any(protected_emails) then
+    if tg_op = 'DELETE' then
+      raise exception 'Primary owner admin account cannot be deleted.';
+    end if;
+    if new.role is distinct from 'admin' or new.approved is distinct from true then
+      raise exception 'Primary owner admin role and approval status cannot be changed.';
+    end if;
+  end if;
+  return case when tg_op = 'DELETE' then old else new end;
+end;
+$$;
+
+drop trigger if exists trg_protect_primary_owner on public.profiles;
+create trigger trg_protect_primary_owner
+  before update or delete on public.profiles
+  for each row execute function public.protect_primary_owner_profile();

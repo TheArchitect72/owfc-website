@@ -216,25 +216,31 @@ export async function onRequest(context) {
       let deletedIds = parseDeletedIds(row);
       let hardDeletedAuthUser = false;
 
+      const PROTECTED_OWNER_EMAILS = new Set([
+        'the.architect@owcc.co.uk',
+        'the.architect@owfc.co.uk'
+      ]);
+
       if (action === 'delete_profile') {
         if (userId === 'usr-admin-nick' || (auth.userId && String(auth.userId) === userId)) {
           return new Response(
-            JSON.stringify({ error: 'Cannot delete primary admin or your own active admin account.' }),
+            JSON.stringify({ error: 'Cannot delete primary owner or your own active admin account.' }),
             { status: 400, headers }
           );
         }
 
-        // Prevent removing any admin account from the members list
+        // Only protect the primary owner account; other admins can be updated/removed
         if (UUID_REGEX.test(userId) && supa.serviceKey) {
           const profRes = await fetch(
-            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=id,role`,
+            `${SUPABASE_URL}/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=id,email,role`,
             { headers: getDbHeaders(supa) }
           );
           if (profRes.ok) {
             const profRows = await profRes.json();
-            if (Array.isArray(profRows) && profRows[0]?.role === 'admin') {
+            const targetEmail = String(profRows?.[0]?.email || '').trim().toLowerCase();
+            if (PROTECTED_OWNER_EMAILS.has(targetEmail)) {
               return new Response(
-                JSON.stringify({ error: 'Admin accounts cannot be removed from the members list.' }),
+                JSON.stringify({ error: 'Primary owner admin account cannot be removed.' }),
                 { status: 403, headers }
               );
             }
