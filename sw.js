@@ -2,9 +2,9 @@
  * Old Wilsonians Football Club (OWFC) — Layer 2 Service Worker
  * ==================================================================== */
 
-const CACHE_VERSION = 'owfc-pwa-v29';
-const STATIC_CACHE = 'owfc-static-v29';
-const DATA_CACHE = 'owfc-data-v29';
+const CACHE_VERSION = 'owfc-pwa-v30';
+const STATIC_CACHE = 'owfc-static-v30';
+const DATA_CACHE = 'owfc-data-v30';
 const PUBLIC_API_CACHE_PATHS = new Set([
   '/api/squad-roster',
   '/api/team-sheets'
