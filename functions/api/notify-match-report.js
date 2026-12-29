@@ -74,11 +74,8 @@ export async function onRequest(context) {
     const author_email = String(row.author_email || '');
     const report_id = row.id;
 
-    // Designated editorial recipients requested by OWCC
     const recipients = [
-      'the.wizard@owcc.co.uk',
-      'the.apprentice@owcc.co.uk',
-      'the.architect@owcc.co.uk'
+      'the.architect@owfc.co.uk'
     ];
 
     // Determine current site base URL from request headers
@@ -88,7 +85,7 @@ export async function onRequest(context) {
     const baseUrl = `${protocol}://${host}`;
     const approvalUrl = `${baseUrl}/submit-match-report.html?tab=approvals${report_id ? '&id=' + encodeURIComponent(report_id) : ''}`;
 
-    const subject = `[OWCC Match Report] New Submission: ${team} vs ${opposition || 'Match'} (${result})`;
+    const subject = `[OWFC Match Report] New Submission: ${team} vs ${opposition || 'Match'} (${result})`;
 
     const emailHtml = `
       <!DOCTYPE html>
@@ -202,7 +199,7 @@ ${approvalUrl}
     // 1. Try Resend if configured
     if (env.RESEND_API_KEY) {
       try {
-        const fromEmail = env.RESEND_FROM || 'OWCC Match Centre <reports@owcc.co.uk>';
+        const fromEmail = env.RESEND_FROM || 'OWFC Match Centre <reports@owfc.co.uk>';
         const resendRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {

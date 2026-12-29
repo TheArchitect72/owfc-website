@@ -68,9 +68,7 @@ export async function onRequest(context) {
     const article_id = row.id;
 
     const recipients = [
-      'the.wizard@owcc.co.uk',
-      'the.apprentice@owcc.co.uk',
-      'the.architect@owcc.co.uk'
+      'the.architect@owfc.co.uk'
     ];
 
     const reqUrl = new URL(request.url);
@@ -79,7 +77,7 @@ export async function onRequest(context) {
     const baseUrl = `${protocol}://${host}`;
     const approvalUrl = `${baseUrl}/submit-news.html?tab=approvals${article_id ? '&id=' + encodeURIComponent(article_id) : ''}`;
 
-    const subject = `[OWCC News] New Submission: ${heading}`;
+    const subject = `[OWFC News] New Submission: ${heading}`;
 
     // Deliver via Resend (never send member/author emails to third-party FormSubmit)
     let resendSuccess = false;
@@ -92,7 +90,7 @@ export async function onRequest(context) {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            from: 'OWCC Newsroom <noreply@owcc.co.uk>',
+            from: 'OWFC Newsroom <noreply@owfc.co.uk>',
             to: recipients,
             subject,
             text: `New OWCC News Submission\n\nHeadline: ${heading}\nCategory: ${category}\nDate: ${article_date}\nAuthor: ${author_name}\n\n${content.substring(0, 400)}...\n\nReview & approve: ${approvalUrl}`
