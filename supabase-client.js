@@ -6,10 +6,10 @@
 (function(root) {
   'use strict';
 
-  // Default configuration (populate with your OWFC Supabase project URL & anon key)
+  // Default configuration (OWFC Supabase project)
   const DEFAULT_CONFIG = {
-    url: '',
-    anonKey: ''
+    url: 'https://ssixfbneralxkkstdlni.supabase.co',
+    anonKey: 'sb_publishable_h5dRQ6NgfqzuwyUzRyQAVQ_GLc8J2Lb'
   };
 
   // Local storage keys
